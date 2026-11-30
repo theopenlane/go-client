@@ -3,12 +3,20 @@ mutation CreateBulkControlImplementation ($input: [CreateControlImplementationIn
 		controlImplementations {
 			createdAt
 			createdBy
+			delegateGroupID
+			delegateIdentityHolderID
+			delegateName
+			delegateUserID
 			details
 			externalID
 			detailsJSON
 			id
 			implementationDate
 			integrationRunID
+			internalOwner
+			internalOwnerGroupID
+			internalOwnerIdentityHolderID
+			internalOwnerUserID
 			managedBy
 			ownerID
 			sourceDefinitionID
@@ -16,6 +24,7 @@ mutation CreateBulkControlImplementation ($input: [CreateControlImplementationIn
 			sourceKey
 			status
 			tags
+			title
 			updatedAt
 			updatedBy
 			verificationDate
@@ -35,12 +44,20 @@ mutation CreateBulkCSVControlImplementation ($input: Upload!) {
 		controlImplementations {
 			createdAt
 			createdBy
+			delegateGroupID
+			delegateIdentityHolderID
+			delegateName
+			delegateUserID
 			details
 			externalID
 			detailsJSON
 			id
 			implementationDate
 			integrationRunID
+			internalOwner
+			internalOwnerGroupID
+			internalOwnerIdentityHolderID
+			internalOwnerUserID
 			managedBy
 			ownerID
 			sourceDefinitionID
@@ -48,6 +65,7 @@ mutation CreateBulkCSVControlImplementation ($input: Upload!) {
 			sourceKey
 			status
 			tags
+			title
 			updatedAt
 			updatedBy
 			verificationDate
@@ -67,6 +85,10 @@ mutation CreateControlImplementation ($input: CreateControlImplementationInput!)
 		controlImplementation {
 			createdAt
 			createdBy
+			delegateGroupID
+			delegateIdentityHolderID
+			delegateName
+			delegateUserID
 			details
 			externalID
 			detailsJSON
@@ -74,12 +96,17 @@ mutation CreateControlImplementation ($input: CreateControlImplementationInput!)
 			implementationDate
 			managedBy
 			integrationRunID
+			internalOwner
+			internalOwnerGroupID
+			internalOwnerIdentityHolderID
+			internalOwnerUserID
 			ownerID
 			sourceDefinitionID
 			sourceInstanceID
 			sourceKey
 			status
 			tags
+			title
 			updatedAt
 			updatedBy
 			verificationDate
@@ -151,6 +178,10 @@ query GetControlImplementationByID ($controlImplementationId: ID!) {
 	controlImplementation(id: $controlImplementationId) {
 		createdAt
 		createdBy
+		delegateGroupID
+		delegateIdentityHolderID
+		delegateName
+		delegateUserID
 		details
 		detailsJSON
 		externalID
@@ -158,12 +189,17 @@ query GetControlImplementationByID ($controlImplementationId: ID!) {
 		implementationDate
 		managedBy
 		integrationRunID
+		internalOwner
+		internalOwnerGroupID
+		internalOwnerIdentityHolderID
+		internalOwnerUserID
 		ownerID
 		sourceDefinitionID
 		sourceInstanceID
 		sourceKey
 		status
 		tags
+		title
 		updatedAt
 		updatedBy
 		verificationDate
@@ -230,6 +266,10 @@ mutation UpdateControlImplementation ($updateControlImplementationId: ID!, $inpu
 		controlImplementation {
 			createdAt
 			createdBy
+			delegateGroupID
+			delegateIdentityHolderID
+			delegateName
+			delegateUserID
 			details
 			externalID
 			detailsJSON
@@ -237,12 +277,17 @@ mutation UpdateControlImplementation ($updateControlImplementationId: ID!, $inpu
 			implementationDate
 			managedBy
 			integrationRunID
+			internalOwner
+			internalOwnerGroupID
+			internalOwnerIdentityHolderID
+			internalOwnerUserID
 			ownerID
 			sourceDefinitionID
 			sourceInstanceID
 			sourceKey
 			status
 			tags
+			title
 			updatedAt
 			updatedBy
 			verificationDate

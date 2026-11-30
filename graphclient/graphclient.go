@@ -20653,26 +20653,35 @@ func (t *CreateBulkControlImplementation_CreateBulkControlImplementation_Control
 }
 
 type CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations struct {
-	Controls           CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations_Controls "json:\"controls\" graphql:\"controls\""
-	CreatedAt          *time.Time                                                                                      "json:\"createdAt,omitempty\" graphql:\"createdAt\""
-	CreatedBy          *string                                                                                         "json:\"createdBy,omitempty\" graphql:\"createdBy\""
-	Details            *string                                                                                         "json:\"details,omitempty\" graphql:\"details\""
-	DetailsJSON        []any                                                                                           "json:\"detailsJSON,omitempty\" graphql:\"detailsJSON\""
-	ExternalID         *string                                                                                         "json:\"externalID,omitempty\" graphql:\"externalID\""
-	ID                 string                                                                                          "json:\"id\" graphql:\"id\""
-	ImplementationDate *time.Time                                                                                      "json:\"implementationDate,omitempty\" graphql:\"implementationDate\""
-	IntegrationRunID   *string                                                                                         "json:\"integrationRunID,omitempty\" graphql:\"integrationRunID\""
-	ManagedBy          *string                                                                                         "json:\"managedBy,omitempty\" graphql:\"managedBy\""
-	OwnerID            *string                                                                                         "json:\"ownerID,omitempty\" graphql:\"ownerID\""
-	SourceDefinitionID *string                                                                                         "json:\"sourceDefinitionID,omitempty\" graphql:\"sourceDefinitionID\""
-	SourceInstanceID   *string                                                                                         "json:\"sourceInstanceID,omitempty\" graphql:\"sourceInstanceID\""
-	SourceKey          *string                                                                                         "json:\"sourceKey,omitempty\" graphql:\"sourceKey\""
-	Status             *enums.DocumentStatus                                                                           "json:\"status,omitempty\" graphql:\"status\""
-	Tags               []string                                                                                        "json:\"tags,omitempty\" graphql:\"tags\""
-	UpdatedAt          *time.Time                                                                                      "json:\"updatedAt,omitempty\" graphql:\"updatedAt\""
-	UpdatedBy          *string                                                                                         "json:\"updatedBy,omitempty\" graphql:\"updatedBy\""
-	VerificationDate   *time.Time                                                                                      "json:\"verificationDate,omitempty\" graphql:\"verificationDate\""
-	Verified           *bool                                                                                           "json:\"verified,omitempty\" graphql:\"verified\""
+	Controls                      CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations_Controls "json:\"controls\" graphql:\"controls\""
+	CreatedAt                     *time.Time                                                                                      "json:\"createdAt,omitempty\" graphql:\"createdAt\""
+	CreatedBy                     *string                                                                                         "json:\"createdBy,omitempty\" graphql:\"createdBy\""
+	DelegateGroupID               *string                                                                                         "json:\"delegateGroupID,omitempty\" graphql:\"delegateGroupID\""
+	DelegateIdentityHolderID      *string                                                                                         "json:\"delegateIdentityHolderID,omitempty\" graphql:\"delegateIdentityHolderID\""
+	DelegateName                  *string                                                                                         "json:\"delegateName,omitempty\" graphql:\"delegateName\""
+	DelegateUserID                *string                                                                                         "json:\"delegateUserID,omitempty\" graphql:\"delegateUserID\""
+	Details                       *string                                                                                         "json:\"details,omitempty\" graphql:\"details\""
+	DetailsJSON                   []any                                                                                           "json:\"detailsJSON,omitempty\" graphql:\"detailsJSON\""
+	ExternalID                    *string                                                                                         "json:\"externalID,omitempty\" graphql:\"externalID\""
+	ID                            string                                                                                          "json:\"id\" graphql:\"id\""
+	ImplementationDate            *time.Time                                                                                      "json:\"implementationDate,omitempty\" graphql:\"implementationDate\""
+	IntegrationRunID              *string                                                                                         "json:\"integrationRunID,omitempty\" graphql:\"integrationRunID\""
+	InternalOwner                 *string                                                                                         "json:\"internalOwner,omitempty\" graphql:\"internalOwner\""
+	InternalOwnerGroupID          *string                                                                                         "json:\"internalOwnerGroupID,omitempty\" graphql:\"internalOwnerGroupID\""
+	InternalOwnerIdentityHolderID *string                                                                                         "json:\"internalOwnerIdentityHolderID,omitempty\" graphql:\"internalOwnerIdentityHolderID\""
+	InternalOwnerUserID           *string                                                                                         "json:\"internalOwnerUserID,omitempty\" graphql:\"internalOwnerUserID\""
+	ManagedBy                     *string                                                                                         "json:\"managedBy,omitempty\" graphql:\"managedBy\""
+	OwnerID                       *string                                                                                         "json:\"ownerID,omitempty\" graphql:\"ownerID\""
+	SourceDefinitionID            *string                                                                                         "json:\"sourceDefinitionID,omitempty\" graphql:\"sourceDefinitionID\""
+	SourceInstanceID              *string                                                                                         "json:\"sourceInstanceID,omitempty\" graphql:\"sourceInstanceID\""
+	SourceKey                     *string                                                                                         "json:\"sourceKey,omitempty\" graphql:\"sourceKey\""
+	Status                        *enums.DocumentStatus                                                                           "json:\"status,omitempty\" graphql:\"status\""
+	Tags                          []string                                                                                        "json:\"tags,omitempty\" graphql:\"tags\""
+	Title                         *string                                                                                         "json:\"title,omitempty\" graphql:\"title\""
+	UpdatedAt                     *time.Time                                                                                      "json:\"updatedAt,omitempty\" graphql:\"updatedAt\""
+	UpdatedBy                     *string                                                                                         "json:\"updatedBy,omitempty\" graphql:\"updatedBy\""
+	VerificationDate              *time.Time                                                                                      "json:\"verificationDate,omitempty\" graphql:\"verificationDate\""
+	Verified                      *bool                                                                                           "json:\"verified,omitempty\" graphql:\"verified\""
 }
 
 func (t *CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations) GetControls() *CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations_Controls {
@@ -20692,6 +20701,30 @@ func (t *CreateBulkControlImplementation_CreateBulkControlImplementation_Control
 		t = &CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations{}
 	}
 	return t.CreatedBy
+}
+func (t *CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations) GetDelegateGroupID() *string {
+	if t == nil {
+		t = &CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations{}
+	}
+	return t.DelegateGroupID
+}
+func (t *CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations) GetDelegateIdentityHolderID() *string {
+	if t == nil {
+		t = &CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations{}
+	}
+	return t.DelegateIdentityHolderID
+}
+func (t *CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations) GetDelegateName() *string {
+	if t == nil {
+		t = &CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations{}
+	}
+	return t.DelegateName
+}
+func (t *CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations) GetDelegateUserID() *string {
+	if t == nil {
+		t = &CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations{}
+	}
+	return t.DelegateUserID
 }
 func (t *CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations) GetDetails() *string {
 	if t == nil {
@@ -20728,6 +20761,30 @@ func (t *CreateBulkControlImplementation_CreateBulkControlImplementation_Control
 		t = &CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations{}
 	}
 	return t.IntegrationRunID
+}
+func (t *CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations) GetInternalOwner() *string {
+	if t == nil {
+		t = &CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations{}
+	}
+	return t.InternalOwner
+}
+func (t *CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations) GetInternalOwnerGroupID() *string {
+	if t == nil {
+		t = &CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations{}
+	}
+	return t.InternalOwnerGroupID
+}
+func (t *CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations) GetInternalOwnerIdentityHolderID() *string {
+	if t == nil {
+		t = &CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations{}
+	}
+	return t.InternalOwnerIdentityHolderID
+}
+func (t *CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations) GetInternalOwnerUserID() *string {
+	if t == nil {
+		t = &CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations{}
+	}
+	return t.InternalOwnerUserID
 }
 func (t *CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations) GetManagedBy() *string {
 	if t == nil {
@@ -20770,6 +20827,12 @@ func (t *CreateBulkControlImplementation_CreateBulkControlImplementation_Control
 		t = &CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations{}
 	}
 	return t.Tags
+}
+func (t *CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations) GetTitle() *string {
+	if t == nil {
+		t = &CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations{}
+	}
+	return t.Title
 }
 func (t *CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations) GetUpdatedAt() *time.Time {
 	if t == nil {
@@ -20841,26 +20904,35 @@ func (t *CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_C
 }
 
 type CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations struct {
-	Controls           CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations_Controls "json:\"controls\" graphql:\"controls\""
-	CreatedAt          *time.Time                                                                                            "json:\"createdAt,omitempty\" graphql:\"createdAt\""
-	CreatedBy          *string                                                                                               "json:\"createdBy,omitempty\" graphql:\"createdBy\""
-	Details            *string                                                                                               "json:\"details,omitempty\" graphql:\"details\""
-	DetailsJSON        []any                                                                                                 "json:\"detailsJSON,omitempty\" graphql:\"detailsJSON\""
-	ExternalID         *string                                                                                               "json:\"externalID,omitempty\" graphql:\"externalID\""
-	ID                 string                                                                                                "json:\"id\" graphql:\"id\""
-	ImplementationDate *time.Time                                                                                            "json:\"implementationDate,omitempty\" graphql:\"implementationDate\""
-	IntegrationRunID   *string                                                                                               "json:\"integrationRunID,omitempty\" graphql:\"integrationRunID\""
-	ManagedBy          *string                                                                                               "json:\"managedBy,omitempty\" graphql:\"managedBy\""
-	OwnerID            *string                                                                                               "json:\"ownerID,omitempty\" graphql:\"ownerID\""
-	SourceDefinitionID *string                                                                                               "json:\"sourceDefinitionID,omitempty\" graphql:\"sourceDefinitionID\""
-	SourceInstanceID   *string                                                                                               "json:\"sourceInstanceID,omitempty\" graphql:\"sourceInstanceID\""
-	SourceKey          *string                                                                                               "json:\"sourceKey,omitempty\" graphql:\"sourceKey\""
-	Status             *enums.DocumentStatus                                                                                 "json:\"status,omitempty\" graphql:\"status\""
-	Tags               []string                                                                                              "json:\"tags,omitempty\" graphql:\"tags\""
-	UpdatedAt          *time.Time                                                                                            "json:\"updatedAt,omitempty\" graphql:\"updatedAt\""
-	UpdatedBy          *string                                                                                               "json:\"updatedBy,omitempty\" graphql:\"updatedBy\""
-	VerificationDate   *time.Time                                                                                            "json:\"verificationDate,omitempty\" graphql:\"verificationDate\""
-	Verified           *bool                                                                                                 "json:\"verified,omitempty\" graphql:\"verified\""
+	Controls                      CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations_Controls "json:\"controls\" graphql:\"controls\""
+	CreatedAt                     *time.Time                                                                                            "json:\"createdAt,omitempty\" graphql:\"createdAt\""
+	CreatedBy                     *string                                                                                               "json:\"createdBy,omitempty\" graphql:\"createdBy\""
+	DelegateGroupID               *string                                                                                               "json:\"delegateGroupID,omitempty\" graphql:\"delegateGroupID\""
+	DelegateIdentityHolderID      *string                                                                                               "json:\"delegateIdentityHolderID,omitempty\" graphql:\"delegateIdentityHolderID\""
+	DelegateName                  *string                                                                                               "json:\"delegateName,omitempty\" graphql:\"delegateName\""
+	DelegateUserID                *string                                                                                               "json:\"delegateUserID,omitempty\" graphql:\"delegateUserID\""
+	Details                       *string                                                                                               "json:\"details,omitempty\" graphql:\"details\""
+	DetailsJSON                   []any                                                                                                 "json:\"detailsJSON,omitempty\" graphql:\"detailsJSON\""
+	ExternalID                    *string                                                                                               "json:\"externalID,omitempty\" graphql:\"externalID\""
+	ID                            string                                                                                                "json:\"id\" graphql:\"id\""
+	ImplementationDate            *time.Time                                                                                            "json:\"implementationDate,omitempty\" graphql:\"implementationDate\""
+	IntegrationRunID              *string                                                                                               "json:\"integrationRunID,omitempty\" graphql:\"integrationRunID\""
+	InternalOwner                 *string                                                                                               "json:\"internalOwner,omitempty\" graphql:\"internalOwner\""
+	InternalOwnerGroupID          *string                                                                                               "json:\"internalOwnerGroupID,omitempty\" graphql:\"internalOwnerGroupID\""
+	InternalOwnerIdentityHolderID *string                                                                                               "json:\"internalOwnerIdentityHolderID,omitempty\" graphql:\"internalOwnerIdentityHolderID\""
+	InternalOwnerUserID           *string                                                                                               "json:\"internalOwnerUserID,omitempty\" graphql:\"internalOwnerUserID\""
+	ManagedBy                     *string                                                                                               "json:\"managedBy,omitempty\" graphql:\"managedBy\""
+	OwnerID                       *string                                                                                               "json:\"ownerID,omitempty\" graphql:\"ownerID\""
+	SourceDefinitionID            *string                                                                                               "json:\"sourceDefinitionID,omitempty\" graphql:\"sourceDefinitionID\""
+	SourceInstanceID              *string                                                                                               "json:\"sourceInstanceID,omitempty\" graphql:\"sourceInstanceID\""
+	SourceKey                     *string                                                                                               "json:\"sourceKey,omitempty\" graphql:\"sourceKey\""
+	Status                        *enums.DocumentStatus                                                                                 "json:\"status,omitempty\" graphql:\"status\""
+	Tags                          []string                                                                                              "json:\"tags,omitempty\" graphql:\"tags\""
+	Title                         *string                                                                                               "json:\"title,omitempty\" graphql:\"title\""
+	UpdatedAt                     *time.Time                                                                                            "json:\"updatedAt,omitempty\" graphql:\"updatedAt\""
+	UpdatedBy                     *string                                                                                               "json:\"updatedBy,omitempty\" graphql:\"updatedBy\""
+	VerificationDate              *time.Time                                                                                            "json:\"verificationDate,omitempty\" graphql:\"verificationDate\""
+	Verified                      *bool                                                                                                 "json:\"verified,omitempty\" graphql:\"verified\""
 }
 
 func (t *CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations) GetControls() *CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations_Controls {
@@ -20880,6 +20952,30 @@ func (t *CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_C
 		t = &CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations{}
 	}
 	return t.CreatedBy
+}
+func (t *CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations) GetDelegateGroupID() *string {
+	if t == nil {
+		t = &CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations{}
+	}
+	return t.DelegateGroupID
+}
+func (t *CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations) GetDelegateIdentityHolderID() *string {
+	if t == nil {
+		t = &CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations{}
+	}
+	return t.DelegateIdentityHolderID
+}
+func (t *CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations) GetDelegateName() *string {
+	if t == nil {
+		t = &CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations{}
+	}
+	return t.DelegateName
+}
+func (t *CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations) GetDelegateUserID() *string {
+	if t == nil {
+		t = &CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations{}
+	}
+	return t.DelegateUserID
 }
 func (t *CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations) GetDetails() *string {
 	if t == nil {
@@ -20916,6 +21012,30 @@ func (t *CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_C
 		t = &CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations{}
 	}
 	return t.IntegrationRunID
+}
+func (t *CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations) GetInternalOwner() *string {
+	if t == nil {
+		t = &CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations{}
+	}
+	return t.InternalOwner
+}
+func (t *CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations) GetInternalOwnerGroupID() *string {
+	if t == nil {
+		t = &CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations{}
+	}
+	return t.InternalOwnerGroupID
+}
+func (t *CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations) GetInternalOwnerIdentityHolderID() *string {
+	if t == nil {
+		t = &CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations{}
+	}
+	return t.InternalOwnerIdentityHolderID
+}
+func (t *CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations) GetInternalOwnerUserID() *string {
+	if t == nil {
+		t = &CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations{}
+	}
+	return t.InternalOwnerUserID
 }
 func (t *CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations) GetManagedBy() *string {
 	if t == nil {
@@ -20958,6 +21078,12 @@ func (t *CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_C
 		t = &CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations{}
 	}
 	return t.Tags
+}
+func (t *CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations) GetTitle() *string {
+	if t == nil {
+		t = &CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations{}
+	}
+	return t.Title
 }
 func (t *CreateBulkCSVControlImplementation_CreateBulkCSVControlImplementation_ControlImplementations) GetUpdatedAt() *time.Time {
 	if t == nil {
@@ -21062,27 +21188,36 @@ func (t *CreateControlImplementation_CreateControlImplementation_ControlImplemen
 }
 
 type CreateControlImplementation_CreateControlImplementation_ControlImplementation struct {
-	Controls           CreateControlImplementation_CreateControlImplementation_ControlImplementation_Controls    "json:\"controls\" graphql:\"controls\""
-	CreatedAt          *time.Time                                                                                "json:\"createdAt,omitempty\" graphql:\"createdAt\""
-	CreatedBy          *string                                                                                   "json:\"createdBy,omitempty\" graphql:\"createdBy\""
-	Details            *string                                                                                   "json:\"details,omitempty\" graphql:\"details\""
-	DetailsJSON        []any                                                                                     "json:\"detailsJSON,omitempty\" graphql:\"detailsJSON\""
-	ExternalID         *string                                                                                   "json:\"externalID,omitempty\" graphql:\"externalID\""
-	ID                 string                                                                                    "json:\"id\" graphql:\"id\""
-	ImplementationDate *time.Time                                                                                "json:\"implementationDate,omitempty\" graphql:\"implementationDate\""
-	IntegrationRunID   *string                                                                                   "json:\"integrationRunID,omitempty\" graphql:\"integrationRunID\""
-	ManagedBy          *string                                                                                   "json:\"managedBy,omitempty\" graphql:\"managedBy\""
-	OwnerID            *string                                                                                   "json:\"ownerID,omitempty\" graphql:\"ownerID\""
-	SourceDefinitionID *string                                                                                   "json:\"sourceDefinitionID,omitempty\" graphql:\"sourceDefinitionID\""
-	SourceInstanceID   *string                                                                                   "json:\"sourceInstanceID,omitempty\" graphql:\"sourceInstanceID\""
-	SourceKey          *string                                                                                   "json:\"sourceKey,omitempty\" graphql:\"sourceKey\""
-	Status             *enums.DocumentStatus                                                                     "json:\"status,omitempty\" graphql:\"status\""
-	Subcontrols        CreateControlImplementation_CreateControlImplementation_ControlImplementation_Subcontrols "json:\"subcontrols\" graphql:\"subcontrols\""
-	Tags               []string                                                                                  "json:\"tags,omitempty\" graphql:\"tags\""
-	UpdatedAt          *time.Time                                                                                "json:\"updatedAt,omitempty\" graphql:\"updatedAt\""
-	UpdatedBy          *string                                                                                   "json:\"updatedBy,omitempty\" graphql:\"updatedBy\""
-	VerificationDate   *time.Time                                                                                "json:\"verificationDate,omitempty\" graphql:\"verificationDate\""
-	Verified           *bool                                                                                     "json:\"verified,omitempty\" graphql:\"verified\""
+	Controls                      CreateControlImplementation_CreateControlImplementation_ControlImplementation_Controls    "json:\"controls\" graphql:\"controls\""
+	CreatedAt                     *time.Time                                                                                "json:\"createdAt,omitempty\" graphql:\"createdAt\""
+	CreatedBy                     *string                                                                                   "json:\"createdBy,omitempty\" graphql:\"createdBy\""
+	DelegateGroupID               *string                                                                                   "json:\"delegateGroupID,omitempty\" graphql:\"delegateGroupID\""
+	DelegateIdentityHolderID      *string                                                                                   "json:\"delegateIdentityHolderID,omitempty\" graphql:\"delegateIdentityHolderID\""
+	DelegateName                  *string                                                                                   "json:\"delegateName,omitempty\" graphql:\"delegateName\""
+	DelegateUserID                *string                                                                                   "json:\"delegateUserID,omitempty\" graphql:\"delegateUserID\""
+	Details                       *string                                                                                   "json:\"details,omitempty\" graphql:\"details\""
+	DetailsJSON                   []any                                                                                     "json:\"detailsJSON,omitempty\" graphql:\"detailsJSON\""
+	ExternalID                    *string                                                                                   "json:\"externalID,omitempty\" graphql:\"externalID\""
+	ID                            string                                                                                    "json:\"id\" graphql:\"id\""
+	ImplementationDate            *time.Time                                                                                "json:\"implementationDate,omitempty\" graphql:\"implementationDate\""
+	IntegrationRunID              *string                                                                                   "json:\"integrationRunID,omitempty\" graphql:\"integrationRunID\""
+	InternalOwner                 *string                                                                                   "json:\"internalOwner,omitempty\" graphql:\"internalOwner\""
+	InternalOwnerGroupID          *string                                                                                   "json:\"internalOwnerGroupID,omitempty\" graphql:\"internalOwnerGroupID\""
+	InternalOwnerIdentityHolderID *string                                                                                   "json:\"internalOwnerIdentityHolderID,omitempty\" graphql:\"internalOwnerIdentityHolderID\""
+	InternalOwnerUserID           *string                                                                                   "json:\"internalOwnerUserID,omitempty\" graphql:\"internalOwnerUserID\""
+	ManagedBy                     *string                                                                                   "json:\"managedBy,omitempty\" graphql:\"managedBy\""
+	OwnerID                       *string                                                                                   "json:\"ownerID,omitempty\" graphql:\"ownerID\""
+	SourceDefinitionID            *string                                                                                   "json:\"sourceDefinitionID,omitempty\" graphql:\"sourceDefinitionID\""
+	SourceInstanceID              *string                                                                                   "json:\"sourceInstanceID,omitempty\" graphql:\"sourceInstanceID\""
+	SourceKey                     *string                                                                                   "json:\"sourceKey,omitempty\" graphql:\"sourceKey\""
+	Status                        *enums.DocumentStatus                                                                     "json:\"status,omitempty\" graphql:\"status\""
+	Subcontrols                   CreateControlImplementation_CreateControlImplementation_ControlImplementation_Subcontrols "json:\"subcontrols\" graphql:\"subcontrols\""
+	Tags                          []string                                                                                  "json:\"tags,omitempty\" graphql:\"tags\""
+	Title                         *string                                                                                   "json:\"title,omitempty\" graphql:\"title\""
+	UpdatedAt                     *time.Time                                                                                "json:\"updatedAt,omitempty\" graphql:\"updatedAt\""
+	UpdatedBy                     *string                                                                                   "json:\"updatedBy,omitempty\" graphql:\"updatedBy\""
+	VerificationDate              *time.Time                                                                                "json:\"verificationDate,omitempty\" graphql:\"verificationDate\""
+	Verified                      *bool                                                                                     "json:\"verified,omitempty\" graphql:\"verified\""
 }
 
 func (t *CreateControlImplementation_CreateControlImplementation_ControlImplementation) GetControls() *CreateControlImplementation_CreateControlImplementation_ControlImplementation_Controls {
@@ -21102,6 +21237,30 @@ func (t *CreateControlImplementation_CreateControlImplementation_ControlImplemen
 		t = &CreateControlImplementation_CreateControlImplementation_ControlImplementation{}
 	}
 	return t.CreatedBy
+}
+func (t *CreateControlImplementation_CreateControlImplementation_ControlImplementation) GetDelegateGroupID() *string {
+	if t == nil {
+		t = &CreateControlImplementation_CreateControlImplementation_ControlImplementation{}
+	}
+	return t.DelegateGroupID
+}
+func (t *CreateControlImplementation_CreateControlImplementation_ControlImplementation) GetDelegateIdentityHolderID() *string {
+	if t == nil {
+		t = &CreateControlImplementation_CreateControlImplementation_ControlImplementation{}
+	}
+	return t.DelegateIdentityHolderID
+}
+func (t *CreateControlImplementation_CreateControlImplementation_ControlImplementation) GetDelegateName() *string {
+	if t == nil {
+		t = &CreateControlImplementation_CreateControlImplementation_ControlImplementation{}
+	}
+	return t.DelegateName
+}
+func (t *CreateControlImplementation_CreateControlImplementation_ControlImplementation) GetDelegateUserID() *string {
+	if t == nil {
+		t = &CreateControlImplementation_CreateControlImplementation_ControlImplementation{}
+	}
+	return t.DelegateUserID
 }
 func (t *CreateControlImplementation_CreateControlImplementation_ControlImplementation) GetDetails() *string {
 	if t == nil {
@@ -21138,6 +21297,30 @@ func (t *CreateControlImplementation_CreateControlImplementation_ControlImplemen
 		t = &CreateControlImplementation_CreateControlImplementation_ControlImplementation{}
 	}
 	return t.IntegrationRunID
+}
+func (t *CreateControlImplementation_CreateControlImplementation_ControlImplementation) GetInternalOwner() *string {
+	if t == nil {
+		t = &CreateControlImplementation_CreateControlImplementation_ControlImplementation{}
+	}
+	return t.InternalOwner
+}
+func (t *CreateControlImplementation_CreateControlImplementation_ControlImplementation) GetInternalOwnerGroupID() *string {
+	if t == nil {
+		t = &CreateControlImplementation_CreateControlImplementation_ControlImplementation{}
+	}
+	return t.InternalOwnerGroupID
+}
+func (t *CreateControlImplementation_CreateControlImplementation_ControlImplementation) GetInternalOwnerIdentityHolderID() *string {
+	if t == nil {
+		t = &CreateControlImplementation_CreateControlImplementation_ControlImplementation{}
+	}
+	return t.InternalOwnerIdentityHolderID
+}
+func (t *CreateControlImplementation_CreateControlImplementation_ControlImplementation) GetInternalOwnerUserID() *string {
+	if t == nil {
+		t = &CreateControlImplementation_CreateControlImplementation_ControlImplementation{}
+	}
+	return t.InternalOwnerUserID
 }
 func (t *CreateControlImplementation_CreateControlImplementation_ControlImplementation) GetManagedBy() *string {
 	if t == nil {
@@ -21186,6 +21369,12 @@ func (t *CreateControlImplementation_CreateControlImplementation_ControlImplemen
 		t = &CreateControlImplementation_CreateControlImplementation_ControlImplementation{}
 	}
 	return t.Tags
+}
+func (t *CreateControlImplementation_CreateControlImplementation_ControlImplementation) GetTitle() *string {
+	if t == nil {
+		t = &CreateControlImplementation_CreateControlImplementation_ControlImplementation{}
+	}
+	return t.Title
 }
 func (t *CreateControlImplementation_CreateControlImplementation_ControlImplementation) GetUpdatedAt() *time.Time {
 	if t == nil {
@@ -21537,27 +21726,36 @@ func (t *GetControlImplementationByID_ControlImplementation_Subcontrols) GetEdge
 }
 
 type GetControlImplementationByID_ControlImplementation struct {
-	Controls           GetControlImplementationByID_ControlImplementation_Controls    "json:\"controls\" graphql:\"controls\""
-	CreatedAt          *time.Time                                                     "json:\"createdAt,omitempty\" graphql:\"createdAt\""
-	CreatedBy          *string                                                        "json:\"createdBy,omitempty\" graphql:\"createdBy\""
-	Details            *string                                                        "json:\"details,omitempty\" graphql:\"details\""
-	DetailsJSON        []any                                                          "json:\"detailsJSON,omitempty\" graphql:\"detailsJSON\""
-	ExternalID         *string                                                        "json:\"externalID,omitempty\" graphql:\"externalID\""
-	ID                 string                                                         "json:\"id\" graphql:\"id\""
-	ImplementationDate *time.Time                                                     "json:\"implementationDate,omitempty\" graphql:\"implementationDate\""
-	IntegrationRunID   *string                                                        "json:\"integrationRunID,omitempty\" graphql:\"integrationRunID\""
-	ManagedBy          *string                                                        "json:\"managedBy,omitempty\" graphql:\"managedBy\""
-	OwnerID            *string                                                        "json:\"ownerID,omitempty\" graphql:\"ownerID\""
-	SourceDefinitionID *string                                                        "json:\"sourceDefinitionID,omitempty\" graphql:\"sourceDefinitionID\""
-	SourceInstanceID   *string                                                        "json:\"sourceInstanceID,omitempty\" graphql:\"sourceInstanceID\""
-	SourceKey          *string                                                        "json:\"sourceKey,omitempty\" graphql:\"sourceKey\""
-	Status             *enums.DocumentStatus                                          "json:\"status,omitempty\" graphql:\"status\""
-	Subcontrols        GetControlImplementationByID_ControlImplementation_Subcontrols "json:\"subcontrols\" graphql:\"subcontrols\""
-	Tags               []string                                                       "json:\"tags,omitempty\" graphql:\"tags\""
-	UpdatedAt          *time.Time                                                     "json:\"updatedAt,omitempty\" graphql:\"updatedAt\""
-	UpdatedBy          *string                                                        "json:\"updatedBy,omitempty\" graphql:\"updatedBy\""
-	VerificationDate   *time.Time                                                     "json:\"verificationDate,omitempty\" graphql:\"verificationDate\""
-	Verified           *bool                                                          "json:\"verified,omitempty\" graphql:\"verified\""
+	Controls                      GetControlImplementationByID_ControlImplementation_Controls    "json:\"controls\" graphql:\"controls\""
+	CreatedAt                     *time.Time                                                     "json:\"createdAt,omitempty\" graphql:\"createdAt\""
+	CreatedBy                     *string                                                        "json:\"createdBy,omitempty\" graphql:\"createdBy\""
+	DelegateGroupID               *string                                                        "json:\"delegateGroupID,omitempty\" graphql:\"delegateGroupID\""
+	DelegateIdentityHolderID      *string                                                        "json:\"delegateIdentityHolderID,omitempty\" graphql:\"delegateIdentityHolderID\""
+	DelegateName                  *string                                                        "json:\"delegateName,omitempty\" graphql:\"delegateName\""
+	DelegateUserID                *string                                                        "json:\"delegateUserID,omitempty\" graphql:\"delegateUserID\""
+	Details                       *string                                                        "json:\"details,omitempty\" graphql:\"details\""
+	DetailsJSON                   []any                                                          "json:\"detailsJSON,omitempty\" graphql:\"detailsJSON\""
+	ExternalID                    *string                                                        "json:\"externalID,omitempty\" graphql:\"externalID\""
+	ID                            string                                                         "json:\"id\" graphql:\"id\""
+	ImplementationDate            *time.Time                                                     "json:\"implementationDate,omitempty\" graphql:\"implementationDate\""
+	IntegrationRunID              *string                                                        "json:\"integrationRunID,omitempty\" graphql:\"integrationRunID\""
+	InternalOwner                 *string                                                        "json:\"internalOwner,omitempty\" graphql:\"internalOwner\""
+	InternalOwnerGroupID          *string                                                        "json:\"internalOwnerGroupID,omitempty\" graphql:\"internalOwnerGroupID\""
+	InternalOwnerIdentityHolderID *string                                                        "json:\"internalOwnerIdentityHolderID,omitempty\" graphql:\"internalOwnerIdentityHolderID\""
+	InternalOwnerUserID           *string                                                        "json:\"internalOwnerUserID,omitempty\" graphql:\"internalOwnerUserID\""
+	ManagedBy                     *string                                                        "json:\"managedBy,omitempty\" graphql:\"managedBy\""
+	OwnerID                       *string                                                        "json:\"ownerID,omitempty\" graphql:\"ownerID\""
+	SourceDefinitionID            *string                                                        "json:\"sourceDefinitionID,omitempty\" graphql:\"sourceDefinitionID\""
+	SourceInstanceID              *string                                                        "json:\"sourceInstanceID,omitempty\" graphql:\"sourceInstanceID\""
+	SourceKey                     *string                                                        "json:\"sourceKey,omitempty\" graphql:\"sourceKey\""
+	Status                        *enums.DocumentStatus                                          "json:\"status,omitempty\" graphql:\"status\""
+	Subcontrols                   GetControlImplementationByID_ControlImplementation_Subcontrols "json:\"subcontrols\" graphql:\"subcontrols\""
+	Tags                          []string                                                       "json:\"tags,omitempty\" graphql:\"tags\""
+	Title                         *string                                                        "json:\"title,omitempty\" graphql:\"title\""
+	UpdatedAt                     *time.Time                                                     "json:\"updatedAt,omitempty\" graphql:\"updatedAt\""
+	UpdatedBy                     *string                                                        "json:\"updatedBy,omitempty\" graphql:\"updatedBy\""
+	VerificationDate              *time.Time                                                     "json:\"verificationDate,omitempty\" graphql:\"verificationDate\""
+	Verified                      *bool                                                          "json:\"verified,omitempty\" graphql:\"verified\""
 }
 
 func (t *GetControlImplementationByID_ControlImplementation) GetControls() *GetControlImplementationByID_ControlImplementation_Controls {
@@ -21577,6 +21775,30 @@ func (t *GetControlImplementationByID_ControlImplementation) GetCreatedBy() *str
 		t = &GetControlImplementationByID_ControlImplementation{}
 	}
 	return t.CreatedBy
+}
+func (t *GetControlImplementationByID_ControlImplementation) GetDelegateGroupID() *string {
+	if t == nil {
+		t = &GetControlImplementationByID_ControlImplementation{}
+	}
+	return t.DelegateGroupID
+}
+func (t *GetControlImplementationByID_ControlImplementation) GetDelegateIdentityHolderID() *string {
+	if t == nil {
+		t = &GetControlImplementationByID_ControlImplementation{}
+	}
+	return t.DelegateIdentityHolderID
+}
+func (t *GetControlImplementationByID_ControlImplementation) GetDelegateName() *string {
+	if t == nil {
+		t = &GetControlImplementationByID_ControlImplementation{}
+	}
+	return t.DelegateName
+}
+func (t *GetControlImplementationByID_ControlImplementation) GetDelegateUserID() *string {
+	if t == nil {
+		t = &GetControlImplementationByID_ControlImplementation{}
+	}
+	return t.DelegateUserID
 }
 func (t *GetControlImplementationByID_ControlImplementation) GetDetails() *string {
 	if t == nil {
@@ -21613,6 +21835,30 @@ func (t *GetControlImplementationByID_ControlImplementation) GetIntegrationRunID
 		t = &GetControlImplementationByID_ControlImplementation{}
 	}
 	return t.IntegrationRunID
+}
+func (t *GetControlImplementationByID_ControlImplementation) GetInternalOwner() *string {
+	if t == nil {
+		t = &GetControlImplementationByID_ControlImplementation{}
+	}
+	return t.InternalOwner
+}
+func (t *GetControlImplementationByID_ControlImplementation) GetInternalOwnerGroupID() *string {
+	if t == nil {
+		t = &GetControlImplementationByID_ControlImplementation{}
+	}
+	return t.InternalOwnerGroupID
+}
+func (t *GetControlImplementationByID_ControlImplementation) GetInternalOwnerIdentityHolderID() *string {
+	if t == nil {
+		t = &GetControlImplementationByID_ControlImplementation{}
+	}
+	return t.InternalOwnerIdentityHolderID
+}
+func (t *GetControlImplementationByID_ControlImplementation) GetInternalOwnerUserID() *string {
+	if t == nil {
+		t = &GetControlImplementationByID_ControlImplementation{}
+	}
+	return t.InternalOwnerUserID
 }
 func (t *GetControlImplementationByID_ControlImplementation) GetManagedBy() *string {
 	if t == nil {
@@ -21661,6 +21907,12 @@ func (t *GetControlImplementationByID_ControlImplementation) GetTags() []string 
 		t = &GetControlImplementationByID_ControlImplementation{}
 	}
 	return t.Tags
+}
+func (t *GetControlImplementationByID_ControlImplementation) GetTitle() *string {
+	if t == nil {
+		t = &GetControlImplementationByID_ControlImplementation{}
+	}
+	return t.Title
 }
 func (t *GetControlImplementationByID_ControlImplementation) GetUpdatedAt() *time.Time {
 	if t == nil {
@@ -21990,27 +22242,36 @@ func (t *UpdateControlImplementation_UpdateControlImplementation_ControlImplemen
 }
 
 type UpdateControlImplementation_UpdateControlImplementation_ControlImplementation struct {
-	Controls           UpdateControlImplementation_UpdateControlImplementation_ControlImplementation_Controls    "json:\"controls\" graphql:\"controls\""
-	CreatedAt          *time.Time                                                                                "json:\"createdAt,omitempty\" graphql:\"createdAt\""
-	CreatedBy          *string                                                                                   "json:\"createdBy,omitempty\" graphql:\"createdBy\""
-	Details            *string                                                                                   "json:\"details,omitempty\" graphql:\"details\""
-	DetailsJSON        []any                                                                                     "json:\"detailsJSON,omitempty\" graphql:\"detailsJSON\""
-	ExternalID         *string                                                                                   "json:\"externalID,omitempty\" graphql:\"externalID\""
-	ID                 string                                                                                    "json:\"id\" graphql:\"id\""
-	ImplementationDate *time.Time                                                                                "json:\"implementationDate,omitempty\" graphql:\"implementationDate\""
-	IntegrationRunID   *string                                                                                   "json:\"integrationRunID,omitempty\" graphql:\"integrationRunID\""
-	ManagedBy          *string                                                                                   "json:\"managedBy,omitempty\" graphql:\"managedBy\""
-	OwnerID            *string                                                                                   "json:\"ownerID,omitempty\" graphql:\"ownerID\""
-	SourceDefinitionID *string                                                                                   "json:\"sourceDefinitionID,omitempty\" graphql:\"sourceDefinitionID\""
-	SourceInstanceID   *string                                                                                   "json:\"sourceInstanceID,omitempty\" graphql:\"sourceInstanceID\""
-	SourceKey          *string                                                                                   "json:\"sourceKey,omitempty\" graphql:\"sourceKey\""
-	Status             *enums.DocumentStatus                                                                     "json:\"status,omitempty\" graphql:\"status\""
-	Subcontrols        UpdateControlImplementation_UpdateControlImplementation_ControlImplementation_Subcontrols "json:\"subcontrols\" graphql:\"subcontrols\""
-	Tags               []string                                                                                  "json:\"tags,omitempty\" graphql:\"tags\""
-	UpdatedAt          *time.Time                                                                                "json:\"updatedAt,omitempty\" graphql:\"updatedAt\""
-	UpdatedBy          *string                                                                                   "json:\"updatedBy,omitempty\" graphql:\"updatedBy\""
-	VerificationDate   *time.Time                                                                                "json:\"verificationDate,omitempty\" graphql:\"verificationDate\""
-	Verified           *bool                                                                                     "json:\"verified,omitempty\" graphql:\"verified\""
+	Controls                      UpdateControlImplementation_UpdateControlImplementation_ControlImplementation_Controls    "json:\"controls\" graphql:\"controls\""
+	CreatedAt                     *time.Time                                                                                "json:\"createdAt,omitempty\" graphql:\"createdAt\""
+	CreatedBy                     *string                                                                                   "json:\"createdBy,omitempty\" graphql:\"createdBy\""
+	DelegateGroupID               *string                                                                                   "json:\"delegateGroupID,omitempty\" graphql:\"delegateGroupID\""
+	DelegateIdentityHolderID      *string                                                                                   "json:\"delegateIdentityHolderID,omitempty\" graphql:\"delegateIdentityHolderID\""
+	DelegateName                  *string                                                                                   "json:\"delegateName,omitempty\" graphql:\"delegateName\""
+	DelegateUserID                *string                                                                                   "json:\"delegateUserID,omitempty\" graphql:\"delegateUserID\""
+	Details                       *string                                                                                   "json:\"details,omitempty\" graphql:\"details\""
+	DetailsJSON                   []any                                                                                     "json:\"detailsJSON,omitempty\" graphql:\"detailsJSON\""
+	ExternalID                    *string                                                                                   "json:\"externalID,omitempty\" graphql:\"externalID\""
+	ID                            string                                                                                    "json:\"id\" graphql:\"id\""
+	ImplementationDate            *time.Time                                                                                "json:\"implementationDate,omitempty\" graphql:\"implementationDate\""
+	IntegrationRunID              *string                                                                                   "json:\"integrationRunID,omitempty\" graphql:\"integrationRunID\""
+	InternalOwner                 *string                                                                                   "json:\"internalOwner,omitempty\" graphql:\"internalOwner\""
+	InternalOwnerGroupID          *string                                                                                   "json:\"internalOwnerGroupID,omitempty\" graphql:\"internalOwnerGroupID\""
+	InternalOwnerIdentityHolderID *string                                                                                   "json:\"internalOwnerIdentityHolderID,omitempty\" graphql:\"internalOwnerIdentityHolderID\""
+	InternalOwnerUserID           *string                                                                                   "json:\"internalOwnerUserID,omitempty\" graphql:\"internalOwnerUserID\""
+	ManagedBy                     *string                                                                                   "json:\"managedBy,omitempty\" graphql:\"managedBy\""
+	OwnerID                       *string                                                                                   "json:\"ownerID,omitempty\" graphql:\"ownerID\""
+	SourceDefinitionID            *string                                                                                   "json:\"sourceDefinitionID,omitempty\" graphql:\"sourceDefinitionID\""
+	SourceInstanceID              *string                                                                                   "json:\"sourceInstanceID,omitempty\" graphql:\"sourceInstanceID\""
+	SourceKey                     *string                                                                                   "json:\"sourceKey,omitempty\" graphql:\"sourceKey\""
+	Status                        *enums.DocumentStatus                                                                     "json:\"status,omitempty\" graphql:\"status\""
+	Subcontrols                   UpdateControlImplementation_UpdateControlImplementation_ControlImplementation_Subcontrols "json:\"subcontrols\" graphql:\"subcontrols\""
+	Tags                          []string                                                                                  "json:\"tags,omitempty\" graphql:\"tags\""
+	Title                         *string                                                                                   "json:\"title,omitempty\" graphql:\"title\""
+	UpdatedAt                     *time.Time                                                                                "json:\"updatedAt,omitempty\" graphql:\"updatedAt\""
+	UpdatedBy                     *string                                                                                   "json:\"updatedBy,omitempty\" graphql:\"updatedBy\""
+	VerificationDate              *time.Time                                                                                "json:\"verificationDate,omitempty\" graphql:\"verificationDate\""
+	Verified                      *bool                                                                                     "json:\"verified,omitempty\" graphql:\"verified\""
 }
 
 func (t *UpdateControlImplementation_UpdateControlImplementation_ControlImplementation) GetControls() *UpdateControlImplementation_UpdateControlImplementation_ControlImplementation_Controls {
@@ -22030,6 +22291,30 @@ func (t *UpdateControlImplementation_UpdateControlImplementation_ControlImplemen
 		t = &UpdateControlImplementation_UpdateControlImplementation_ControlImplementation{}
 	}
 	return t.CreatedBy
+}
+func (t *UpdateControlImplementation_UpdateControlImplementation_ControlImplementation) GetDelegateGroupID() *string {
+	if t == nil {
+		t = &UpdateControlImplementation_UpdateControlImplementation_ControlImplementation{}
+	}
+	return t.DelegateGroupID
+}
+func (t *UpdateControlImplementation_UpdateControlImplementation_ControlImplementation) GetDelegateIdentityHolderID() *string {
+	if t == nil {
+		t = &UpdateControlImplementation_UpdateControlImplementation_ControlImplementation{}
+	}
+	return t.DelegateIdentityHolderID
+}
+func (t *UpdateControlImplementation_UpdateControlImplementation_ControlImplementation) GetDelegateName() *string {
+	if t == nil {
+		t = &UpdateControlImplementation_UpdateControlImplementation_ControlImplementation{}
+	}
+	return t.DelegateName
+}
+func (t *UpdateControlImplementation_UpdateControlImplementation_ControlImplementation) GetDelegateUserID() *string {
+	if t == nil {
+		t = &UpdateControlImplementation_UpdateControlImplementation_ControlImplementation{}
+	}
+	return t.DelegateUserID
 }
 func (t *UpdateControlImplementation_UpdateControlImplementation_ControlImplementation) GetDetails() *string {
 	if t == nil {
@@ -22066,6 +22351,30 @@ func (t *UpdateControlImplementation_UpdateControlImplementation_ControlImplemen
 		t = &UpdateControlImplementation_UpdateControlImplementation_ControlImplementation{}
 	}
 	return t.IntegrationRunID
+}
+func (t *UpdateControlImplementation_UpdateControlImplementation_ControlImplementation) GetInternalOwner() *string {
+	if t == nil {
+		t = &UpdateControlImplementation_UpdateControlImplementation_ControlImplementation{}
+	}
+	return t.InternalOwner
+}
+func (t *UpdateControlImplementation_UpdateControlImplementation_ControlImplementation) GetInternalOwnerGroupID() *string {
+	if t == nil {
+		t = &UpdateControlImplementation_UpdateControlImplementation_ControlImplementation{}
+	}
+	return t.InternalOwnerGroupID
+}
+func (t *UpdateControlImplementation_UpdateControlImplementation_ControlImplementation) GetInternalOwnerIdentityHolderID() *string {
+	if t == nil {
+		t = &UpdateControlImplementation_UpdateControlImplementation_ControlImplementation{}
+	}
+	return t.InternalOwnerIdentityHolderID
+}
+func (t *UpdateControlImplementation_UpdateControlImplementation_ControlImplementation) GetInternalOwnerUserID() *string {
+	if t == nil {
+		t = &UpdateControlImplementation_UpdateControlImplementation_ControlImplementation{}
+	}
+	return t.InternalOwnerUserID
 }
 func (t *UpdateControlImplementation_UpdateControlImplementation_ControlImplementation) GetManagedBy() *string {
 	if t == nil {
@@ -22114,6 +22423,12 @@ func (t *UpdateControlImplementation_UpdateControlImplementation_ControlImplemen
 		t = &UpdateControlImplementation_UpdateControlImplementation_ControlImplementation{}
 	}
 	return t.Tags
+}
+func (t *UpdateControlImplementation_UpdateControlImplementation_ControlImplementation) GetTitle() *string {
+	if t == nil {
+		t = &UpdateControlImplementation_UpdateControlImplementation_ControlImplementation{}
+	}
+	return t.Title
 }
 func (t *UpdateControlImplementation_UpdateControlImplementation_ControlImplementation) GetUpdatedAt() *time.Time {
 	if t == nil {
@@ -82677,40 +82992,58 @@ func (t *UpdateReport_UpdateReport) GetReport() *UpdateReport_UpdateReport_Repor
 }
 
 type CreateBulkCSVReview_CreateBulkCSVReview_Reviews struct {
-	Approved           *bool               "json:\"approved,omitempty\" graphql:\"approved\""
-	ApprovedAt         *models.DateTime    "json:\"approvedAt,omitempty\" graphql:\"approvedAt\""
-	Category           *string             "json:\"category,omitempty\" graphql:\"category\""
-	Classification     *string             "json:\"classification,omitempty\" graphql:\"classification\""
-	CreatedAt          *time.Time          "json:\"createdAt,omitempty\" graphql:\"createdAt\""
-	CreatedBy          *string             "json:\"createdBy,omitempty\" graphql:\"createdBy\""
-	Details            *string             "json:\"details,omitempty\" graphql:\"details\""
-	EnvironmentID      *string             "json:\"environmentID,omitempty\" graphql:\"environmentID\""
-	EnvironmentName    *string             "json:\"environmentName,omitempty\" graphql:\"environmentName\""
-	ExternalID         *string             "json:\"externalID,omitempty\" graphql:\"externalID\""
-	ExternalOwnerID    *string             "json:\"externalOwnerID,omitempty\" graphql:\"externalOwnerID\""
-	ExternalURI        *string             "json:\"externalURI,omitempty\" graphql:\"externalURI\""
-	ID                 string              "json:\"id\" graphql:\"id\""
-	IntegrationRunID   *string             "json:\"integrationRunID,omitempty\" graphql:\"integrationRunID\""
-	ManagedBy          *string             "json:\"managedBy,omitempty\" graphql:\"managedBy\""
-	Metadata           map[string]any      "json:\"metadata,omitempty\" graphql:\"metadata\""
-	RawPayload         map[string]any      "json:\"rawPayload,omitempty\" graphql:\"rawPayload\""
-	ReportedAt         *models.DateTime    "json:\"reportedAt,omitempty\" graphql:\"reportedAt\""
-	Reporter           *string             "json:\"reporter,omitempty\" graphql:\"reporter\""
-	ReviewedAt         *models.DateTime    "json:\"reviewedAt,omitempty\" graphql:\"reviewedAt\""
-	ReviewerID         *string             "json:\"reviewerID,omitempty\" graphql:\"reviewerID\""
-	ScopeID            *string             "json:\"scopeID,omitempty\" graphql:\"scopeID\""
-	ScopeName          *string             "json:\"scopeName,omitempty\" graphql:\"scopeName\""
-	Source             *string             "json:\"source,omitempty\" graphql:\"source\""
-	SourceDefinitionID *string             "json:\"sourceDefinitionID,omitempty\" graphql:\"sourceDefinitionID\""
-	SourceInstanceID   *string             "json:\"sourceInstanceID,omitempty\" graphql:\"sourceInstanceID\""
-	SourceKey          *string             "json:\"sourceKey,omitempty\" graphql:\"sourceKey\""
-	State              *string             "json:\"state,omitempty\" graphql:\"state\""
-	Status             *enums.ReviewStatus "json:\"status,omitempty\" graphql:\"status\""
-	Summary            *string             "json:\"summary,omitempty\" graphql:\"summary\""
-	Tags               []string            "json:\"tags,omitempty\" graphql:\"tags\""
-	Title              string              "json:\"title\" graphql:\"title\""
-	UpdatedAt          *time.Time          "json:\"updatedAt,omitempty\" graphql:\"updatedAt\""
-	UpdatedBy          *string             "json:\"updatedBy,omitempty\" graphql:\"updatedBy\""
+	Approved                      *bool               "json:\"approved,omitempty\" graphql:\"approved\""
+	ApprovedAt                    *models.DateTime    "json:\"approvedAt,omitempty\" graphql:\"approvedAt\""
+	Category                      *string             "json:\"category,omitempty\" graphql:\"category\""
+	Classification                *string             "json:\"classification,omitempty\" graphql:\"classification\""
+	CreatedAt                     *time.Time          "json:\"createdAt,omitempty\" graphql:\"createdAt\""
+	CreatedBy                     *string             "json:\"createdBy,omitempty\" graphql:\"createdBy\""
+	DelegateGroupID               *string             "json:\"delegateGroupID,omitempty\" graphql:\"delegateGroupID\""
+	DelegateIdentityHolderID      *string             "json:\"delegateIdentityHolderID,omitempty\" graphql:\"delegateIdentityHolderID\""
+	DelegateName                  *string             "json:\"delegateName,omitempty\" graphql:\"delegateName\""
+	DelegateUserID                *string             "json:\"delegateUserID,omitempty\" graphql:\"delegateUserID\""
+	Details                       *string             "json:\"details,omitempty\" graphql:\"details\""
+	EnvironmentID                 *string             "json:\"environmentID,omitempty\" graphql:\"environmentID\""
+	EnvironmentName               *string             "json:\"environmentName,omitempty\" graphql:\"environmentName\""
+	ExternalID                    *string             "json:\"externalID,omitempty\" graphql:\"externalID\""
+	ExternalOwnerID               *string             "json:\"externalOwnerID,omitempty\" graphql:\"externalOwnerID\""
+	ExternalURI                   *string             "json:\"externalURI,omitempty\" graphql:\"externalURI\""
+	ID                            string              "json:\"id\" graphql:\"id\""
+	IntegrationRunID              *string             "json:\"integrationRunID,omitempty\" graphql:\"integrationRunID\""
+	InternalOwner                 *string             "json:\"internalOwner,omitempty\" graphql:\"internalOwner\""
+	InternalOwnerGroupID          *string             "json:\"internalOwnerGroupID,omitempty\" graphql:\"internalOwnerGroupID\""
+	InternalOwnerIdentityHolderID *string             "json:\"internalOwnerIdentityHolderID,omitempty\" graphql:\"internalOwnerIdentityHolderID\""
+	InternalOwnerUserID           *string             "json:\"internalOwnerUserID,omitempty\" graphql:\"internalOwnerUserID\""
+	ManagedBy                     *string             "json:\"managedBy,omitempty\" graphql:\"managedBy\""
+	Metadata                      map[string]any      "json:\"metadata,omitempty\" graphql:\"metadata\""
+	RawPayload                    map[string]any      "json:\"rawPayload,omitempty\" graphql:\"rawPayload\""
+	ReportedAt                    *models.DateTime    "json:\"reportedAt,omitempty\" graphql:\"reportedAt\""
+	Reporter                      *string             "json:\"reporter,omitempty\" graphql:\"reporter\""
+	ReviewClassificationID        *string             "json:\"reviewClassificationID,omitempty\" graphql:\"reviewClassificationID\""
+	ReviewClassificationName      *string             "json:\"reviewClassificationName,omitempty\" graphql:\"reviewClassificationName\""
+	ReviewKindID                  *string             "json:\"reviewKindID,omitempty\" graphql:\"reviewKindID\""
+	ReviewKindName                *string             "json:\"reviewKindName,omitempty\" graphql:\"reviewKindName\""
+	ReviewStateID                 *string             "json:\"reviewStateID,omitempty\" graphql:\"reviewStateID\""
+	ReviewStateName               *string             "json:\"reviewStateName,omitempty\" graphql:\"reviewStateName\""
+	ReviewedAt                    *models.DateTime    "json:\"reviewedAt,omitempty\" graphql:\"reviewedAt\""
+	ReviewedBy                    *string             "json:\"reviewedBy,omitempty\" graphql:\"reviewedBy\""
+	ReviewedByGroupID             *string             "json:\"reviewedByGroupID,omitempty\" graphql:\"reviewedByGroupID\""
+	ReviewedByIdentityHolderID    *string             "json:\"reviewedByIdentityHolderID,omitempty\" graphql:\"reviewedByIdentityHolderID\""
+	ReviewedByUserID              *string             "json:\"reviewedByUserID,omitempty\" graphql:\"reviewedByUserID\""
+	ReviewerID                    *string             "json:\"reviewerID,omitempty\" graphql:\"reviewerID\""
+	ScopeID                       *string             "json:\"scopeID,omitempty\" graphql:\"scopeID\""
+	ScopeName                     *string             "json:\"scopeName,omitempty\" graphql:\"scopeName\""
+	Source                        *string             "json:\"source,omitempty\" graphql:\"source\""
+	SourceDefinitionID            *string             "json:\"sourceDefinitionID,omitempty\" graphql:\"sourceDefinitionID\""
+	SourceInstanceID              *string             "json:\"sourceInstanceID,omitempty\" graphql:\"sourceInstanceID\""
+	SourceKey                     *string             "json:\"sourceKey,omitempty\" graphql:\"sourceKey\""
+	State                         *string             "json:\"state,omitempty\" graphql:\"state\""
+	Status                        *enums.ReviewStatus "json:\"status,omitempty\" graphql:\"status\""
+	Summary                       *string             "json:\"summary,omitempty\" graphql:\"summary\""
+	Tags                          []string            "json:\"tags,omitempty\" graphql:\"tags\""
+	Title                         string              "json:\"title\" graphql:\"title\""
+	UpdatedAt                     *time.Time          "json:\"updatedAt,omitempty\" graphql:\"updatedAt\""
+	UpdatedBy                     *string             "json:\"updatedBy,omitempty\" graphql:\"updatedBy\""
 }
 
 func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetApproved() *bool {
@@ -82748,6 +83081,30 @@ func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetCreatedBy() *string
 		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
 	}
 	return t.CreatedBy
+}
+func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetDelegateGroupID() *string {
+	if t == nil {
+		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
+	}
+	return t.DelegateGroupID
+}
+func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetDelegateIdentityHolderID() *string {
+	if t == nil {
+		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
+	}
+	return t.DelegateIdentityHolderID
+}
+func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetDelegateName() *string {
+	if t == nil {
+		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
+	}
+	return t.DelegateName
+}
+func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetDelegateUserID() *string {
+	if t == nil {
+		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
+	}
+	return t.DelegateUserID
 }
 func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetDetails() *string {
 	if t == nil {
@@ -82797,6 +83154,30 @@ func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetIntegrationRunID() 
 	}
 	return t.IntegrationRunID
 }
+func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetInternalOwner() *string {
+	if t == nil {
+		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
+	}
+	return t.InternalOwner
+}
+func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetInternalOwnerGroupID() *string {
+	if t == nil {
+		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
+	}
+	return t.InternalOwnerGroupID
+}
+func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetInternalOwnerIdentityHolderID() *string {
+	if t == nil {
+		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
+	}
+	return t.InternalOwnerIdentityHolderID
+}
+func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetInternalOwnerUserID() *string {
+	if t == nil {
+		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
+	}
+	return t.InternalOwnerUserID
+}
 func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetManagedBy() *string {
 	if t == nil {
 		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
@@ -82827,11 +83208,71 @@ func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetReporter() *string 
 	}
 	return t.Reporter
 }
+func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetReviewClassificationID() *string {
+	if t == nil {
+		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
+	}
+	return t.ReviewClassificationID
+}
+func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetReviewClassificationName() *string {
+	if t == nil {
+		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
+	}
+	return t.ReviewClassificationName
+}
+func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetReviewKindID() *string {
+	if t == nil {
+		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
+	}
+	return t.ReviewKindID
+}
+func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetReviewKindName() *string {
+	if t == nil {
+		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
+	}
+	return t.ReviewKindName
+}
+func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetReviewStateID() *string {
+	if t == nil {
+		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
+	}
+	return t.ReviewStateID
+}
+func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetReviewStateName() *string {
+	if t == nil {
+		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
+	}
+	return t.ReviewStateName
+}
 func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetReviewedAt() *models.DateTime {
 	if t == nil {
 		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
 	}
 	return t.ReviewedAt
+}
+func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetReviewedBy() *string {
+	if t == nil {
+		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
+	}
+	return t.ReviewedBy
+}
+func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetReviewedByGroupID() *string {
+	if t == nil {
+		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
+	}
+	return t.ReviewedByGroupID
+}
+func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetReviewedByIdentityHolderID() *string {
+	if t == nil {
+		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
+	}
+	return t.ReviewedByIdentityHolderID
+}
+func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetReviewedByUserID() *string {
+	if t == nil {
+		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
+	}
+	return t.ReviewedByUserID
 }
 func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetReviewerID() *string {
 	if t == nil {
@@ -82930,40 +83371,58 @@ func (t *CreateBulkCSVReview_CreateBulkCSVReview) GetReviews() []*CreateBulkCSVR
 }
 
 type CreateBulkReview_CreateBulkReview_Reviews struct {
-	Approved           *bool               "json:\"approved,omitempty\" graphql:\"approved\""
-	ApprovedAt         *models.DateTime    "json:\"approvedAt,omitempty\" graphql:\"approvedAt\""
-	Category           *string             "json:\"category,omitempty\" graphql:\"category\""
-	Classification     *string             "json:\"classification,omitempty\" graphql:\"classification\""
-	CreatedAt          *time.Time          "json:\"createdAt,omitempty\" graphql:\"createdAt\""
-	CreatedBy          *string             "json:\"createdBy,omitempty\" graphql:\"createdBy\""
-	Details            *string             "json:\"details,omitempty\" graphql:\"details\""
-	EnvironmentID      *string             "json:\"environmentID,omitempty\" graphql:\"environmentID\""
-	EnvironmentName    *string             "json:\"environmentName,omitempty\" graphql:\"environmentName\""
-	ExternalID         *string             "json:\"externalID,omitempty\" graphql:\"externalID\""
-	ExternalOwnerID    *string             "json:\"externalOwnerID,omitempty\" graphql:\"externalOwnerID\""
-	ExternalURI        *string             "json:\"externalURI,omitempty\" graphql:\"externalURI\""
-	ID                 string              "json:\"id\" graphql:\"id\""
-	IntegrationRunID   *string             "json:\"integrationRunID,omitempty\" graphql:\"integrationRunID\""
-	ManagedBy          *string             "json:\"managedBy,omitempty\" graphql:\"managedBy\""
-	Metadata           map[string]any      "json:\"metadata,omitempty\" graphql:\"metadata\""
-	RawPayload         map[string]any      "json:\"rawPayload,omitempty\" graphql:\"rawPayload\""
-	ReportedAt         *models.DateTime    "json:\"reportedAt,omitempty\" graphql:\"reportedAt\""
-	Reporter           *string             "json:\"reporter,omitempty\" graphql:\"reporter\""
-	ReviewedAt         *models.DateTime    "json:\"reviewedAt,omitempty\" graphql:\"reviewedAt\""
-	ReviewerID         *string             "json:\"reviewerID,omitempty\" graphql:\"reviewerID\""
-	ScopeID            *string             "json:\"scopeID,omitempty\" graphql:\"scopeID\""
-	ScopeName          *string             "json:\"scopeName,omitempty\" graphql:\"scopeName\""
-	Source             *string             "json:\"source,omitempty\" graphql:\"source\""
-	SourceDefinitionID *string             "json:\"sourceDefinitionID,omitempty\" graphql:\"sourceDefinitionID\""
-	SourceInstanceID   *string             "json:\"sourceInstanceID,omitempty\" graphql:\"sourceInstanceID\""
-	SourceKey          *string             "json:\"sourceKey,omitempty\" graphql:\"sourceKey\""
-	State              *string             "json:\"state,omitempty\" graphql:\"state\""
-	Status             *enums.ReviewStatus "json:\"status,omitempty\" graphql:\"status\""
-	Summary            *string             "json:\"summary,omitempty\" graphql:\"summary\""
-	Tags               []string            "json:\"tags,omitempty\" graphql:\"tags\""
-	Title              string              "json:\"title\" graphql:\"title\""
-	UpdatedAt          *time.Time          "json:\"updatedAt,omitempty\" graphql:\"updatedAt\""
-	UpdatedBy          *string             "json:\"updatedBy,omitempty\" graphql:\"updatedBy\""
+	Approved                      *bool               "json:\"approved,omitempty\" graphql:\"approved\""
+	ApprovedAt                    *models.DateTime    "json:\"approvedAt,omitempty\" graphql:\"approvedAt\""
+	Category                      *string             "json:\"category,omitempty\" graphql:\"category\""
+	Classification                *string             "json:\"classification,omitempty\" graphql:\"classification\""
+	CreatedAt                     *time.Time          "json:\"createdAt,omitempty\" graphql:\"createdAt\""
+	CreatedBy                     *string             "json:\"createdBy,omitempty\" graphql:\"createdBy\""
+	DelegateGroupID               *string             "json:\"delegateGroupID,omitempty\" graphql:\"delegateGroupID\""
+	DelegateIdentityHolderID      *string             "json:\"delegateIdentityHolderID,omitempty\" graphql:\"delegateIdentityHolderID\""
+	DelegateName                  *string             "json:\"delegateName,omitempty\" graphql:\"delegateName\""
+	DelegateUserID                *string             "json:\"delegateUserID,omitempty\" graphql:\"delegateUserID\""
+	Details                       *string             "json:\"details,omitempty\" graphql:\"details\""
+	EnvironmentID                 *string             "json:\"environmentID,omitempty\" graphql:\"environmentID\""
+	EnvironmentName               *string             "json:\"environmentName,omitempty\" graphql:\"environmentName\""
+	ExternalID                    *string             "json:\"externalID,omitempty\" graphql:\"externalID\""
+	ExternalOwnerID               *string             "json:\"externalOwnerID,omitempty\" graphql:\"externalOwnerID\""
+	ExternalURI                   *string             "json:\"externalURI,omitempty\" graphql:\"externalURI\""
+	ID                            string              "json:\"id\" graphql:\"id\""
+	IntegrationRunID              *string             "json:\"integrationRunID,omitempty\" graphql:\"integrationRunID\""
+	InternalOwner                 *string             "json:\"internalOwner,omitempty\" graphql:\"internalOwner\""
+	InternalOwnerGroupID          *string             "json:\"internalOwnerGroupID,omitempty\" graphql:\"internalOwnerGroupID\""
+	InternalOwnerIdentityHolderID *string             "json:\"internalOwnerIdentityHolderID,omitempty\" graphql:\"internalOwnerIdentityHolderID\""
+	InternalOwnerUserID           *string             "json:\"internalOwnerUserID,omitempty\" graphql:\"internalOwnerUserID\""
+	ManagedBy                     *string             "json:\"managedBy,omitempty\" graphql:\"managedBy\""
+	Metadata                      map[string]any      "json:\"metadata,omitempty\" graphql:\"metadata\""
+	RawPayload                    map[string]any      "json:\"rawPayload,omitempty\" graphql:\"rawPayload\""
+	ReportedAt                    *models.DateTime    "json:\"reportedAt,omitempty\" graphql:\"reportedAt\""
+	Reporter                      *string             "json:\"reporter,omitempty\" graphql:\"reporter\""
+	ReviewClassificationID        *string             "json:\"reviewClassificationID,omitempty\" graphql:\"reviewClassificationID\""
+	ReviewClassificationName      *string             "json:\"reviewClassificationName,omitempty\" graphql:\"reviewClassificationName\""
+	ReviewKindID                  *string             "json:\"reviewKindID,omitempty\" graphql:\"reviewKindID\""
+	ReviewKindName                *string             "json:\"reviewKindName,omitempty\" graphql:\"reviewKindName\""
+	ReviewStateID                 *string             "json:\"reviewStateID,omitempty\" graphql:\"reviewStateID\""
+	ReviewStateName               *string             "json:\"reviewStateName,omitempty\" graphql:\"reviewStateName\""
+	ReviewedAt                    *models.DateTime    "json:\"reviewedAt,omitempty\" graphql:\"reviewedAt\""
+	ReviewedBy                    *string             "json:\"reviewedBy,omitempty\" graphql:\"reviewedBy\""
+	ReviewedByGroupID             *string             "json:\"reviewedByGroupID,omitempty\" graphql:\"reviewedByGroupID\""
+	ReviewedByIdentityHolderID    *string             "json:\"reviewedByIdentityHolderID,omitempty\" graphql:\"reviewedByIdentityHolderID\""
+	ReviewedByUserID              *string             "json:\"reviewedByUserID,omitempty\" graphql:\"reviewedByUserID\""
+	ReviewerID                    *string             "json:\"reviewerID,omitempty\" graphql:\"reviewerID\""
+	ScopeID                       *string             "json:\"scopeID,omitempty\" graphql:\"scopeID\""
+	ScopeName                     *string             "json:\"scopeName,omitempty\" graphql:\"scopeName\""
+	Source                        *string             "json:\"source,omitempty\" graphql:\"source\""
+	SourceDefinitionID            *string             "json:\"sourceDefinitionID,omitempty\" graphql:\"sourceDefinitionID\""
+	SourceInstanceID              *string             "json:\"sourceInstanceID,omitempty\" graphql:\"sourceInstanceID\""
+	SourceKey                     *string             "json:\"sourceKey,omitempty\" graphql:\"sourceKey\""
+	State                         *string             "json:\"state,omitempty\" graphql:\"state\""
+	Status                        *enums.ReviewStatus "json:\"status,omitempty\" graphql:\"status\""
+	Summary                       *string             "json:\"summary,omitempty\" graphql:\"summary\""
+	Tags                          []string            "json:\"tags,omitempty\" graphql:\"tags\""
+	Title                         string              "json:\"title\" graphql:\"title\""
+	UpdatedAt                     *time.Time          "json:\"updatedAt,omitempty\" graphql:\"updatedAt\""
+	UpdatedBy                     *string             "json:\"updatedBy,omitempty\" graphql:\"updatedBy\""
 }
 
 func (t *CreateBulkReview_CreateBulkReview_Reviews) GetApproved() *bool {
@@ -83001,6 +83460,30 @@ func (t *CreateBulkReview_CreateBulkReview_Reviews) GetCreatedBy() *string {
 		t = &CreateBulkReview_CreateBulkReview_Reviews{}
 	}
 	return t.CreatedBy
+}
+func (t *CreateBulkReview_CreateBulkReview_Reviews) GetDelegateGroupID() *string {
+	if t == nil {
+		t = &CreateBulkReview_CreateBulkReview_Reviews{}
+	}
+	return t.DelegateGroupID
+}
+func (t *CreateBulkReview_CreateBulkReview_Reviews) GetDelegateIdentityHolderID() *string {
+	if t == nil {
+		t = &CreateBulkReview_CreateBulkReview_Reviews{}
+	}
+	return t.DelegateIdentityHolderID
+}
+func (t *CreateBulkReview_CreateBulkReview_Reviews) GetDelegateName() *string {
+	if t == nil {
+		t = &CreateBulkReview_CreateBulkReview_Reviews{}
+	}
+	return t.DelegateName
+}
+func (t *CreateBulkReview_CreateBulkReview_Reviews) GetDelegateUserID() *string {
+	if t == nil {
+		t = &CreateBulkReview_CreateBulkReview_Reviews{}
+	}
+	return t.DelegateUserID
 }
 func (t *CreateBulkReview_CreateBulkReview_Reviews) GetDetails() *string {
 	if t == nil {
@@ -83050,6 +83533,30 @@ func (t *CreateBulkReview_CreateBulkReview_Reviews) GetIntegrationRunID() *strin
 	}
 	return t.IntegrationRunID
 }
+func (t *CreateBulkReview_CreateBulkReview_Reviews) GetInternalOwner() *string {
+	if t == nil {
+		t = &CreateBulkReview_CreateBulkReview_Reviews{}
+	}
+	return t.InternalOwner
+}
+func (t *CreateBulkReview_CreateBulkReview_Reviews) GetInternalOwnerGroupID() *string {
+	if t == nil {
+		t = &CreateBulkReview_CreateBulkReview_Reviews{}
+	}
+	return t.InternalOwnerGroupID
+}
+func (t *CreateBulkReview_CreateBulkReview_Reviews) GetInternalOwnerIdentityHolderID() *string {
+	if t == nil {
+		t = &CreateBulkReview_CreateBulkReview_Reviews{}
+	}
+	return t.InternalOwnerIdentityHolderID
+}
+func (t *CreateBulkReview_CreateBulkReview_Reviews) GetInternalOwnerUserID() *string {
+	if t == nil {
+		t = &CreateBulkReview_CreateBulkReview_Reviews{}
+	}
+	return t.InternalOwnerUserID
+}
 func (t *CreateBulkReview_CreateBulkReview_Reviews) GetManagedBy() *string {
 	if t == nil {
 		t = &CreateBulkReview_CreateBulkReview_Reviews{}
@@ -83080,11 +83587,71 @@ func (t *CreateBulkReview_CreateBulkReview_Reviews) GetReporter() *string {
 	}
 	return t.Reporter
 }
+func (t *CreateBulkReview_CreateBulkReview_Reviews) GetReviewClassificationID() *string {
+	if t == nil {
+		t = &CreateBulkReview_CreateBulkReview_Reviews{}
+	}
+	return t.ReviewClassificationID
+}
+func (t *CreateBulkReview_CreateBulkReview_Reviews) GetReviewClassificationName() *string {
+	if t == nil {
+		t = &CreateBulkReview_CreateBulkReview_Reviews{}
+	}
+	return t.ReviewClassificationName
+}
+func (t *CreateBulkReview_CreateBulkReview_Reviews) GetReviewKindID() *string {
+	if t == nil {
+		t = &CreateBulkReview_CreateBulkReview_Reviews{}
+	}
+	return t.ReviewKindID
+}
+func (t *CreateBulkReview_CreateBulkReview_Reviews) GetReviewKindName() *string {
+	if t == nil {
+		t = &CreateBulkReview_CreateBulkReview_Reviews{}
+	}
+	return t.ReviewKindName
+}
+func (t *CreateBulkReview_CreateBulkReview_Reviews) GetReviewStateID() *string {
+	if t == nil {
+		t = &CreateBulkReview_CreateBulkReview_Reviews{}
+	}
+	return t.ReviewStateID
+}
+func (t *CreateBulkReview_CreateBulkReview_Reviews) GetReviewStateName() *string {
+	if t == nil {
+		t = &CreateBulkReview_CreateBulkReview_Reviews{}
+	}
+	return t.ReviewStateName
+}
 func (t *CreateBulkReview_CreateBulkReview_Reviews) GetReviewedAt() *models.DateTime {
 	if t == nil {
 		t = &CreateBulkReview_CreateBulkReview_Reviews{}
 	}
 	return t.ReviewedAt
+}
+func (t *CreateBulkReview_CreateBulkReview_Reviews) GetReviewedBy() *string {
+	if t == nil {
+		t = &CreateBulkReview_CreateBulkReview_Reviews{}
+	}
+	return t.ReviewedBy
+}
+func (t *CreateBulkReview_CreateBulkReview_Reviews) GetReviewedByGroupID() *string {
+	if t == nil {
+		t = &CreateBulkReview_CreateBulkReview_Reviews{}
+	}
+	return t.ReviewedByGroupID
+}
+func (t *CreateBulkReview_CreateBulkReview_Reviews) GetReviewedByIdentityHolderID() *string {
+	if t == nil {
+		t = &CreateBulkReview_CreateBulkReview_Reviews{}
+	}
+	return t.ReviewedByIdentityHolderID
+}
+func (t *CreateBulkReview_CreateBulkReview_Reviews) GetReviewedByUserID() *string {
+	if t == nil {
+		t = &CreateBulkReview_CreateBulkReview_Reviews{}
+	}
+	return t.ReviewedByUserID
 }
 func (t *CreateBulkReview_CreateBulkReview_Reviews) GetReviewerID() *string {
 	if t == nil {
@@ -83183,40 +83750,58 @@ func (t *CreateBulkReview_CreateBulkReview) GetReviews() []*CreateBulkReview_Cre
 }
 
 type CreateReview_CreateReview_Review struct {
-	Approved           *bool               "json:\"approved,omitempty\" graphql:\"approved\""
-	ApprovedAt         *models.DateTime    "json:\"approvedAt,omitempty\" graphql:\"approvedAt\""
-	Category           *string             "json:\"category,omitempty\" graphql:\"category\""
-	Classification     *string             "json:\"classification,omitempty\" graphql:\"classification\""
-	CreatedAt          *time.Time          "json:\"createdAt,omitempty\" graphql:\"createdAt\""
-	CreatedBy          *string             "json:\"createdBy,omitempty\" graphql:\"createdBy\""
-	Details            *string             "json:\"details,omitempty\" graphql:\"details\""
-	EnvironmentID      *string             "json:\"environmentID,omitempty\" graphql:\"environmentID\""
-	EnvironmentName    *string             "json:\"environmentName,omitempty\" graphql:\"environmentName\""
-	ExternalID         *string             "json:\"externalID,omitempty\" graphql:\"externalID\""
-	ExternalOwnerID    *string             "json:\"externalOwnerID,omitempty\" graphql:\"externalOwnerID\""
-	ExternalURI        *string             "json:\"externalURI,omitempty\" graphql:\"externalURI\""
-	ID                 string              "json:\"id\" graphql:\"id\""
-	IntegrationRunID   *string             "json:\"integrationRunID,omitempty\" graphql:\"integrationRunID\""
-	ManagedBy          *string             "json:\"managedBy,omitempty\" graphql:\"managedBy\""
-	Metadata           map[string]any      "json:\"metadata,omitempty\" graphql:\"metadata\""
-	RawPayload         map[string]any      "json:\"rawPayload,omitempty\" graphql:\"rawPayload\""
-	ReportedAt         *models.DateTime    "json:\"reportedAt,omitempty\" graphql:\"reportedAt\""
-	Reporter           *string             "json:\"reporter,omitempty\" graphql:\"reporter\""
-	ReviewedAt         *models.DateTime    "json:\"reviewedAt,omitempty\" graphql:\"reviewedAt\""
-	ReviewerID         *string             "json:\"reviewerID,omitempty\" graphql:\"reviewerID\""
-	ScopeID            *string             "json:\"scopeID,omitempty\" graphql:\"scopeID\""
-	ScopeName          *string             "json:\"scopeName,omitempty\" graphql:\"scopeName\""
-	Source             *string             "json:\"source,omitempty\" graphql:\"source\""
-	SourceDefinitionID *string             "json:\"sourceDefinitionID,omitempty\" graphql:\"sourceDefinitionID\""
-	SourceInstanceID   *string             "json:\"sourceInstanceID,omitempty\" graphql:\"sourceInstanceID\""
-	SourceKey          *string             "json:\"sourceKey,omitempty\" graphql:\"sourceKey\""
-	State              *string             "json:\"state,omitempty\" graphql:\"state\""
-	Status             *enums.ReviewStatus "json:\"status,omitempty\" graphql:\"status\""
-	Summary            *string             "json:\"summary,omitempty\" graphql:\"summary\""
-	Tags               []string            "json:\"tags,omitempty\" graphql:\"tags\""
-	Title              string              "json:\"title\" graphql:\"title\""
-	UpdatedAt          *time.Time          "json:\"updatedAt,omitempty\" graphql:\"updatedAt\""
-	UpdatedBy          *string             "json:\"updatedBy,omitempty\" graphql:\"updatedBy\""
+	Approved                      *bool               "json:\"approved,omitempty\" graphql:\"approved\""
+	ApprovedAt                    *models.DateTime    "json:\"approvedAt,omitempty\" graphql:\"approvedAt\""
+	Category                      *string             "json:\"category,omitempty\" graphql:\"category\""
+	Classification                *string             "json:\"classification,omitempty\" graphql:\"classification\""
+	CreatedAt                     *time.Time          "json:\"createdAt,omitempty\" graphql:\"createdAt\""
+	CreatedBy                     *string             "json:\"createdBy,omitempty\" graphql:\"createdBy\""
+	DelegateGroupID               *string             "json:\"delegateGroupID,omitempty\" graphql:\"delegateGroupID\""
+	DelegateIdentityHolderID      *string             "json:\"delegateIdentityHolderID,omitempty\" graphql:\"delegateIdentityHolderID\""
+	DelegateName                  *string             "json:\"delegateName,omitempty\" graphql:\"delegateName\""
+	DelegateUserID                *string             "json:\"delegateUserID,omitempty\" graphql:\"delegateUserID\""
+	Details                       *string             "json:\"details,omitempty\" graphql:\"details\""
+	EnvironmentID                 *string             "json:\"environmentID,omitempty\" graphql:\"environmentID\""
+	EnvironmentName               *string             "json:\"environmentName,omitempty\" graphql:\"environmentName\""
+	ExternalID                    *string             "json:\"externalID,omitempty\" graphql:\"externalID\""
+	ExternalOwnerID               *string             "json:\"externalOwnerID,omitempty\" graphql:\"externalOwnerID\""
+	ExternalURI                   *string             "json:\"externalURI,omitempty\" graphql:\"externalURI\""
+	ID                            string              "json:\"id\" graphql:\"id\""
+	IntegrationRunID              *string             "json:\"integrationRunID,omitempty\" graphql:\"integrationRunID\""
+	InternalOwner                 *string             "json:\"internalOwner,omitempty\" graphql:\"internalOwner\""
+	InternalOwnerGroupID          *string             "json:\"internalOwnerGroupID,omitempty\" graphql:\"internalOwnerGroupID\""
+	InternalOwnerIdentityHolderID *string             "json:\"internalOwnerIdentityHolderID,omitempty\" graphql:\"internalOwnerIdentityHolderID\""
+	InternalOwnerUserID           *string             "json:\"internalOwnerUserID,omitempty\" graphql:\"internalOwnerUserID\""
+	ManagedBy                     *string             "json:\"managedBy,omitempty\" graphql:\"managedBy\""
+	Metadata                      map[string]any      "json:\"metadata,omitempty\" graphql:\"metadata\""
+	RawPayload                    map[string]any      "json:\"rawPayload,omitempty\" graphql:\"rawPayload\""
+	ReportedAt                    *models.DateTime    "json:\"reportedAt,omitempty\" graphql:\"reportedAt\""
+	Reporter                      *string             "json:\"reporter,omitempty\" graphql:\"reporter\""
+	ReviewClassificationID        *string             "json:\"reviewClassificationID,omitempty\" graphql:\"reviewClassificationID\""
+	ReviewClassificationName      *string             "json:\"reviewClassificationName,omitempty\" graphql:\"reviewClassificationName\""
+	ReviewKindID                  *string             "json:\"reviewKindID,omitempty\" graphql:\"reviewKindID\""
+	ReviewKindName                *string             "json:\"reviewKindName,omitempty\" graphql:\"reviewKindName\""
+	ReviewStateID                 *string             "json:\"reviewStateID,omitempty\" graphql:\"reviewStateID\""
+	ReviewStateName               *string             "json:\"reviewStateName,omitempty\" graphql:\"reviewStateName\""
+	ReviewedAt                    *models.DateTime    "json:\"reviewedAt,omitempty\" graphql:\"reviewedAt\""
+	ReviewedBy                    *string             "json:\"reviewedBy,omitempty\" graphql:\"reviewedBy\""
+	ReviewedByGroupID             *string             "json:\"reviewedByGroupID,omitempty\" graphql:\"reviewedByGroupID\""
+	ReviewedByIdentityHolderID    *string             "json:\"reviewedByIdentityHolderID,omitempty\" graphql:\"reviewedByIdentityHolderID\""
+	ReviewedByUserID              *string             "json:\"reviewedByUserID,omitempty\" graphql:\"reviewedByUserID\""
+	ReviewerID                    *string             "json:\"reviewerID,omitempty\" graphql:\"reviewerID\""
+	ScopeID                       *string             "json:\"scopeID,omitempty\" graphql:\"scopeID\""
+	ScopeName                     *string             "json:\"scopeName,omitempty\" graphql:\"scopeName\""
+	Source                        *string             "json:\"source,omitempty\" graphql:\"source\""
+	SourceDefinitionID            *string             "json:\"sourceDefinitionID,omitempty\" graphql:\"sourceDefinitionID\""
+	SourceInstanceID              *string             "json:\"sourceInstanceID,omitempty\" graphql:\"sourceInstanceID\""
+	SourceKey                     *string             "json:\"sourceKey,omitempty\" graphql:\"sourceKey\""
+	State                         *string             "json:\"state,omitempty\" graphql:\"state\""
+	Status                        *enums.ReviewStatus "json:\"status,omitempty\" graphql:\"status\""
+	Summary                       *string             "json:\"summary,omitempty\" graphql:\"summary\""
+	Tags                          []string            "json:\"tags,omitempty\" graphql:\"tags\""
+	Title                         string              "json:\"title\" graphql:\"title\""
+	UpdatedAt                     *time.Time          "json:\"updatedAt,omitempty\" graphql:\"updatedAt\""
+	UpdatedBy                     *string             "json:\"updatedBy,omitempty\" graphql:\"updatedBy\""
 }
 
 func (t *CreateReview_CreateReview_Review) GetApproved() *bool {
@@ -83254,6 +83839,30 @@ func (t *CreateReview_CreateReview_Review) GetCreatedBy() *string {
 		t = &CreateReview_CreateReview_Review{}
 	}
 	return t.CreatedBy
+}
+func (t *CreateReview_CreateReview_Review) GetDelegateGroupID() *string {
+	if t == nil {
+		t = &CreateReview_CreateReview_Review{}
+	}
+	return t.DelegateGroupID
+}
+func (t *CreateReview_CreateReview_Review) GetDelegateIdentityHolderID() *string {
+	if t == nil {
+		t = &CreateReview_CreateReview_Review{}
+	}
+	return t.DelegateIdentityHolderID
+}
+func (t *CreateReview_CreateReview_Review) GetDelegateName() *string {
+	if t == nil {
+		t = &CreateReview_CreateReview_Review{}
+	}
+	return t.DelegateName
+}
+func (t *CreateReview_CreateReview_Review) GetDelegateUserID() *string {
+	if t == nil {
+		t = &CreateReview_CreateReview_Review{}
+	}
+	return t.DelegateUserID
 }
 func (t *CreateReview_CreateReview_Review) GetDetails() *string {
 	if t == nil {
@@ -83303,6 +83912,30 @@ func (t *CreateReview_CreateReview_Review) GetIntegrationRunID() *string {
 	}
 	return t.IntegrationRunID
 }
+func (t *CreateReview_CreateReview_Review) GetInternalOwner() *string {
+	if t == nil {
+		t = &CreateReview_CreateReview_Review{}
+	}
+	return t.InternalOwner
+}
+func (t *CreateReview_CreateReview_Review) GetInternalOwnerGroupID() *string {
+	if t == nil {
+		t = &CreateReview_CreateReview_Review{}
+	}
+	return t.InternalOwnerGroupID
+}
+func (t *CreateReview_CreateReview_Review) GetInternalOwnerIdentityHolderID() *string {
+	if t == nil {
+		t = &CreateReview_CreateReview_Review{}
+	}
+	return t.InternalOwnerIdentityHolderID
+}
+func (t *CreateReview_CreateReview_Review) GetInternalOwnerUserID() *string {
+	if t == nil {
+		t = &CreateReview_CreateReview_Review{}
+	}
+	return t.InternalOwnerUserID
+}
 func (t *CreateReview_CreateReview_Review) GetManagedBy() *string {
 	if t == nil {
 		t = &CreateReview_CreateReview_Review{}
@@ -83333,11 +83966,71 @@ func (t *CreateReview_CreateReview_Review) GetReporter() *string {
 	}
 	return t.Reporter
 }
+func (t *CreateReview_CreateReview_Review) GetReviewClassificationID() *string {
+	if t == nil {
+		t = &CreateReview_CreateReview_Review{}
+	}
+	return t.ReviewClassificationID
+}
+func (t *CreateReview_CreateReview_Review) GetReviewClassificationName() *string {
+	if t == nil {
+		t = &CreateReview_CreateReview_Review{}
+	}
+	return t.ReviewClassificationName
+}
+func (t *CreateReview_CreateReview_Review) GetReviewKindID() *string {
+	if t == nil {
+		t = &CreateReview_CreateReview_Review{}
+	}
+	return t.ReviewKindID
+}
+func (t *CreateReview_CreateReview_Review) GetReviewKindName() *string {
+	if t == nil {
+		t = &CreateReview_CreateReview_Review{}
+	}
+	return t.ReviewKindName
+}
+func (t *CreateReview_CreateReview_Review) GetReviewStateID() *string {
+	if t == nil {
+		t = &CreateReview_CreateReview_Review{}
+	}
+	return t.ReviewStateID
+}
+func (t *CreateReview_CreateReview_Review) GetReviewStateName() *string {
+	if t == nil {
+		t = &CreateReview_CreateReview_Review{}
+	}
+	return t.ReviewStateName
+}
 func (t *CreateReview_CreateReview_Review) GetReviewedAt() *models.DateTime {
 	if t == nil {
 		t = &CreateReview_CreateReview_Review{}
 	}
 	return t.ReviewedAt
+}
+func (t *CreateReview_CreateReview_Review) GetReviewedBy() *string {
+	if t == nil {
+		t = &CreateReview_CreateReview_Review{}
+	}
+	return t.ReviewedBy
+}
+func (t *CreateReview_CreateReview_Review) GetReviewedByGroupID() *string {
+	if t == nil {
+		t = &CreateReview_CreateReview_Review{}
+	}
+	return t.ReviewedByGroupID
+}
+func (t *CreateReview_CreateReview_Review) GetReviewedByIdentityHolderID() *string {
+	if t == nil {
+		t = &CreateReview_CreateReview_Review{}
+	}
+	return t.ReviewedByIdentityHolderID
+}
+func (t *CreateReview_CreateReview_Review) GetReviewedByUserID() *string {
+	if t == nil {
+		t = &CreateReview_CreateReview_Review{}
+	}
+	return t.ReviewedByUserID
 }
 func (t *CreateReview_CreateReview_Review) GetReviewerID() *string {
 	if t == nil {
@@ -83687,40 +84380,58 @@ func (t *GetAllReviews_Reviews) GetTotalCount() int64 {
 }
 
 type GetReviewByID_Review struct {
-	Approved           *bool               "json:\"approved,omitempty\" graphql:\"approved\""
-	ApprovedAt         *models.DateTime    "json:\"approvedAt,omitempty\" graphql:\"approvedAt\""
-	Category           *string             "json:\"category,omitempty\" graphql:\"category\""
-	Classification     *string             "json:\"classification,omitempty\" graphql:\"classification\""
-	CreatedAt          *time.Time          "json:\"createdAt,omitempty\" graphql:\"createdAt\""
-	CreatedBy          *string             "json:\"createdBy,omitempty\" graphql:\"createdBy\""
-	Details            *string             "json:\"details,omitempty\" graphql:\"details\""
-	EnvironmentID      *string             "json:\"environmentID,omitempty\" graphql:\"environmentID\""
-	EnvironmentName    *string             "json:\"environmentName,omitempty\" graphql:\"environmentName\""
-	ExternalID         *string             "json:\"externalID,omitempty\" graphql:\"externalID\""
-	ExternalOwnerID    *string             "json:\"externalOwnerID,omitempty\" graphql:\"externalOwnerID\""
-	ExternalURI        *string             "json:\"externalURI,omitempty\" graphql:\"externalURI\""
-	ID                 string              "json:\"id\" graphql:\"id\""
-	IntegrationRunID   *string             "json:\"integrationRunID,omitempty\" graphql:\"integrationRunID\""
-	ManagedBy          *string             "json:\"managedBy,omitempty\" graphql:\"managedBy\""
-	Metadata           map[string]any      "json:\"metadata,omitempty\" graphql:\"metadata\""
-	RawPayload         map[string]any      "json:\"rawPayload,omitempty\" graphql:\"rawPayload\""
-	ReportedAt         *models.DateTime    "json:\"reportedAt,omitempty\" graphql:\"reportedAt\""
-	Reporter           *string             "json:\"reporter,omitempty\" graphql:\"reporter\""
-	ReviewedAt         *models.DateTime    "json:\"reviewedAt,omitempty\" graphql:\"reviewedAt\""
-	ReviewerID         *string             "json:\"reviewerID,omitempty\" graphql:\"reviewerID\""
-	ScopeID            *string             "json:\"scopeID,omitempty\" graphql:\"scopeID\""
-	ScopeName          *string             "json:\"scopeName,omitempty\" graphql:\"scopeName\""
-	Source             *string             "json:\"source,omitempty\" graphql:\"source\""
-	SourceDefinitionID *string             "json:\"sourceDefinitionID,omitempty\" graphql:\"sourceDefinitionID\""
-	SourceInstanceID   *string             "json:\"sourceInstanceID,omitempty\" graphql:\"sourceInstanceID\""
-	SourceKey          *string             "json:\"sourceKey,omitempty\" graphql:\"sourceKey\""
-	State              *string             "json:\"state,omitempty\" graphql:\"state\""
-	Status             *enums.ReviewStatus "json:\"status,omitempty\" graphql:\"status\""
-	Summary            *string             "json:\"summary,omitempty\" graphql:\"summary\""
-	Tags               []string            "json:\"tags,omitempty\" graphql:\"tags\""
-	Title              string              "json:\"title\" graphql:\"title\""
-	UpdatedAt          *time.Time          "json:\"updatedAt,omitempty\" graphql:\"updatedAt\""
-	UpdatedBy          *string             "json:\"updatedBy,omitempty\" graphql:\"updatedBy\""
+	Approved                      *bool               "json:\"approved,omitempty\" graphql:\"approved\""
+	ApprovedAt                    *models.DateTime    "json:\"approvedAt,omitempty\" graphql:\"approvedAt\""
+	Category                      *string             "json:\"category,omitempty\" graphql:\"category\""
+	Classification                *string             "json:\"classification,omitempty\" graphql:\"classification\""
+	CreatedAt                     *time.Time          "json:\"createdAt,omitempty\" graphql:\"createdAt\""
+	CreatedBy                     *string             "json:\"createdBy,omitempty\" graphql:\"createdBy\""
+	DelegateGroupID               *string             "json:\"delegateGroupID,omitempty\" graphql:\"delegateGroupID\""
+	DelegateIdentityHolderID      *string             "json:\"delegateIdentityHolderID,omitempty\" graphql:\"delegateIdentityHolderID\""
+	DelegateName                  *string             "json:\"delegateName,omitempty\" graphql:\"delegateName\""
+	DelegateUserID                *string             "json:\"delegateUserID,omitempty\" graphql:\"delegateUserID\""
+	Details                       *string             "json:\"details,omitempty\" graphql:\"details\""
+	EnvironmentID                 *string             "json:\"environmentID,omitempty\" graphql:\"environmentID\""
+	EnvironmentName               *string             "json:\"environmentName,omitempty\" graphql:\"environmentName\""
+	ExternalID                    *string             "json:\"externalID,omitempty\" graphql:\"externalID\""
+	ExternalOwnerID               *string             "json:\"externalOwnerID,omitempty\" graphql:\"externalOwnerID\""
+	ExternalURI                   *string             "json:\"externalURI,omitempty\" graphql:\"externalURI\""
+	ID                            string              "json:\"id\" graphql:\"id\""
+	IntegrationRunID              *string             "json:\"integrationRunID,omitempty\" graphql:\"integrationRunID\""
+	InternalOwner                 *string             "json:\"internalOwner,omitempty\" graphql:\"internalOwner\""
+	InternalOwnerGroupID          *string             "json:\"internalOwnerGroupID,omitempty\" graphql:\"internalOwnerGroupID\""
+	InternalOwnerIdentityHolderID *string             "json:\"internalOwnerIdentityHolderID,omitempty\" graphql:\"internalOwnerIdentityHolderID\""
+	InternalOwnerUserID           *string             "json:\"internalOwnerUserID,omitempty\" graphql:\"internalOwnerUserID\""
+	ManagedBy                     *string             "json:\"managedBy,omitempty\" graphql:\"managedBy\""
+	Metadata                      map[string]any      "json:\"metadata,omitempty\" graphql:\"metadata\""
+	RawPayload                    map[string]any      "json:\"rawPayload,omitempty\" graphql:\"rawPayload\""
+	ReportedAt                    *models.DateTime    "json:\"reportedAt,omitempty\" graphql:\"reportedAt\""
+	Reporter                      *string             "json:\"reporter,omitempty\" graphql:\"reporter\""
+	ReviewClassificationID        *string             "json:\"reviewClassificationID,omitempty\" graphql:\"reviewClassificationID\""
+	ReviewClassificationName      *string             "json:\"reviewClassificationName,omitempty\" graphql:\"reviewClassificationName\""
+	ReviewKindID                  *string             "json:\"reviewKindID,omitempty\" graphql:\"reviewKindID\""
+	ReviewKindName                *string             "json:\"reviewKindName,omitempty\" graphql:\"reviewKindName\""
+	ReviewStateID                 *string             "json:\"reviewStateID,omitempty\" graphql:\"reviewStateID\""
+	ReviewStateName               *string             "json:\"reviewStateName,omitempty\" graphql:\"reviewStateName\""
+	ReviewedAt                    *models.DateTime    "json:\"reviewedAt,omitempty\" graphql:\"reviewedAt\""
+	ReviewedBy                    *string             "json:\"reviewedBy,omitempty\" graphql:\"reviewedBy\""
+	ReviewedByGroupID             *string             "json:\"reviewedByGroupID,omitempty\" graphql:\"reviewedByGroupID\""
+	ReviewedByIdentityHolderID    *string             "json:\"reviewedByIdentityHolderID,omitempty\" graphql:\"reviewedByIdentityHolderID\""
+	ReviewedByUserID              *string             "json:\"reviewedByUserID,omitempty\" graphql:\"reviewedByUserID\""
+	ReviewerID                    *string             "json:\"reviewerID,omitempty\" graphql:\"reviewerID\""
+	ScopeID                       *string             "json:\"scopeID,omitempty\" graphql:\"scopeID\""
+	ScopeName                     *string             "json:\"scopeName,omitempty\" graphql:\"scopeName\""
+	Source                        *string             "json:\"source,omitempty\" graphql:\"source\""
+	SourceDefinitionID            *string             "json:\"sourceDefinitionID,omitempty\" graphql:\"sourceDefinitionID\""
+	SourceInstanceID              *string             "json:\"sourceInstanceID,omitempty\" graphql:\"sourceInstanceID\""
+	SourceKey                     *string             "json:\"sourceKey,omitempty\" graphql:\"sourceKey\""
+	State                         *string             "json:\"state,omitempty\" graphql:\"state\""
+	Status                        *enums.ReviewStatus "json:\"status,omitempty\" graphql:\"status\""
+	Summary                       *string             "json:\"summary,omitempty\" graphql:\"summary\""
+	Tags                          []string            "json:\"tags,omitempty\" graphql:\"tags\""
+	Title                         string              "json:\"title\" graphql:\"title\""
+	UpdatedAt                     *time.Time          "json:\"updatedAt,omitempty\" graphql:\"updatedAt\""
+	UpdatedBy                     *string             "json:\"updatedBy,omitempty\" graphql:\"updatedBy\""
 }
 
 func (t *GetReviewByID_Review) GetApproved() *bool {
@@ -83758,6 +84469,30 @@ func (t *GetReviewByID_Review) GetCreatedBy() *string {
 		t = &GetReviewByID_Review{}
 	}
 	return t.CreatedBy
+}
+func (t *GetReviewByID_Review) GetDelegateGroupID() *string {
+	if t == nil {
+		t = &GetReviewByID_Review{}
+	}
+	return t.DelegateGroupID
+}
+func (t *GetReviewByID_Review) GetDelegateIdentityHolderID() *string {
+	if t == nil {
+		t = &GetReviewByID_Review{}
+	}
+	return t.DelegateIdentityHolderID
+}
+func (t *GetReviewByID_Review) GetDelegateName() *string {
+	if t == nil {
+		t = &GetReviewByID_Review{}
+	}
+	return t.DelegateName
+}
+func (t *GetReviewByID_Review) GetDelegateUserID() *string {
+	if t == nil {
+		t = &GetReviewByID_Review{}
+	}
+	return t.DelegateUserID
 }
 func (t *GetReviewByID_Review) GetDetails() *string {
 	if t == nil {
@@ -83807,6 +84542,30 @@ func (t *GetReviewByID_Review) GetIntegrationRunID() *string {
 	}
 	return t.IntegrationRunID
 }
+func (t *GetReviewByID_Review) GetInternalOwner() *string {
+	if t == nil {
+		t = &GetReviewByID_Review{}
+	}
+	return t.InternalOwner
+}
+func (t *GetReviewByID_Review) GetInternalOwnerGroupID() *string {
+	if t == nil {
+		t = &GetReviewByID_Review{}
+	}
+	return t.InternalOwnerGroupID
+}
+func (t *GetReviewByID_Review) GetInternalOwnerIdentityHolderID() *string {
+	if t == nil {
+		t = &GetReviewByID_Review{}
+	}
+	return t.InternalOwnerIdentityHolderID
+}
+func (t *GetReviewByID_Review) GetInternalOwnerUserID() *string {
+	if t == nil {
+		t = &GetReviewByID_Review{}
+	}
+	return t.InternalOwnerUserID
+}
 func (t *GetReviewByID_Review) GetManagedBy() *string {
 	if t == nil {
 		t = &GetReviewByID_Review{}
@@ -83837,11 +84596,71 @@ func (t *GetReviewByID_Review) GetReporter() *string {
 	}
 	return t.Reporter
 }
+func (t *GetReviewByID_Review) GetReviewClassificationID() *string {
+	if t == nil {
+		t = &GetReviewByID_Review{}
+	}
+	return t.ReviewClassificationID
+}
+func (t *GetReviewByID_Review) GetReviewClassificationName() *string {
+	if t == nil {
+		t = &GetReviewByID_Review{}
+	}
+	return t.ReviewClassificationName
+}
+func (t *GetReviewByID_Review) GetReviewKindID() *string {
+	if t == nil {
+		t = &GetReviewByID_Review{}
+	}
+	return t.ReviewKindID
+}
+func (t *GetReviewByID_Review) GetReviewKindName() *string {
+	if t == nil {
+		t = &GetReviewByID_Review{}
+	}
+	return t.ReviewKindName
+}
+func (t *GetReviewByID_Review) GetReviewStateID() *string {
+	if t == nil {
+		t = &GetReviewByID_Review{}
+	}
+	return t.ReviewStateID
+}
+func (t *GetReviewByID_Review) GetReviewStateName() *string {
+	if t == nil {
+		t = &GetReviewByID_Review{}
+	}
+	return t.ReviewStateName
+}
 func (t *GetReviewByID_Review) GetReviewedAt() *models.DateTime {
 	if t == nil {
 		t = &GetReviewByID_Review{}
 	}
 	return t.ReviewedAt
+}
+func (t *GetReviewByID_Review) GetReviewedBy() *string {
+	if t == nil {
+		t = &GetReviewByID_Review{}
+	}
+	return t.ReviewedBy
+}
+func (t *GetReviewByID_Review) GetReviewedByGroupID() *string {
+	if t == nil {
+		t = &GetReviewByID_Review{}
+	}
+	return t.ReviewedByGroupID
+}
+func (t *GetReviewByID_Review) GetReviewedByIdentityHolderID() *string {
+	if t == nil {
+		t = &GetReviewByID_Review{}
+	}
+	return t.ReviewedByIdentityHolderID
+}
+func (t *GetReviewByID_Review) GetReviewedByUserID() *string {
+	if t == nil {
+		t = &GetReviewByID_Review{}
+	}
+	return t.ReviewedByUserID
 }
 func (t *GetReviewByID_Review) GetReviewerID() *string {
 	if t == nil {
@@ -143356,12 +144175,20 @@ const CreateBulkControlImplementationDocument = `mutation CreateBulkControlImple
 		controlImplementations {
 			createdAt
 			createdBy
+			delegateGroupID
+			delegateIdentityHolderID
+			delegateName
+			delegateUserID
 			details
 			externalID
 			detailsJSON
 			id
 			implementationDate
 			integrationRunID
+			internalOwner
+			internalOwnerGroupID
+			internalOwnerIdentityHolderID
+			internalOwnerUserID
 			managedBy
 			ownerID
 			sourceDefinitionID
@@ -143369,6 +144196,7 @@ const CreateBulkControlImplementationDocument = `mutation CreateBulkControlImple
 			sourceKey
 			status
 			tags
+			title
 			updatedAt
 			updatedBy
 			verificationDate
@@ -143407,12 +144235,20 @@ const CreateBulkCSVControlImplementationDocument = `mutation CreateBulkCSVContro
 		controlImplementations {
 			createdAt
 			createdBy
+			delegateGroupID
+			delegateIdentityHolderID
+			delegateName
+			delegateUserID
 			details
 			externalID
 			detailsJSON
 			id
 			implementationDate
 			integrationRunID
+			internalOwner
+			internalOwnerGroupID
+			internalOwnerIdentityHolderID
+			internalOwnerUserID
 			managedBy
 			ownerID
 			sourceDefinitionID
@@ -143420,6 +144256,7 @@ const CreateBulkCSVControlImplementationDocument = `mutation CreateBulkCSVContro
 			sourceKey
 			status
 			tags
+			title
 			updatedAt
 			updatedBy
 			verificationDate
@@ -143458,6 +144295,10 @@ const CreateControlImplementationDocument = `mutation CreateControlImplementatio
 		controlImplementation {
 			createdAt
 			createdBy
+			delegateGroupID
+			delegateIdentityHolderID
+			delegateName
+			delegateUserID
 			details
 			externalID
 			detailsJSON
@@ -143465,12 +144306,17 @@ const CreateControlImplementationDocument = `mutation CreateControlImplementatio
 			implementationDate
 			managedBy
 			integrationRunID
+			internalOwner
+			internalOwnerGroupID
+			internalOwnerIdentityHolderID
+			internalOwnerUserID
 			ownerID
 			sourceDefinitionID
 			sourceInstanceID
 			sourceKey
 			status
 			tags
+			title
 			updatedAt
 			updatedBy
 			verificationDate
@@ -143603,6 +144449,10 @@ const GetControlImplementationByIDDocument = `query GetControlImplementationByID
 	controlImplementation(id: $controlImplementationId) {
 		createdAt
 		createdBy
+		delegateGroupID
+		delegateIdentityHolderID
+		delegateName
+		delegateUserID
 		details
 		detailsJSON
 		externalID
@@ -143610,12 +144460,17 @@ const GetControlImplementationByIDDocument = `query GetControlImplementationByID
 		implementationDate
 		managedBy
 		integrationRunID
+		internalOwner
+		internalOwnerGroupID
+		internalOwnerIdentityHolderID
+		internalOwnerUserID
 		ownerID
 		sourceDefinitionID
 		sourceInstanceID
 		sourceKey
 		status
 		tags
+		title
 		updatedAt
 		updatedBy
 		verificationDate
@@ -143725,6 +144580,10 @@ const UpdateControlImplementationDocument = `mutation UpdateControlImplementatio
 		controlImplementation {
 			createdAt
 			createdBy
+			delegateGroupID
+			delegateIdentityHolderID
+			delegateName
+			delegateUserID
 			details
 			externalID
 			detailsJSON
@@ -143732,12 +144591,17 @@ const UpdateControlImplementationDocument = `mutation UpdateControlImplementatio
 			implementationDate
 			managedBy
 			integrationRunID
+			internalOwner
+			internalOwnerGroupID
+			internalOwnerIdentityHolderID
+			internalOwnerUserID
 			ownerID
 			sourceDefinitionID
 			sourceInstanceID
 			sourceKey
 			status
 			tags
+			title
 			updatedAt
 			updatedBy
 			verificationDate
@@ -160727,6 +161591,10 @@ const CreateBulkCSVReviewDocument = `mutation CreateBulkCSVReview ($input: Uploa
 			classification
 			createdAt
 			createdBy
+			delegateGroupID
+			delegateIdentityHolderID
+			delegateName
+			delegateUserID
 			details
 			environmentName
 			environmentID
@@ -160735,12 +161603,26 @@ const CreateBulkCSVReviewDocument = `mutation CreateBulkCSVReview ($input: Uploa
 			externalURI
 			id
 			integrationRunID
+			internalOwner
+			internalOwnerGroupID
+			internalOwnerIdentityHolderID
+			internalOwnerUserID
 			managedBy
 			metadata
 			rawPayload
 			reportedAt
 			reporter
+			reviewClassificationID
+			reviewClassificationName
+			reviewKindID
+			reviewKindName
+			reviewStateID
+			reviewStateName
 			reviewedAt
+			reviewedBy
+			reviewedByGroupID
+			reviewedByIdentityHolderID
+			reviewedByUserID
 			reviewerID
 			scopeID
 			scopeName
@@ -160786,6 +161668,10 @@ const CreateBulkReviewDocument = `mutation CreateBulkReview ($input: [CreateRevi
 			classification
 			createdAt
 			createdBy
+			delegateGroupID
+			delegateIdentityHolderID
+			delegateName
+			delegateUserID
 			details
 			environmentID
 			environmentName
@@ -160795,11 +161681,25 @@ const CreateBulkReviewDocument = `mutation CreateBulkReview ($input: [CreateRevi
 			id
 			managedBy
 			integrationRunID
+			internalOwner
+			internalOwnerGroupID
+			internalOwnerIdentityHolderID
+			internalOwnerUserID
 			metadata
 			rawPayload
 			reportedAt
 			reporter
+			reviewClassificationID
+			reviewClassificationName
+			reviewKindID
+			reviewKindName
+			reviewStateID
+			reviewStateName
 			reviewedAt
+			reviewedBy
+			reviewedByGroupID
+			reviewedByIdentityHolderID
+			reviewedByUserID
 			reviewerID
 			scopeID
 			scopeName
@@ -160845,6 +161745,10 @@ const CreateReviewDocument = `mutation CreateReview ($input: CreateReviewInput!)
 			classification
 			createdAt
 			createdBy
+			delegateGroupID
+			delegateIdentityHolderID
+			delegateName
+			delegateUserID
 			details
 			environmentID
 			environmentName
@@ -160853,12 +161757,26 @@ const CreateReviewDocument = `mutation CreateReview ($input: CreateReviewInput!)
 			externalURI
 			id
 			integrationRunID
+			internalOwner
+			internalOwnerGroupID
+			internalOwnerIdentityHolderID
+			internalOwnerUserID
 			managedBy
 			metadata
 			rawPayload
 			reportedAt
 			reporter
+			reviewClassificationID
+			reviewClassificationName
+			reviewKindID
+			reviewKindName
+			reviewStateID
+			reviewStateName
 			reviewedAt
+			reviewedBy
+			reviewedByGroupID
+			reviewedByIdentityHolderID
+			reviewedByUserID
 			reviewerID
 			scopeID
 			scopeName
@@ -160989,6 +161907,10 @@ const GetReviewByIDDocument = `query GetReviewByID ($reviewId: ID!) {
 		classification
 		createdAt
 		createdBy
+		delegateGroupID
+		delegateIdentityHolderID
+		delegateName
+		delegateUserID
 		details
 		environmentName
 		environmentID
@@ -160998,11 +161920,25 @@ const GetReviewByIDDocument = `query GetReviewByID ($reviewId: ID!) {
 		id
 		managedBy
 		integrationRunID
+		internalOwner
+		internalOwnerGroupID
+		internalOwnerIdentityHolderID
+		internalOwnerUserID
 		metadata
 		rawPayload
 		reportedAt
 		reporter
+		reviewClassificationID
+		reviewClassificationName
+		reviewKindID
+		reviewKindName
+		reviewStateID
+		reviewStateName
 		reviewedAt
+		reviewedBy
+		reviewedByGroupID
+		reviewedByIdentityHolderID
+		reviewedByUserID
 		reviewerID
 		scopeName
 		scopeID
