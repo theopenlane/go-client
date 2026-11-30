@@ -7,6 +7,10 @@ mutation CreateBulkCSVReview ($input: Upload!) {
 			classification
 			createdAt
 			createdBy
+			delegateGroupID
+			delegateIdentityHolderID
+			delegateName
+			delegateUserID
 			details
 			environmentName
 			environmentID
@@ -15,12 +19,26 @@ mutation CreateBulkCSVReview ($input: Upload!) {
 			externalURI
 			id
 			integrationRunID
+			internalOwner
+			internalOwnerGroupID
+			internalOwnerIdentityHolderID
+			internalOwnerUserID
 			managedBy
 			metadata
 			rawPayload
 			reportedAt
 			reporter
+			reviewClassificationID
+			reviewClassificationName
+			reviewKindID
+			reviewKindName
+			reviewStateID
+			reviewStateName
 			reviewedAt
+			reviewedBy
+			reviewedByGroupID
+			reviewedByIdentityHolderID
+			reviewedByUserID
 			reviewerID
 			scopeID
 			scopeName
@@ -47,6 +65,10 @@ mutation CreateBulkReview ($input: [CreateReviewInput!]) {
 			classification
 			createdAt
 			createdBy
+			delegateGroupID
+			delegateIdentityHolderID
+			delegateName
+			delegateUserID
 			details
 			environmentID
 			environmentName
@@ -56,11 +78,25 @@ mutation CreateBulkReview ($input: [CreateReviewInput!]) {
 			id
 			managedBy
 			integrationRunID
+			internalOwner
+			internalOwnerGroupID
+			internalOwnerIdentityHolderID
+			internalOwnerUserID
 			metadata
 			rawPayload
 			reportedAt
 			reporter
+			reviewClassificationID
+			reviewClassificationName
+			reviewKindID
+			reviewKindName
+			reviewStateID
+			reviewStateName
 			reviewedAt
+			reviewedBy
+			reviewedByGroupID
+			reviewedByIdentityHolderID
+			reviewedByUserID
 			reviewerID
 			scopeID
 			scopeName
@@ -87,6 +123,10 @@ mutation CreateReview ($input: CreateReviewInput!) {
 			classification
 			createdAt
 			createdBy
+			delegateGroupID
+			delegateIdentityHolderID
+			delegateName
+			delegateUserID
 			details
 			environmentID
 			environmentName
@@ -95,12 +135,26 @@ mutation CreateReview ($input: CreateReviewInput!) {
 			externalURI
 			id
 			integrationRunID
+			internalOwner
+			internalOwnerGroupID
+			internalOwnerIdentityHolderID
+			internalOwnerUserID
 			managedBy
 			metadata
 			rawPayload
 			reportedAt
 			reporter
+			reviewClassificationID
+			reviewClassificationName
+			reviewKindID
+			reviewKindName
+			reviewStateID
+			reviewStateName
 			reviewedAt
+			reviewedBy
+			reviewedByGroupID
+			reviewedByIdentityHolderID
+			reviewedByUserID
 			reviewerID
 			scopeID
 			scopeName
@@ -170,6 +224,10 @@ query GetReviewByID ($reviewId: ID!) {
 		classification
 		createdAt
 		createdBy
+		delegateGroupID
+		delegateIdentityHolderID
+		delegateName
+		delegateUserID
 		details
 		environmentName
 		environmentID
@@ -179,11 +237,25 @@ query GetReviewByID ($reviewId: ID!) {
 		id
 		managedBy
 		integrationRunID
+		internalOwner
+		internalOwnerGroupID
+		internalOwnerIdentityHolderID
+		internalOwnerUserID
 		metadata
 		rawPayload
 		reportedAt
 		reporter
+		reviewClassificationID
+		reviewClassificationName
+		reviewKindID
+		reviewKindName
+		reviewStateID
+		reviewStateName
 		reviewedAt
+		reviewedBy
+		reviewedByGroupID
+		reviewedByIdentityHolderID
+		reviewedByUserID
 		reviewerID
 		scopeName
 		scopeID
