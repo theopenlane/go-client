@@ -7,8 +7,8 @@ require (
 	github.com/gqlgo/gqlgenc v0.45.0
 	github.com/pkg/errors v0.9.1
 	github.com/rs/zerolog v1.35.1
-	github.com/theopenlane/core/common v1.2.4
-	github.com/theopenlane/entx v0.38.5
+	github.com/theopenlane/core/common v1.2.5
+	github.com/theopenlane/entx v0.38.8
 	github.com/theopenlane/httpsling v0.3.0
 	github.com/theopenlane/iam v0.42.3
 	github.com/theopenlane/utils v0.7.4
@@ -17,7 +17,7 @@ require (
 )
 
 require (
-	ariga.io/atlas v1.3.0 // indirect
+	ariga.io/atlas v1.4.0 // indirect
 	entgo.io/contrib v0.7.0 // indirect
 	entgo.io/ent v0.14.6 // indirect
 	github.com/XSAM/otelsql v0.44.0 // indirect
@@ -61,8 +61,8 @@ require (
 	github.com/robfig/cron/v3 v3.0.1 // indirect
 	github.com/samber/lo v1.53.0 // indirect
 	github.com/sosodev/duration v1.4.0 // indirect
-	github.com/stoewer/go-strcase v1.3.1 // indirect
-	github.com/theopenlane/core/v2 v2.17.4 // indirect
+	github.com/stoewer/go-strcase v1.4.0 // indirect
+	github.com/theopenlane/core/v2 v2.17.10 // indirect
 	github.com/theopenlane/echox v0.3.0 // indirect
 	github.com/theopenlane/logx v0.1.1 // indirect
 	github.com/tinylib/msgp v1.6.5 // indirect
@@ -80,14 +80,14 @@ require (
 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
 	go.uber.org/atomic v1.12.0 // indirect
 	golang.org/x/crypto v0.59.0 // indirect
-	golang.org/x/exp v0.0.0-20261112162710-dab199d8bf38 // indirect
+	golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 // indirect
 	golang.org/x/mod v0.43.0 // indirect
-	golang.org/x/net v0.62.0 // indirect
+	golang.org/x/net v0.63.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
-	golang.org/x/tools v0.52.1-0.20261106145633-d407941a339a // indirect
+	golang.org/x/tools v0.53.0 // indirect
 	google.golang.org/genproto/googleapis/api v0.0.0-20261110000943-09e21b237f2c // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261110000943-09e21b237f2c // indirect
 	google.golang.org/grpc v1.85.0 // indirect
