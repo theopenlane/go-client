@@ -40398,10 +40398,10 @@ func (t *GetVendorScoringContext_Entity) GetVendorRiskScores() *GetVendorScoring
 }
 
 type GetVendorScoringContext_VendorScoringConfigs_Edges_Node struct {
-	ID             string                  `json:"id" graphql:"id"`
-	Questions      string                  `json:"questions" graphql:"questions"`
-	RiskThresholds string                  `json:"riskThresholds" graphql:"riskThresholds"`
-	ScoringMode    enums.VendorScoringMode `json:"scoringMode" graphql:"scoringMode"`
+	ID             string                              `json:"id" graphql:"id"`
+	Questions      models.VendorScoringQuestionsConfig `json:"questions" graphql:"questions"`
+	RiskThresholds models.RiskThresholdsConfig         `json:"riskThresholds" graphql:"riskThresholds"`
+	ScoringMode    enums.VendorScoringMode             `json:"scoringMode" graphql:"scoringMode"`
 }
 
 func (t *GetVendorScoringContext_VendorScoringConfigs_Edges_Node) GetID() string {
@@ -40410,17 +40410,17 @@ func (t *GetVendorScoringContext_VendorScoringConfigs_Edges_Node) GetID() string
 	}
 	return t.ID
 }
-func (t *GetVendorScoringContext_VendorScoringConfigs_Edges_Node) GetQuestions() string {
+func (t *GetVendorScoringContext_VendorScoringConfigs_Edges_Node) GetQuestions() *models.VendorScoringQuestionsConfig {
 	if t == nil {
 		t = &GetVendorScoringContext_VendorScoringConfigs_Edges_Node{}
 	}
-	return t.Questions
+	return &t.Questions
 }
-func (t *GetVendorScoringContext_VendorScoringConfigs_Edges_Node) GetRiskThresholds() string {
+func (t *GetVendorScoringContext_VendorScoringConfigs_Edges_Node) GetRiskThresholds() *models.RiskThresholdsConfig {
 	if t == nil {
 		t = &GetVendorScoringContext_VendorScoringConfigs_Edges_Node{}
 	}
-	return t.RiskThresholds
+	return &t.RiskThresholds
 }
 func (t *GetVendorScoringContext_VendorScoringConfigs_Edges_Node) GetScoringMode() *enums.VendorScoringMode {
 	if t == nil {
@@ -127727,17 +127727,17 @@ func (t *UpdateVendorRiskScore_UpdateVendorRiskScore) GetVendorRiskScore() *Upda
 }
 
 type CreateBulkCSVVendorScoringConfig_CreateBulkCSVVendorScoringConfig_VendorScoringConfigs struct {
-	CreatedAt             *time.Time              `json:"createdAt,omitempty" graphql:"createdAt"`
-	CreatedBy             *string                 `json:"createdBy,omitempty" graphql:"createdBy"`
-	ID                    string                  `json:"id" graphql:"id"`
-	OwnerID               *string                 `json:"ownerID,omitempty" graphql:"ownerID"`
-	Questions             string                  `json:"questions" graphql:"questions"`
-	RiskThresholds        string                  `json:"riskThresholds" graphql:"riskThresholds"`
-	ScoringMode           enums.VendorScoringMode `json:"scoringMode" graphql:"scoringMode"`
-	Tags                  []string                `json:"tags,omitempty" graphql:"tags"`
-	UpdatedAt             *time.Time              `json:"updatedAt,omitempty" graphql:"updatedAt"`
-	UpdatedBy             *string                 `json:"updatedBy,omitempty" graphql:"updatedBy"`
-	UpdatedByImpersonator *string                 `json:"updatedByImpersonator,omitempty" graphql:"updatedByImpersonator"`
+	CreatedAt             *time.Time                          `json:"createdAt,omitempty" graphql:"createdAt"`
+	CreatedBy             *string                             `json:"createdBy,omitempty" graphql:"createdBy"`
+	ID                    string                              `json:"id" graphql:"id"`
+	OwnerID               *string                             `json:"ownerID,omitempty" graphql:"ownerID"`
+	Questions             models.VendorScoringQuestionsConfig `json:"questions" graphql:"questions"`
+	RiskThresholds        models.RiskThresholdsConfig         `json:"riskThresholds" graphql:"riskThresholds"`
+	ScoringMode           enums.VendorScoringMode             `json:"scoringMode" graphql:"scoringMode"`
+	Tags                  []string                            `json:"tags,omitempty" graphql:"tags"`
+	UpdatedAt             *time.Time                          `json:"updatedAt,omitempty" graphql:"updatedAt"`
+	UpdatedBy             *string                             `json:"updatedBy,omitempty" graphql:"updatedBy"`
+	UpdatedByImpersonator *string                             `json:"updatedByImpersonator,omitempty" graphql:"updatedByImpersonator"`
 }
 
 func (t *CreateBulkCSVVendorScoringConfig_CreateBulkCSVVendorScoringConfig_VendorScoringConfigs) GetCreatedAt() *time.Time {
@@ -127764,17 +127764,17 @@ func (t *CreateBulkCSVVendorScoringConfig_CreateBulkCSVVendorScoringConfig_Vendo
 	}
 	return t.OwnerID
 }
-func (t *CreateBulkCSVVendorScoringConfig_CreateBulkCSVVendorScoringConfig_VendorScoringConfigs) GetQuestions() string {
+func (t *CreateBulkCSVVendorScoringConfig_CreateBulkCSVVendorScoringConfig_VendorScoringConfigs) GetQuestions() *models.VendorScoringQuestionsConfig {
 	if t == nil {
 		t = &CreateBulkCSVVendorScoringConfig_CreateBulkCSVVendorScoringConfig_VendorScoringConfigs{}
 	}
-	return t.Questions
+	return &t.Questions
 }
-func (t *CreateBulkCSVVendorScoringConfig_CreateBulkCSVVendorScoringConfig_VendorScoringConfigs) GetRiskThresholds() string {
+func (t *CreateBulkCSVVendorScoringConfig_CreateBulkCSVVendorScoringConfig_VendorScoringConfigs) GetRiskThresholds() *models.RiskThresholdsConfig {
 	if t == nil {
 		t = &CreateBulkCSVVendorScoringConfig_CreateBulkCSVVendorScoringConfig_VendorScoringConfigs{}
 	}
-	return t.RiskThresholds
+	return &t.RiskThresholds
 }
 func (t *CreateBulkCSVVendorScoringConfig_CreateBulkCSVVendorScoringConfig_VendorScoringConfigs) GetScoringMode() *enums.VendorScoringMode {
 	if t == nil {
@@ -127819,17 +127819,17 @@ func (t *CreateBulkCSVVendorScoringConfig_CreateBulkCSVVendorScoringConfig) GetV
 }
 
 type CreateBulkVendorScoringConfig_CreateBulkVendorScoringConfig_VendorScoringConfigs struct {
-	CreatedAt             *time.Time              `json:"createdAt,omitempty" graphql:"createdAt"`
-	CreatedBy             *string                 `json:"createdBy,omitempty" graphql:"createdBy"`
-	ID                    string                  `json:"id" graphql:"id"`
-	OwnerID               *string                 `json:"ownerID,omitempty" graphql:"ownerID"`
-	Questions             string                  `json:"questions" graphql:"questions"`
-	RiskThresholds        string                  `json:"riskThresholds" graphql:"riskThresholds"`
-	ScoringMode           enums.VendorScoringMode `json:"scoringMode" graphql:"scoringMode"`
-	Tags                  []string                `json:"tags,omitempty" graphql:"tags"`
-	UpdatedAt             *time.Time              `json:"updatedAt,omitempty" graphql:"updatedAt"`
-	UpdatedBy             *string                 `json:"updatedBy,omitempty" graphql:"updatedBy"`
-	UpdatedByImpersonator *string                 `json:"updatedByImpersonator,omitempty" graphql:"updatedByImpersonator"`
+	CreatedAt             *time.Time                          `json:"createdAt,omitempty" graphql:"createdAt"`
+	CreatedBy             *string                             `json:"createdBy,omitempty" graphql:"createdBy"`
+	ID                    string                              `json:"id" graphql:"id"`
+	OwnerID               *string                             `json:"ownerID,omitempty" graphql:"ownerID"`
+	Questions             models.VendorScoringQuestionsConfig `json:"questions" graphql:"questions"`
+	RiskThresholds        models.RiskThresholdsConfig         `json:"riskThresholds" graphql:"riskThresholds"`
+	ScoringMode           enums.VendorScoringMode             `json:"scoringMode" graphql:"scoringMode"`
+	Tags                  []string                            `json:"tags,omitempty" graphql:"tags"`
+	UpdatedAt             *time.Time                          `json:"updatedAt,omitempty" graphql:"updatedAt"`
+	UpdatedBy             *string                             `json:"updatedBy,omitempty" graphql:"updatedBy"`
+	UpdatedByImpersonator *string                             `json:"updatedByImpersonator,omitempty" graphql:"updatedByImpersonator"`
 }
 
 func (t *CreateBulkVendorScoringConfig_CreateBulkVendorScoringConfig_VendorScoringConfigs) GetCreatedAt() *time.Time {
@@ -127856,17 +127856,17 @@ func (t *CreateBulkVendorScoringConfig_CreateBulkVendorScoringConfig_VendorScori
 	}
 	return t.OwnerID
 }
-func (t *CreateBulkVendorScoringConfig_CreateBulkVendorScoringConfig_VendorScoringConfigs) GetQuestions() string {
+func (t *CreateBulkVendorScoringConfig_CreateBulkVendorScoringConfig_VendorScoringConfigs) GetQuestions() *models.VendorScoringQuestionsConfig {
 	if t == nil {
 		t = &CreateBulkVendorScoringConfig_CreateBulkVendorScoringConfig_VendorScoringConfigs{}
 	}
-	return t.Questions
+	return &t.Questions
 }
-func (t *CreateBulkVendorScoringConfig_CreateBulkVendorScoringConfig_VendorScoringConfigs) GetRiskThresholds() string {
+func (t *CreateBulkVendorScoringConfig_CreateBulkVendorScoringConfig_VendorScoringConfigs) GetRiskThresholds() *models.RiskThresholdsConfig {
 	if t == nil {
 		t = &CreateBulkVendorScoringConfig_CreateBulkVendorScoringConfig_VendorScoringConfigs{}
 	}
-	return t.RiskThresholds
+	return &t.RiskThresholds
 }
 func (t *CreateBulkVendorScoringConfig_CreateBulkVendorScoringConfig_VendorScoringConfigs) GetScoringMode() *enums.VendorScoringMode {
 	if t == nil {
@@ -127911,17 +127911,17 @@ func (t *CreateBulkVendorScoringConfig_CreateBulkVendorScoringConfig) GetVendorS
 }
 
 type CreateVendorScoringConfig_CreateVendorScoringConfig_VendorScoringConfig struct {
-	CreatedAt             *time.Time              `json:"createdAt,omitempty" graphql:"createdAt"`
-	CreatedBy             *string                 `json:"createdBy,omitempty" graphql:"createdBy"`
-	ID                    string                  `json:"id" graphql:"id"`
-	OwnerID               *string                 `json:"ownerID,omitempty" graphql:"ownerID"`
-	Questions             string                  `json:"questions" graphql:"questions"`
-	RiskThresholds        string                  `json:"riskThresholds" graphql:"riskThresholds"`
-	ScoringMode           enums.VendorScoringMode `json:"scoringMode" graphql:"scoringMode"`
-	Tags                  []string                `json:"tags,omitempty" graphql:"tags"`
-	UpdatedAt             *time.Time              `json:"updatedAt,omitempty" graphql:"updatedAt"`
-	UpdatedBy             *string                 `json:"updatedBy,omitempty" graphql:"updatedBy"`
-	UpdatedByImpersonator *string                 `json:"updatedByImpersonator,omitempty" graphql:"updatedByImpersonator"`
+	CreatedAt             *time.Time                          `json:"createdAt,omitempty" graphql:"createdAt"`
+	CreatedBy             *string                             `json:"createdBy,omitempty" graphql:"createdBy"`
+	ID                    string                              `json:"id" graphql:"id"`
+	OwnerID               *string                             `json:"ownerID,omitempty" graphql:"ownerID"`
+	Questions             models.VendorScoringQuestionsConfig `json:"questions" graphql:"questions"`
+	RiskThresholds        models.RiskThresholdsConfig         `json:"riskThresholds" graphql:"riskThresholds"`
+	ScoringMode           enums.VendorScoringMode             `json:"scoringMode" graphql:"scoringMode"`
+	Tags                  []string                            `json:"tags,omitempty" graphql:"tags"`
+	UpdatedAt             *time.Time                          `json:"updatedAt,omitempty" graphql:"updatedAt"`
+	UpdatedBy             *string                             `json:"updatedBy,omitempty" graphql:"updatedBy"`
+	UpdatedByImpersonator *string                             `json:"updatedByImpersonator,omitempty" graphql:"updatedByImpersonator"`
 }
 
 func (t *CreateVendorScoringConfig_CreateVendorScoringConfig_VendorScoringConfig) GetCreatedAt() *time.Time {
@@ -127948,17 +127948,17 @@ func (t *CreateVendorScoringConfig_CreateVendorScoringConfig_VendorScoringConfig
 	}
 	return t.OwnerID
 }
-func (t *CreateVendorScoringConfig_CreateVendorScoringConfig_VendorScoringConfig) GetQuestions() string {
+func (t *CreateVendorScoringConfig_CreateVendorScoringConfig_VendorScoringConfig) GetQuestions() *models.VendorScoringQuestionsConfig {
 	if t == nil {
 		t = &CreateVendorScoringConfig_CreateVendorScoringConfig_VendorScoringConfig{}
 	}
-	return t.Questions
+	return &t.Questions
 }
-func (t *CreateVendorScoringConfig_CreateVendorScoringConfig_VendorScoringConfig) GetRiskThresholds() string {
+func (t *CreateVendorScoringConfig_CreateVendorScoringConfig_VendorScoringConfig) GetRiskThresholds() *models.RiskThresholdsConfig {
 	if t == nil {
 		t = &CreateVendorScoringConfig_CreateVendorScoringConfig_VendorScoringConfig{}
 	}
-	return t.RiskThresholds
+	return &t.RiskThresholds
 }
 func (t *CreateVendorScoringConfig_CreateVendorScoringConfig_VendorScoringConfig) GetScoringMode() *enums.VendorScoringMode {
 	if t == nil {
@@ -128071,17 +128071,17 @@ func (t *GetAllVendorScoringConfigs_VendorScoringConfigs_PageInfo) GetStartCurso
 }
 
 type GetAllVendorScoringConfigs_VendorScoringConfigs_Edges_Node struct {
-	CreatedAt             *time.Time              `json:"createdAt,omitempty" graphql:"createdAt"`
-	CreatedBy             *string                 `json:"createdBy,omitempty" graphql:"createdBy"`
-	ID                    string                  `json:"id" graphql:"id"`
-	OwnerID               *string                 `json:"ownerID,omitempty" graphql:"ownerID"`
-	Questions             string                  `json:"questions" graphql:"questions"`
-	RiskThresholds        string                  `json:"riskThresholds" graphql:"riskThresholds"`
-	ScoringMode           enums.VendorScoringMode `json:"scoringMode" graphql:"scoringMode"`
-	Tags                  []string                `json:"tags,omitempty" graphql:"tags"`
-	UpdatedAt             *time.Time              `json:"updatedAt,omitempty" graphql:"updatedAt"`
-	UpdatedBy             *string                 `json:"updatedBy,omitempty" graphql:"updatedBy"`
-	UpdatedByImpersonator *string                 `json:"updatedByImpersonator,omitempty" graphql:"updatedByImpersonator"`
+	CreatedAt             *time.Time                          `json:"createdAt,omitempty" graphql:"createdAt"`
+	CreatedBy             *string                             `json:"createdBy,omitempty" graphql:"createdBy"`
+	ID                    string                              `json:"id" graphql:"id"`
+	OwnerID               *string                             `json:"ownerID,omitempty" graphql:"ownerID"`
+	Questions             models.VendorScoringQuestionsConfig `json:"questions" graphql:"questions"`
+	RiskThresholds        models.RiskThresholdsConfig         `json:"riskThresholds" graphql:"riskThresholds"`
+	ScoringMode           enums.VendorScoringMode             `json:"scoringMode" graphql:"scoringMode"`
+	Tags                  []string                            `json:"tags,omitempty" graphql:"tags"`
+	UpdatedAt             *time.Time                          `json:"updatedAt,omitempty" graphql:"updatedAt"`
+	UpdatedBy             *string                             `json:"updatedBy,omitempty" graphql:"updatedBy"`
+	UpdatedByImpersonator *string                             `json:"updatedByImpersonator,omitempty" graphql:"updatedByImpersonator"`
 }
 
 func (t *GetAllVendorScoringConfigs_VendorScoringConfigs_Edges_Node) GetCreatedAt() *time.Time {
@@ -128108,17 +128108,17 @@ func (t *GetAllVendorScoringConfigs_VendorScoringConfigs_Edges_Node) GetOwnerID(
 	}
 	return t.OwnerID
 }
-func (t *GetAllVendorScoringConfigs_VendorScoringConfigs_Edges_Node) GetQuestions() string {
+func (t *GetAllVendorScoringConfigs_VendorScoringConfigs_Edges_Node) GetQuestions() *models.VendorScoringQuestionsConfig {
 	if t == nil {
 		t = &GetAllVendorScoringConfigs_VendorScoringConfigs_Edges_Node{}
 	}
-	return t.Questions
+	return &t.Questions
 }
-func (t *GetAllVendorScoringConfigs_VendorScoringConfigs_Edges_Node) GetRiskThresholds() string {
+func (t *GetAllVendorScoringConfigs_VendorScoringConfigs_Edges_Node) GetRiskThresholds() *models.RiskThresholdsConfig {
 	if t == nil {
 		t = &GetAllVendorScoringConfigs_VendorScoringConfigs_Edges_Node{}
 	}
-	return t.RiskThresholds
+	return &t.RiskThresholds
 }
 func (t *GetAllVendorScoringConfigs_VendorScoringConfigs_Edges_Node) GetScoringMode() *enums.VendorScoringMode {
 	if t == nil {
@@ -128188,17 +128188,17 @@ func (t *GetAllVendorScoringConfigs_VendorScoringConfigs) GetTotalCount() int64 
 }
 
 type GetVendorScoringConfigByID_VendorScoringConfig struct {
-	CreatedAt             *time.Time              `json:"createdAt,omitempty" graphql:"createdAt"`
-	CreatedBy             *string                 `json:"createdBy,omitempty" graphql:"createdBy"`
-	ID                    string                  `json:"id" graphql:"id"`
-	OwnerID               *string                 `json:"ownerID,omitempty" graphql:"ownerID"`
-	Questions             string                  `json:"questions" graphql:"questions"`
-	RiskThresholds        string                  `json:"riskThresholds" graphql:"riskThresholds"`
-	ScoringMode           enums.VendorScoringMode `json:"scoringMode" graphql:"scoringMode"`
-	Tags                  []string                `json:"tags,omitempty" graphql:"tags"`
-	UpdatedAt             *time.Time              `json:"updatedAt,omitempty" graphql:"updatedAt"`
-	UpdatedBy             *string                 `json:"updatedBy,omitempty" graphql:"updatedBy"`
-	UpdatedByImpersonator *string                 `json:"updatedByImpersonator,omitempty" graphql:"updatedByImpersonator"`
+	CreatedAt             *time.Time                          `json:"createdAt,omitempty" graphql:"createdAt"`
+	CreatedBy             *string                             `json:"createdBy,omitempty" graphql:"createdBy"`
+	ID                    string                              `json:"id" graphql:"id"`
+	OwnerID               *string                             `json:"ownerID,omitempty" graphql:"ownerID"`
+	Questions             models.VendorScoringQuestionsConfig `json:"questions" graphql:"questions"`
+	RiskThresholds        models.RiskThresholdsConfig         `json:"riskThresholds" graphql:"riskThresholds"`
+	ScoringMode           enums.VendorScoringMode             `json:"scoringMode" graphql:"scoringMode"`
+	Tags                  []string                            `json:"tags,omitempty" graphql:"tags"`
+	UpdatedAt             *time.Time                          `json:"updatedAt,omitempty" graphql:"updatedAt"`
+	UpdatedBy             *string                             `json:"updatedBy,omitempty" graphql:"updatedBy"`
+	UpdatedByImpersonator *string                             `json:"updatedByImpersonator,omitempty" graphql:"updatedByImpersonator"`
 }
 
 func (t *GetVendorScoringConfigByID_VendorScoringConfig) GetCreatedAt() *time.Time {
@@ -128225,17 +128225,17 @@ func (t *GetVendorScoringConfigByID_VendorScoringConfig) GetOwnerID() *string {
 	}
 	return t.OwnerID
 }
-func (t *GetVendorScoringConfigByID_VendorScoringConfig) GetQuestions() string {
+func (t *GetVendorScoringConfigByID_VendorScoringConfig) GetQuestions() *models.VendorScoringQuestionsConfig {
 	if t == nil {
 		t = &GetVendorScoringConfigByID_VendorScoringConfig{}
 	}
-	return t.Questions
+	return &t.Questions
 }
-func (t *GetVendorScoringConfigByID_VendorScoringConfig) GetRiskThresholds() string {
+func (t *GetVendorScoringConfigByID_VendorScoringConfig) GetRiskThresholds() *models.RiskThresholdsConfig {
 	if t == nil {
 		t = &GetVendorScoringConfigByID_VendorScoringConfig{}
 	}
-	return t.RiskThresholds
+	return &t.RiskThresholds
 }
 func (t *GetVendorScoringConfigByID_VendorScoringConfig) GetScoringMode() *enums.VendorScoringMode {
 	if t == nil {
@@ -128301,17 +128301,17 @@ func (t *GetVendorScoringConfigs_VendorScoringConfigs_PageInfo) GetStartCursor()
 }
 
 type GetVendorScoringConfigs_VendorScoringConfigs_Edges_Node struct {
-	CreatedAt             *time.Time              `json:"createdAt,omitempty" graphql:"createdAt"`
-	CreatedBy             *string                 `json:"createdBy,omitempty" graphql:"createdBy"`
-	ID                    string                  `json:"id" graphql:"id"`
-	OwnerID               *string                 `json:"ownerID,omitempty" graphql:"ownerID"`
-	Questions             string                  `json:"questions" graphql:"questions"`
-	RiskThresholds        string                  `json:"riskThresholds" graphql:"riskThresholds"`
-	ScoringMode           enums.VendorScoringMode `json:"scoringMode" graphql:"scoringMode"`
-	Tags                  []string                `json:"tags,omitempty" graphql:"tags"`
-	UpdatedAt             *time.Time              `json:"updatedAt,omitempty" graphql:"updatedAt"`
-	UpdatedBy             *string                 `json:"updatedBy,omitempty" graphql:"updatedBy"`
-	UpdatedByImpersonator *string                 `json:"updatedByImpersonator,omitempty" graphql:"updatedByImpersonator"`
+	CreatedAt             *time.Time                          `json:"createdAt,omitempty" graphql:"createdAt"`
+	CreatedBy             *string                             `json:"createdBy,omitempty" graphql:"createdBy"`
+	ID                    string                              `json:"id" graphql:"id"`
+	OwnerID               *string                             `json:"ownerID,omitempty" graphql:"ownerID"`
+	Questions             models.VendorScoringQuestionsConfig `json:"questions" graphql:"questions"`
+	RiskThresholds        models.RiskThresholdsConfig         `json:"riskThresholds" graphql:"riskThresholds"`
+	ScoringMode           enums.VendorScoringMode             `json:"scoringMode" graphql:"scoringMode"`
+	Tags                  []string                            `json:"tags,omitempty" graphql:"tags"`
+	UpdatedAt             *time.Time                          `json:"updatedAt,omitempty" graphql:"updatedAt"`
+	UpdatedBy             *string                             `json:"updatedBy,omitempty" graphql:"updatedBy"`
+	UpdatedByImpersonator *string                             `json:"updatedByImpersonator,omitempty" graphql:"updatedByImpersonator"`
 }
 
 func (t *GetVendorScoringConfigs_VendorScoringConfigs_Edges_Node) GetCreatedAt() *time.Time {
@@ -128338,17 +128338,17 @@ func (t *GetVendorScoringConfigs_VendorScoringConfigs_Edges_Node) GetOwnerID() *
 	}
 	return t.OwnerID
 }
-func (t *GetVendorScoringConfigs_VendorScoringConfigs_Edges_Node) GetQuestions() string {
+func (t *GetVendorScoringConfigs_VendorScoringConfigs_Edges_Node) GetQuestions() *models.VendorScoringQuestionsConfig {
 	if t == nil {
 		t = &GetVendorScoringConfigs_VendorScoringConfigs_Edges_Node{}
 	}
-	return t.Questions
+	return &t.Questions
 }
-func (t *GetVendorScoringConfigs_VendorScoringConfigs_Edges_Node) GetRiskThresholds() string {
+func (t *GetVendorScoringConfigs_VendorScoringConfigs_Edges_Node) GetRiskThresholds() *models.RiskThresholdsConfig {
 	if t == nil {
 		t = &GetVendorScoringConfigs_VendorScoringConfigs_Edges_Node{}
 	}
-	return t.RiskThresholds
+	return &t.RiskThresholds
 }
 func (t *GetVendorScoringConfigs_VendorScoringConfigs_Edges_Node) GetScoringMode() *enums.VendorScoringMode {
 	if t == nil {
@@ -128418,17 +128418,17 @@ func (t *GetVendorScoringConfigs_VendorScoringConfigs) GetTotalCount() int64 {
 }
 
 type UpdateBulkCSVVendorScoringConfig_UpdateBulkCSVVendorScoringConfig_VendorScoringConfigs struct {
-	CreatedAt             *time.Time              `json:"createdAt,omitempty" graphql:"createdAt"`
-	CreatedBy             *string                 `json:"createdBy,omitempty" graphql:"createdBy"`
-	ID                    string                  `json:"id" graphql:"id"`
-	OwnerID               *string                 `json:"ownerID,omitempty" graphql:"ownerID"`
-	Questions             string                  `json:"questions" graphql:"questions"`
-	RiskThresholds        string                  `json:"riskThresholds" graphql:"riskThresholds"`
-	ScoringMode           enums.VendorScoringMode `json:"scoringMode" graphql:"scoringMode"`
-	Tags                  []string                `json:"tags,omitempty" graphql:"tags"`
-	UpdatedAt             *time.Time              `json:"updatedAt,omitempty" graphql:"updatedAt"`
-	UpdatedBy             *string                 `json:"updatedBy,omitempty" graphql:"updatedBy"`
-	UpdatedByImpersonator *string                 `json:"updatedByImpersonator,omitempty" graphql:"updatedByImpersonator"`
+	CreatedAt             *time.Time                          `json:"createdAt,omitempty" graphql:"createdAt"`
+	CreatedBy             *string                             `json:"createdBy,omitempty" graphql:"createdBy"`
+	ID                    string                              `json:"id" graphql:"id"`
+	OwnerID               *string                             `json:"ownerID,omitempty" graphql:"ownerID"`
+	Questions             models.VendorScoringQuestionsConfig `json:"questions" graphql:"questions"`
+	RiskThresholds        models.RiskThresholdsConfig         `json:"riskThresholds" graphql:"riskThresholds"`
+	ScoringMode           enums.VendorScoringMode             `json:"scoringMode" graphql:"scoringMode"`
+	Tags                  []string                            `json:"tags,omitempty" graphql:"tags"`
+	UpdatedAt             *time.Time                          `json:"updatedAt,omitempty" graphql:"updatedAt"`
+	UpdatedBy             *string                             `json:"updatedBy,omitempty" graphql:"updatedBy"`
+	UpdatedByImpersonator *string                             `json:"updatedByImpersonator,omitempty" graphql:"updatedByImpersonator"`
 }
 
 func (t *UpdateBulkCSVVendorScoringConfig_UpdateBulkCSVVendorScoringConfig_VendorScoringConfigs) GetCreatedAt() *time.Time {
@@ -128455,17 +128455,17 @@ func (t *UpdateBulkCSVVendorScoringConfig_UpdateBulkCSVVendorScoringConfig_Vendo
 	}
 	return t.OwnerID
 }
-func (t *UpdateBulkCSVVendorScoringConfig_UpdateBulkCSVVendorScoringConfig_VendorScoringConfigs) GetQuestions() string {
+func (t *UpdateBulkCSVVendorScoringConfig_UpdateBulkCSVVendorScoringConfig_VendorScoringConfigs) GetQuestions() *models.VendorScoringQuestionsConfig {
 	if t == nil {
 		t = &UpdateBulkCSVVendorScoringConfig_UpdateBulkCSVVendorScoringConfig_VendorScoringConfigs{}
 	}
-	return t.Questions
+	return &t.Questions
 }
-func (t *UpdateBulkCSVVendorScoringConfig_UpdateBulkCSVVendorScoringConfig_VendorScoringConfigs) GetRiskThresholds() string {
+func (t *UpdateBulkCSVVendorScoringConfig_UpdateBulkCSVVendorScoringConfig_VendorScoringConfigs) GetRiskThresholds() *models.RiskThresholdsConfig {
 	if t == nil {
 		t = &UpdateBulkCSVVendorScoringConfig_UpdateBulkCSVVendorScoringConfig_VendorScoringConfigs{}
 	}
-	return t.RiskThresholds
+	return &t.RiskThresholds
 }
 func (t *UpdateBulkCSVVendorScoringConfig_UpdateBulkCSVVendorScoringConfig_VendorScoringConfigs) GetScoringMode() *enums.VendorScoringMode {
 	if t == nil {
@@ -128531,17 +128531,17 @@ func (t *UpdateBulkCSVVendorScoringConfig_UpdateBulkCSVVendorScoringConfig) GetV
 }
 
 type UpdateBulkVendorScoringConfig_UpdateBulkVendorScoringConfig_VendorScoringConfigs struct {
-	CreatedAt             *time.Time              `json:"createdAt,omitempty" graphql:"createdAt"`
-	CreatedBy             *string                 `json:"createdBy,omitempty" graphql:"createdBy"`
-	ID                    string                  `json:"id" graphql:"id"`
-	OwnerID               *string                 `json:"ownerID,omitempty" graphql:"ownerID"`
-	Questions             string                  `json:"questions" graphql:"questions"`
-	RiskThresholds        string                  `json:"riskThresholds" graphql:"riskThresholds"`
-	ScoringMode           enums.VendorScoringMode `json:"scoringMode" graphql:"scoringMode"`
-	Tags                  []string                `json:"tags,omitempty" graphql:"tags"`
-	UpdatedAt             *time.Time              `json:"updatedAt,omitempty" graphql:"updatedAt"`
-	UpdatedBy             *string                 `json:"updatedBy,omitempty" graphql:"updatedBy"`
-	UpdatedByImpersonator *string                 `json:"updatedByImpersonator,omitempty" graphql:"updatedByImpersonator"`
+	CreatedAt             *time.Time                          `json:"createdAt,omitempty" graphql:"createdAt"`
+	CreatedBy             *string                             `json:"createdBy,omitempty" graphql:"createdBy"`
+	ID                    string                              `json:"id" graphql:"id"`
+	OwnerID               *string                             `json:"ownerID,omitempty" graphql:"ownerID"`
+	Questions             models.VendorScoringQuestionsConfig `json:"questions" graphql:"questions"`
+	RiskThresholds        models.RiskThresholdsConfig         `json:"riskThresholds" graphql:"riskThresholds"`
+	ScoringMode           enums.VendorScoringMode             `json:"scoringMode" graphql:"scoringMode"`
+	Tags                  []string                            `json:"tags,omitempty" graphql:"tags"`
+	UpdatedAt             *time.Time                          `json:"updatedAt,omitempty" graphql:"updatedAt"`
+	UpdatedBy             *string                             `json:"updatedBy,omitempty" graphql:"updatedBy"`
+	UpdatedByImpersonator *string                             `json:"updatedByImpersonator,omitempty" graphql:"updatedByImpersonator"`
 }
 
 func (t *UpdateBulkVendorScoringConfig_UpdateBulkVendorScoringConfig_VendorScoringConfigs) GetCreatedAt() *time.Time {
@@ -128568,17 +128568,17 @@ func (t *UpdateBulkVendorScoringConfig_UpdateBulkVendorScoringConfig_VendorScori
 	}
 	return t.OwnerID
 }
-func (t *UpdateBulkVendorScoringConfig_UpdateBulkVendorScoringConfig_VendorScoringConfigs) GetQuestions() string {
+func (t *UpdateBulkVendorScoringConfig_UpdateBulkVendorScoringConfig_VendorScoringConfigs) GetQuestions() *models.VendorScoringQuestionsConfig {
 	if t == nil {
 		t = &UpdateBulkVendorScoringConfig_UpdateBulkVendorScoringConfig_VendorScoringConfigs{}
 	}
-	return t.Questions
+	return &t.Questions
 }
-func (t *UpdateBulkVendorScoringConfig_UpdateBulkVendorScoringConfig_VendorScoringConfigs) GetRiskThresholds() string {
+func (t *UpdateBulkVendorScoringConfig_UpdateBulkVendorScoringConfig_VendorScoringConfigs) GetRiskThresholds() *models.RiskThresholdsConfig {
 	if t == nil {
 		t = &UpdateBulkVendorScoringConfig_UpdateBulkVendorScoringConfig_VendorScoringConfigs{}
 	}
-	return t.RiskThresholds
+	return &t.RiskThresholds
 }
 func (t *UpdateBulkVendorScoringConfig_UpdateBulkVendorScoringConfig_VendorScoringConfigs) GetScoringMode() *enums.VendorScoringMode {
 	if t == nil {
@@ -128644,17 +128644,17 @@ func (t *UpdateBulkVendorScoringConfig_UpdateBulkVendorScoringConfig) GetVendorS
 }
 
 type UpdateVendorScoringConfig_UpdateVendorScoringConfig_VendorScoringConfig struct {
-	CreatedAt             *time.Time              `json:"createdAt,omitempty" graphql:"createdAt"`
-	CreatedBy             *string                 `json:"createdBy,omitempty" graphql:"createdBy"`
-	ID                    string                  `json:"id" graphql:"id"`
-	OwnerID               *string                 `json:"ownerID,omitempty" graphql:"ownerID"`
-	Questions             string                  `json:"questions" graphql:"questions"`
-	RiskThresholds        string                  `json:"riskThresholds" graphql:"riskThresholds"`
-	ScoringMode           enums.VendorScoringMode `json:"scoringMode" graphql:"scoringMode"`
-	Tags                  []string                `json:"tags,omitempty" graphql:"tags"`
-	UpdatedAt             *time.Time              `json:"updatedAt,omitempty" graphql:"updatedAt"`
-	UpdatedBy             *string                 `json:"updatedBy,omitempty" graphql:"updatedBy"`
-	UpdatedByImpersonator *string                 `json:"updatedByImpersonator,omitempty" graphql:"updatedByImpersonator"`
+	CreatedAt             *time.Time                          `json:"createdAt,omitempty" graphql:"createdAt"`
+	CreatedBy             *string                             `json:"createdBy,omitempty" graphql:"createdBy"`
+	ID                    string                              `json:"id" graphql:"id"`
+	OwnerID               *string                             `json:"ownerID,omitempty" graphql:"ownerID"`
+	Questions             models.VendorScoringQuestionsConfig `json:"questions" graphql:"questions"`
+	RiskThresholds        models.RiskThresholdsConfig         `json:"riskThresholds" graphql:"riskThresholds"`
+	ScoringMode           enums.VendorScoringMode             `json:"scoringMode" graphql:"scoringMode"`
+	Tags                  []string                            `json:"tags,omitempty" graphql:"tags"`
+	UpdatedAt             *time.Time                          `json:"updatedAt,omitempty" graphql:"updatedAt"`
+	UpdatedBy             *string                             `json:"updatedBy,omitempty" graphql:"updatedBy"`
+	UpdatedByImpersonator *string                             `json:"updatedByImpersonator,omitempty" graphql:"updatedByImpersonator"`
 }
 
 func (t *UpdateVendorScoringConfig_UpdateVendorScoringConfig_VendorScoringConfig) GetCreatedAt() *time.Time {
@@ -128681,17 +128681,17 @@ func (t *UpdateVendorScoringConfig_UpdateVendorScoringConfig_VendorScoringConfig
 	}
 	return t.OwnerID
 }
-func (t *UpdateVendorScoringConfig_UpdateVendorScoringConfig_VendorScoringConfig) GetQuestions() string {
+func (t *UpdateVendorScoringConfig_UpdateVendorScoringConfig_VendorScoringConfig) GetQuestions() *models.VendorScoringQuestionsConfig {
 	if t == nil {
 		t = &UpdateVendorScoringConfig_UpdateVendorScoringConfig_VendorScoringConfig{}
 	}
-	return t.Questions
+	return &t.Questions
 }
-func (t *UpdateVendorScoringConfig_UpdateVendorScoringConfig_VendorScoringConfig) GetRiskThresholds() string {
+func (t *UpdateVendorScoringConfig_UpdateVendorScoringConfig_VendorScoringConfig) GetRiskThresholds() *models.RiskThresholdsConfig {
 	if t == nil {
 		t = &UpdateVendorScoringConfig_UpdateVendorScoringConfig_VendorScoringConfig{}
 	}
-	return t.RiskThresholds
+	return &t.RiskThresholds
 }
 func (t *UpdateVendorScoringConfig_UpdateVendorScoringConfig_VendorScoringConfig) GetScoringMode() *enums.VendorScoringMode {
 	if t == nil {
