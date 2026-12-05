@@ -1,4 +1,3 @@
-
 mutation CreateBulkCSVTrustCenterCompliance($input: Upload!) {
   createBulkCSVTrustCenterCompliance(input: $input) {
     trustCenterCompliances {
@@ -83,7 +82,7 @@ mutation DeleteTrustCenterCompliance($deleteTrustCenterComplianceId: ID!) {
   }
 }
 
-query GetAllTrustCenterCompliances($first: Int, $last: Int, $after: Cursor, $before: Cursor, $orderBy: [TrustCenterComplianceOrder!]){
+query GetAllTrustCenterCompliances($first: Int, $last: Int, $after: Cursor, $before: Cursor, $orderBy: [TrustCenterComplianceOrder!]) {
   trustCenterCompliances(
     first: $first
     last: $last
@@ -106,7 +105,7 @@ query GetAllTrustCenterCompliances($first: Int, $last: Int, $after: Cursor, $bef
         tags
         updatedAt
         updatedBy
-         standard {
+        standard {
           governingBody
           governingBodyLogoURL
           link
@@ -121,6 +120,7 @@ query GetAllTrustCenterCompliances($first: Int, $last: Int, $after: Cursor, $bef
     }
   }
 }
+
 query GetTrustCenterComplianceByID($trustCenterComplianceId: ID!) {
   trustCenterCompliance(id: $trustCenterComplianceId) {
     createdAt
@@ -146,7 +146,7 @@ query GetTrustCenterComplianceByID($trustCenterComplianceId: ID!) {
 }
 
 query GetTrustCenterCompliances($first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: TrustCenterComplianceWhereInput, $orderBy: [TrustCenterComplianceOrder!]) {
-trustCenterCompliances(
+  trustCenterCompliances(
     first: $first
     last: $last
     after: $after
@@ -184,6 +184,7 @@ trustCenterCompliances(
     }
   }
 }
+
 mutation UpdateTrustCenterCompliance($updateTrustCenterComplianceId: ID!, $input: UpdateTrustCenterComplianceInput!) {
   updateTrustCenterCompliance(id: $updateTrustCenterComplianceId, input: $input) {
     trustCenterCompliance {
