@@ -1,0 +1,24 @@
+query GetOrgMembershipsWithUser($first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: OrgMembershipWhereInput, $orderBy: [OrgMembershipOrder!]) {
+  orgMemberships(first: $first, last: $last, after: $after, before: $before, where: $where, orderBy: $orderBy) {
+    totalCount
+    pageInfo {
+      startCursor
+      endCursor
+      hasPreviousPage
+      hasNextPage
+    }
+    edges {
+      node {
+        id
+        role
+        user {
+          id
+          displayName
+          firstName
+          lastName
+          email
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,236 @@
+query FindRecords($q: String!, $first: Int!, $after: Cursor, $controls: Boolean!, $subcontrols: Boolean!, $programs: Boolean!, $evidence: Boolean!, $policies: Boolean!, $procedures: Boolean!, $risks: Boolean!, $tasks: Boolean!, $vendors: Boolean!, $assets: Boolean!, $vulnerabilities: Boolean!, $findings: Boolean!) {
+  controls(
+    first: $first
+    after: $after
+    where: {ownerIDNotNil: true, or: [{refCodeContainsFold: $q}, {titleContainsFold: $q}, {displayIDContainsFold: $q}]}
+  ) @include(if: $controls) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      node {
+        id
+        displayID
+        refCode
+        title
+        status
+        referenceFramework
+      }
+    }
+  }
+  subcontrols(
+    first: $first
+    after: $after
+    where: {ownerIDNotNil: true, or: [{refCodeContainsFold: $q}, {titleContainsFold: $q}, {displayIDContainsFold: $q}]}
+  ) @include(if: $subcontrols) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      node {
+        id
+        displayID
+        refCode
+        title
+        status
+        referenceFramework
+      }
+    }
+  }
+  programs(
+    first: $first
+    after: $after
+    where: {or: [{nameContainsFold: $q}, {displayIDContainsFold: $q}]}
+  ) @include(if: $programs) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      node {
+        id
+        displayID
+        name
+        status
+      }
+    }
+  }
+  evidences(
+    first: $first
+    after: $after
+    where: {or: [{nameContainsFold: $q}, {displayIDContainsFold: $q}]}
+  ) @include(if: $evidence) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      node {
+        id
+        displayID
+        name
+        status
+      }
+    }
+  }
+  internalPolicies(
+    first: $first
+    after: $after
+    where: {or: [{nameContainsFold: $q}, {displayIDContainsFold: $q}]}
+  ) @include(if: $policies) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      node {
+        id
+        displayID
+        name
+        status
+      }
+    }
+  }
+  procedures(
+    first: $first
+    after: $after
+    where: {or: [{nameContainsFold: $q}, {displayIDContainsFold: $q}]}
+  ) @include(if: $procedures) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      node {
+        id
+        displayID
+        name
+        status
+      }
+    }
+  }
+  risks(
+    first: $first
+    after: $after
+    where: {or: [{nameContainsFold: $q}, {displayIDContainsFold: $q}]}
+  ) @include(if: $risks) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      node {
+        id
+        displayID
+        name
+        status
+        score
+      }
+    }
+  }
+  tasks(
+    first: $first
+    after: $after
+    where: {or: [{titleContainsFold: $q}, {displayIDContainsFold: $q}]}
+  ) @include(if: $tasks) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      node {
+        id
+        displayID
+        title
+        status
+      }
+    }
+  }
+  entities(
+    first: $first
+    after: $after
+    where: {ownerIDNotNil: true, or: [{nameContainsFold: $q}, {displayNameContainsFold: $q}]}
+  ) @include(if: $vendors) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      node {
+        id
+        name
+        displayName
+        status
+      }
+    }
+  }
+  assets(
+    first: $first
+    after: $after
+    where: {or: [{nameContainsFold: $q}, {displayNameContainsFold: $q}]}
+  ) @include(if: $assets) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      node {
+        id
+        name
+        displayName
+        assetType
+      }
+    }
+  }
+  vulnerabilities(
+    first: $first
+    after: $after
+    where: {or: [{displayNameContainsFold: $q}, {displayIDContainsFold: $q}, {cveIDContainsFold: $q}]}
+  ) @include(if: $vulnerabilities) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      node {
+        id
+        displayID
+        displayName
+        severity
+        cveID
+      }
+    }
+  }
+  findings(
+    first: $first
+    after: $after
+    where: {or: [{displayNameContainsFold: $q}, {displayIDContainsFold: $q}]}
+  ) @include(if: $findings) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      node {
+        id
+        displayID
+        displayName
+        severity
+      }
+    }
+  }
+}

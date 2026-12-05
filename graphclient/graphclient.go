@@ -104,6 +104,8 @@ type GraphClient interface {
 	GetControlsGroupByCategory(ctx context.Context, first *int64, last *int64, after *string, before *string, where *ControlWhereInput, orderBy []*ControlOrder, category *string, interceptors ...clientv2.RequestInterceptor) (*GetControlsGroupByCategory, error)
 	GetControlSubcategories(ctx context.Context, interceptors ...clientv2.RequestInterceptor) (*GetControlSubcategories, error)
 	GetControlSubcategoriesWithFramework(ctx context.Context, where *ControlWhereInput, interceptors ...clientv2.RequestInterceptor) (*GetControlSubcategoriesWithFramework, error)
+	GetControlDetails(ctx context.Context, controlID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetControlDetails, error)
+	GetControlReports(ctx context.Context, first *int64, last *int64, after *string, before *string, where *ControlWhereInput, orderBy []*ControlReportOrder, interceptors ...clientv2.RequestInterceptor) (*GetControlReports, error)
 	CreateBulkControlImplementation(ctx context.Context, input []*CreateControlImplementationInput, interceptors ...clientv2.RequestInterceptor) (*CreateBulkControlImplementation, error)
 	CreateBulkCSVControlImplementation(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*CreateBulkCSVControlImplementation, error)
 	CreateControlImplementation(ctx context.Context, input CreateControlImplementationInput, interceptors ...clientv2.RequestInterceptor) (*CreateControlImplementation, error)
@@ -200,6 +202,10 @@ type GraphClient interface {
 	GetEntities(ctx context.Context, first *int64, last *int64, after *string, before *string, where *EntityWhereInput, orderBy []*EntityOrder, interceptors ...clientv2.RequestInterceptor) (*GetEntities, error)
 	GetEntityByID(ctx context.Context, entityID string, interceptors ...clientv2.RequestInterceptor) (*GetEntityByID, error)
 	UpdateEntity(ctx context.Context, updateEntityID string, input UpdateEntityInput, interceptors ...clientv2.RequestInterceptor) (*UpdateEntity, error)
+	GetEntitiesCatalog(ctx context.Context, first *int64, last *int64, after *string, before *string, where *EntityWhereInput, orderBy []*EntityOrder, interceptors ...clientv2.RequestInterceptor) (*GetEntitiesCatalog, error)
+	GetEntityDetails(ctx context.Context, entityID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetEntityDetails, error)
+	GetVendorScoringContext(ctx context.Context, entityID string, scoresFirst *int64, interceptors ...clientv2.RequestInterceptor) (*GetVendorScoringContext, error)
+	AdoptEntity(ctx context.Context, catalogID string, input *CreateEntityInput, interceptors ...clientv2.RequestInterceptor) (*AdoptEntity, error)
 	CreateBulkCSVEntityType(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*CreateBulkCSVEntityType, error)
 	CreateBulkEntityType(ctx context.Context, input []*CreateEntityTypeInput, interceptors ...clientv2.RequestInterceptor) (*CreateBulkEntityType, error)
 	CreateEntityType(ctx context.Context, input CreateEntityTypeInput, interceptors ...clientv2.RequestInterceptor) (*CreateEntityType, error)
@@ -222,6 +228,8 @@ type GraphClient interface {
 	GetEvidenceByID(ctx context.Context, evidenceID string, interceptors ...clientv2.RequestInterceptor) (*GetEvidenceByID, error)
 	GetEvidences(ctx context.Context, first *int64, last *int64, after *string, before *string, where *EvidenceWhereInput, orderBy []*EvidenceOrder, interceptors ...clientv2.RequestInterceptor) (*GetEvidences, error)
 	UpdateEvidence(ctx context.Context, updateEvidenceID string, input UpdateEvidenceInput, evidenceFiles []*graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*UpdateEvidence, error)
+	GetEvidenceDetails(ctx context.Context, evidenceID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetEvidenceDetails, error)
+	GetEvidencesWithControls(ctx context.Context, first *int64, last *int64, after *string, before *string, where *EvidenceWhereInput, orderBy []*EvidenceOrder, interceptors ...clientv2.RequestInterceptor) (*GetEvidencesWithControls, error)
 	CreateExport(ctx context.Context, input CreateExportInput, interceptors ...clientv2.RequestInterceptor) (*CreateExport, error)
 	DeleteBulkExport(ctx context.Context, ids []string, interceptors ...clientv2.RequestInterceptor) (*DeleteBulkExport, error)
 	DeleteExport(ctx context.Context, deleteExportID string, interceptors ...clientv2.RequestInterceptor) (*DeleteExport, error)
@@ -302,6 +310,7 @@ type GraphClient interface {
 	GetInternalPolicyByID(ctx context.Context, internalPolicyID string, interceptors ...clientv2.RequestInterceptor) (*GetInternalPolicyByID, error)
 	UpdateInternalPolicy(ctx context.Context, updateInternalPolicyID string, input UpdateInternalPolicyInput, interceptors ...clientv2.RequestInterceptor) (*UpdateInternalPolicy, error)
 	UpdateInternalPolicyWithFile(ctx context.Context, updateInternalPolicyID string, internalPolicyFile graphql.Upload, input UpdateInternalPolicyInput, interceptors ...clientv2.RequestInterceptor) (*UpdateInternalPolicyWithFile, error)
+	GetInternalPolicyDetails(ctx context.Context, internalPolicyID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetInternalPolicyDetails, error)
 	CreateBulkCSVInvite(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*CreateBulkCSVInvite, error)
 	CreateBulkInvite(ctx context.Context, input []*CreateInviteInput, interceptors ...clientv2.RequestInterceptor) (*CreateBulkInvite, error)
 	CreateInvite(ctx context.Context, input CreateInviteInput, interceptors ...clientv2.RequestInterceptor) (*CreateInvite, error)
@@ -371,6 +380,7 @@ type GraphClient interface {
 	GetOrganizationBrandingSettingByID(ctx context.Context, organizationBrandingSettingID string, interceptors ...clientv2.RequestInterceptor) (*GetOrganizationBrandingSettingByID, error)
 	GetOrganizationBrandingSettings(ctx context.Context, where OrganizationBrandingSettingWhereInput, interceptors ...clientv2.RequestInterceptor) (*GetOrganizationBrandingSettings, error)
 	UpdateOrganizationBrandingSetting(ctx context.Context, updateOrganizationBrandingSettingID string, input UpdateOrganizationBrandingSettingInput, interceptors ...clientv2.RequestInterceptor) (*UpdateOrganizationBrandingSetting, error)
+	GetOrganizationProfile(ctx context.Context, programsFirst *int64, interceptors ...clientv2.RequestInterceptor) (*GetOrganizationProfile, error)
 	CreateOrganizationSetting(ctx context.Context, input CreateOrganizationSettingInput, interceptors ...clientv2.RequestInterceptor) (*CreateOrganizationSetting, error)
 	DeleteOrganizationSetting(ctx context.Context, deleteOrganizationSettingID string, interceptors ...clientv2.RequestInterceptor) (*DeleteOrganizationSetting, error)
 	GetAllOrganizationSettings(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*OrganizationSettingOrder, interceptors ...clientv2.RequestInterceptor) (*GetAllOrganizationSettings, error)
@@ -386,6 +396,7 @@ type GraphClient interface {
 	GetOrgMembershipByID(ctx context.Context, orgMembershipID string, interceptors ...clientv2.RequestInterceptor) (*GetOrgMembershipByID, error)
 	GetOrgMemberships(ctx context.Context, first *int64, last *int64, after *string, before *string, where *OrgMembershipWhereInput, orderBy []*OrgMembershipOrder, interceptors ...clientv2.RequestInterceptor) (*GetOrgMemberships, error)
 	UpdateOrgMembership(ctx context.Context, updateOrgMembershipID string, input UpdateOrgMembershipInput, interceptors ...clientv2.RequestInterceptor) (*UpdateOrgMembership, error)
+	GetOrgMembershipsWithUser(ctx context.Context, first *int64, last *int64, after *string, before *string, where *OrgMembershipWhereInput, orderBy []*OrgMembershipOrder, interceptors ...clientv2.RequestInterceptor) (*GetOrgMembershipsWithUser, error)
 	GetAllOrgSubscriptions(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy *OrgSubscriptionOrder, interceptors ...clientv2.RequestInterceptor) (*GetAllOrgSubscriptions, error)
 	GetOrgSubscriptionByID(ctx context.Context, orgSubscriptionID string, interceptors ...clientv2.RequestInterceptor) (*GetOrgSubscriptionByID, error)
 	GetOrgSubscriptions(ctx context.Context, first *int64, last *int64, after *string, before *string, where *OrgSubscriptionWhereInput, orderBy *OrgSubscriptionOrder, interceptors ...clientv2.RequestInterceptor) (*GetOrgSubscriptions, error)
@@ -427,6 +438,7 @@ type GraphClient interface {
 	GetProgramMembersByProgramID(ctx context.Context, where *ProgramMembershipWhereInput, interceptors ...clientv2.RequestInterceptor) (*GetProgramMembersByProgramID, error)
 	RemoveUserFromProgram(ctx context.Context, deleteProgramMembershipID string, interceptors ...clientv2.RequestInterceptor) (*RemoveUserFromProgram, error)
 	UpdateUserRoleInProgram(ctx context.Context, updateProgramMemberID string, input UpdateProgramMembershipInput, interceptors ...clientv2.RequestInterceptor) (*UpdateUserRoleInProgram, error)
+	GetProgramDetails(ctx context.Context, programID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetProgramDetails, error)
 	CreateBulkCSVProgramMembership(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*CreateBulkCSVProgramMembership, error)
 	CreateBulkProgramMembership(ctx context.Context, input []*CreateProgramMembershipInput, interceptors ...clientv2.RequestInterceptor) (*CreateBulkProgramMembership, error)
 	CreateProgramMembership(ctx context.Context, input CreateProgramMembershipInput, interceptors ...clientv2.RequestInterceptor) (*CreateProgramMembership, error)
@@ -465,6 +477,7 @@ type GraphClient interface {
 	GetRiskByID(ctx context.Context, riskID string, interceptors ...clientv2.RequestInterceptor) (*GetRiskByID, error)
 	GetRisks(ctx context.Context, first *int64, last *int64, after *string, before *string, where *RiskWhereInput, orderBy []*RiskOrder, interceptors ...clientv2.RequestInterceptor) (*GetRisks, error)
 	UpdateRisk(ctx context.Context, updateRiskID string, input UpdateRiskInput, interceptors ...clientv2.RequestInterceptor) (*UpdateRisk, error)
+	GetRiskDetails(ctx context.Context, riskID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetRiskDetails, error)
 	CreateBulkCSVScan(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*CreateBulkCSVScan, error)
 	CreateBulkScan(ctx context.Context, input []*CreateScanInput, interceptors ...clientv2.RequestInterceptor) (*CreateBulkScan, error)
 	CreateScan(ctx context.Context, input CreateScanInput, interceptors ...clientv2.RequestInterceptor) (*CreateScan, error)
@@ -474,6 +487,7 @@ type GraphClient interface {
 	GetScans(ctx context.Context, first *int64, last *int64, after *string, before *string, where *ScanWhereInput, orderBy []*ScanOrder, interceptors ...clientv2.RequestInterceptor) (*GetScans, error)
 	UpdateScan(ctx context.Context, updateScanID string, input UpdateScanInput, interceptors ...clientv2.RequestInterceptor) (*UpdateScan, error)
 	GlobalSearch(ctx context.Context, query string, interceptors ...clientv2.RequestInterceptor) (*GlobalSearch, error)
+	FindRecords(ctx context.Context, q string, first int64, after *string, controls bool, subcontrols bool, programs bool, evidence bool, policies bool, procedures bool, risks bool, tasks bool, vendors bool, assets bool, vulnerabilities bool, findings bool, interceptors ...clientv2.RequestInterceptor) (*FindRecords, error)
 	CreateShareLink(ctx context.Context, input CreateShareLinkInput, interceptors ...clientv2.RequestInterceptor) (*CreateShareLink, error)
 	DeleteShareLink(ctx context.Context, deleteShareLinkID string, interceptors ...clientv2.RequestInterceptor) (*DeleteShareLink, error)
 	GetAllShareLinks(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*ShareLinkOrder, interceptors ...clientv2.RequestInterceptor) (*GetAllShareLinks, error)
@@ -550,6 +564,7 @@ type GraphClient interface {
 	GetTaskByID(ctx context.Context, taskID string, interceptors ...clientv2.RequestInterceptor) (*GetTaskByID, error)
 	GetTasks(ctx context.Context, first *int64, last *int64, after *string, before *string, where *TaskWhereInput, orderBy []*TaskOrder, interceptors ...clientv2.RequestInterceptor) (*GetTasks, error)
 	UpdateTask(ctx context.Context, updateTaskID string, input UpdateTaskInput, interceptors ...clientv2.RequestInterceptor) (*UpdateTask, error)
+	GetTaskDetails(ctx context.Context, taskID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetTaskDetails, error)
 	CreateBulkCSVTemplate(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*CreateBulkCSVTemplate, error)
 	CreateBulkTemplate(ctx context.Context, input []*CreateTemplateInput, interceptors ...clientv2.RequestInterceptor) (*CreateBulkTemplate, error)
 	CreateTemplate(ctx context.Context, input CreateTemplateInput, templateFiles []*graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*CreateTemplate, error)
@@ -679,6 +694,8 @@ type GraphClient interface {
 	GetVulnerabilities(ctx context.Context, first *int64, last *int64, after *string, before *string, where *VulnerabilityWhereInput, orderBy []*VulnerabilityOrder, interceptors ...clientv2.RequestInterceptor) (*GetVulnerabilities, error)
 	GetVulnerabilityByID(ctx context.Context, vulnerabilityID string, interceptors ...clientv2.RequestInterceptor) (*GetVulnerabilityByID, error)
 	UpdateVulnerability(ctx context.Context, updateVulnerabilityID string, input UpdateVulnerabilityInput, interceptors ...clientv2.RequestInterceptor) (*UpdateVulnerability, error)
+	GetVulnerabilityDetails(ctx context.Context, vulnerabilityID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetVulnerabilityDetails, error)
+	GetVulnerabilitiesWithRelations(ctx context.Context, first *int64, last *int64, after *string, before *string, where *VulnerabilityWhereInput, orderBy []*VulnerabilityOrder, interceptors ...clientv2.RequestInterceptor) (*GetVulnerabilitiesWithRelations, error)
 	DeleteWebauthn(ctx context.Context, deleteWebauthnID string, interceptors ...clientv2.RequestInterceptor) (*DeleteWebauthn, error)
 	GetAllWebauthns(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy *WebauthnOrder, interceptors ...clientv2.RequestInterceptor) (*GetAllWebauthns, error)
 	ApproveWorkflowAssignment(ctx context.Context, id string, interceptors ...clientv2.RequestInterceptor) (*ApproveWorkflowAssignment, error)
@@ -20619,6 +20636,1057 @@ func (t *GetControlSubcategoriesWithFramework_ControlSubcategoriesByFramework) G
 	return &t.Node
 }
 
+type GetControlDetails_Control_ControlOwner struct {
+	DisplayName string `json:"displayName" graphql:"displayName"`
+	ID          string `json:"id" graphql:"id"`
+}
+
+func (t *GetControlDetails_Control_ControlOwner) GetDisplayName() string {
+	if t == nil {
+		t = &GetControlDetails_Control_ControlOwner{}
+	}
+	return t.DisplayName
+}
+func (t *GetControlDetails_Control_ControlOwner) GetID() string {
+	if t == nil {
+		t = &GetControlDetails_Control_ControlOwner{}
+	}
+	return t.ID
+}
+
+type GetControlDetails_Control_Delegate struct {
+	DisplayName string `json:"displayName" graphql:"displayName"`
+	ID          string `json:"id" graphql:"id"`
+}
+
+func (t *GetControlDetails_Control_Delegate) GetDisplayName() string {
+	if t == nil {
+		t = &GetControlDetails_Control_Delegate{}
+	}
+	return t.DisplayName
+}
+func (t *GetControlDetails_Control_Delegate) GetID() string {
+	if t == nil {
+		t = &GetControlDetails_Control_Delegate{}
+	}
+	return t.ID
+}
+
+type GetControlDetails_Control_Evidence_Edges_Node struct {
+	DisplayID   string                `json:"displayID" graphql:"displayID"`
+	ID          string                `json:"id" graphql:"id"`
+	Name        string                `json:"name" graphql:"name"`
+	RenewalDate *models.DateTime      `json:"renewalDate,omitempty" graphql:"renewalDate"`
+	Status      *enums.EvidenceStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *GetControlDetails_Control_Evidence_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetControlDetails_Control_Evidence_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetControlDetails_Control_Evidence_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetControlDetails_Control_Evidence_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetControlDetails_Control_Evidence_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetControlDetails_Control_Evidence_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetControlDetails_Control_Evidence_Edges_Node) GetRenewalDate() *models.DateTime {
+	if t == nil {
+		t = &GetControlDetails_Control_Evidence_Edges_Node{}
+	}
+	return t.RenewalDate
+}
+func (t *GetControlDetails_Control_Evidence_Edges_Node) GetStatus() *enums.EvidenceStatus {
+	if t == nil {
+		t = &GetControlDetails_Control_Evidence_Edges_Node{}
+	}
+	return t.Status
+}
+
+type GetControlDetails_Control_Evidence_Edges struct {
+	Node *GetControlDetails_Control_Evidence_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetControlDetails_Control_Evidence_Edges) GetNode() *GetControlDetails_Control_Evidence_Edges_Node {
+	if t == nil {
+		t = &GetControlDetails_Control_Evidence_Edges{}
+	}
+	return t.Node
+}
+
+type GetControlDetails_Control_Evidence struct {
+	Edges      []*GetControlDetails_Control_Evidence_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                       `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetControlDetails_Control_Evidence) GetEdges() []*GetControlDetails_Control_Evidence_Edges {
+	if t == nil {
+		t = &GetControlDetails_Control_Evidence{}
+	}
+	return t.Edges
+}
+func (t *GetControlDetails_Control_Evidence) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetControlDetails_Control_Evidence{}
+	}
+	return t.TotalCount
+}
+
+type GetControlDetails_Control_InternalPolicies_Edges_Node struct {
+	DisplayID string                `json:"displayID" graphql:"displayID"`
+	ID        string                `json:"id" graphql:"id"`
+	Name      string                `json:"name" graphql:"name"`
+	Status    *enums.DocumentStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *GetControlDetails_Control_InternalPolicies_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetControlDetails_Control_InternalPolicies_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetControlDetails_Control_InternalPolicies_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetControlDetails_Control_InternalPolicies_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetControlDetails_Control_InternalPolicies_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetControlDetails_Control_InternalPolicies_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetControlDetails_Control_InternalPolicies_Edges_Node) GetStatus() *enums.DocumentStatus {
+	if t == nil {
+		t = &GetControlDetails_Control_InternalPolicies_Edges_Node{}
+	}
+	return t.Status
+}
+
+type GetControlDetails_Control_InternalPolicies_Edges struct {
+	Node *GetControlDetails_Control_InternalPolicies_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetControlDetails_Control_InternalPolicies_Edges) GetNode() *GetControlDetails_Control_InternalPolicies_Edges_Node {
+	if t == nil {
+		t = &GetControlDetails_Control_InternalPolicies_Edges{}
+	}
+	return t.Node
+}
+
+type GetControlDetails_Control_InternalPolicies struct {
+	Edges      []*GetControlDetails_Control_InternalPolicies_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                               `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetControlDetails_Control_InternalPolicies) GetEdges() []*GetControlDetails_Control_InternalPolicies_Edges {
+	if t == nil {
+		t = &GetControlDetails_Control_InternalPolicies{}
+	}
+	return t.Edges
+}
+func (t *GetControlDetails_Control_InternalPolicies) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetControlDetails_Control_InternalPolicies{}
+	}
+	return t.TotalCount
+}
+
+type GetControlDetails_Control_Procedures_Edges_Node struct {
+	DisplayID string                `json:"displayID" graphql:"displayID"`
+	ID        string                `json:"id" graphql:"id"`
+	Name      string                `json:"name" graphql:"name"`
+	Status    *enums.DocumentStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *GetControlDetails_Control_Procedures_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetControlDetails_Control_Procedures_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetControlDetails_Control_Procedures_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetControlDetails_Control_Procedures_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetControlDetails_Control_Procedures_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetControlDetails_Control_Procedures_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetControlDetails_Control_Procedures_Edges_Node) GetStatus() *enums.DocumentStatus {
+	if t == nil {
+		t = &GetControlDetails_Control_Procedures_Edges_Node{}
+	}
+	return t.Status
+}
+
+type GetControlDetails_Control_Procedures_Edges struct {
+	Node *GetControlDetails_Control_Procedures_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetControlDetails_Control_Procedures_Edges) GetNode() *GetControlDetails_Control_Procedures_Edges_Node {
+	if t == nil {
+		t = &GetControlDetails_Control_Procedures_Edges{}
+	}
+	return t.Node
+}
+
+type GetControlDetails_Control_Procedures struct {
+	Edges      []*GetControlDetails_Control_Procedures_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                         `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetControlDetails_Control_Procedures) GetEdges() []*GetControlDetails_Control_Procedures_Edges {
+	if t == nil {
+		t = &GetControlDetails_Control_Procedures{}
+	}
+	return t.Edges
+}
+func (t *GetControlDetails_Control_Procedures) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetControlDetails_Control_Procedures{}
+	}
+	return t.TotalCount
+}
+
+type GetControlDetails_Control_Risks_Edges_Node struct {
+	DisplayID string            `json:"displayID" graphql:"displayID"`
+	ID        string            `json:"id" graphql:"id"`
+	Name      string            `json:"name" graphql:"name"`
+	Score     *float64          `json:"score,omitempty" graphql:"score"`
+	Status    *enums.RiskStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *GetControlDetails_Control_Risks_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetControlDetails_Control_Risks_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetControlDetails_Control_Risks_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetControlDetails_Control_Risks_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetControlDetails_Control_Risks_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetControlDetails_Control_Risks_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetControlDetails_Control_Risks_Edges_Node) GetScore() *float64 {
+	if t == nil {
+		t = &GetControlDetails_Control_Risks_Edges_Node{}
+	}
+	return t.Score
+}
+func (t *GetControlDetails_Control_Risks_Edges_Node) GetStatus() *enums.RiskStatus {
+	if t == nil {
+		t = &GetControlDetails_Control_Risks_Edges_Node{}
+	}
+	return t.Status
+}
+
+type GetControlDetails_Control_Risks_Edges struct {
+	Node *GetControlDetails_Control_Risks_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetControlDetails_Control_Risks_Edges) GetNode() *GetControlDetails_Control_Risks_Edges_Node {
+	if t == nil {
+		t = &GetControlDetails_Control_Risks_Edges{}
+	}
+	return t.Node
+}
+
+type GetControlDetails_Control_Risks struct {
+	Edges      []*GetControlDetails_Control_Risks_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                    `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetControlDetails_Control_Risks) GetEdges() []*GetControlDetails_Control_Risks_Edges {
+	if t == nil {
+		t = &GetControlDetails_Control_Risks{}
+	}
+	return t.Edges
+}
+func (t *GetControlDetails_Control_Risks) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetControlDetails_Control_Risks{}
+	}
+	return t.TotalCount
+}
+
+type GetControlDetails_Control_Tasks_Edges_Node struct {
+	DisplayID string           `json:"displayID" graphql:"displayID"`
+	Due       *models.DateTime `json:"due,omitempty" graphql:"due"`
+	ID        string           `json:"id" graphql:"id"`
+	Status    enums.TaskStatus `json:"status" graphql:"status"`
+	Title     string           `json:"title" graphql:"title"`
+}
+
+func (t *GetControlDetails_Control_Tasks_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetControlDetails_Control_Tasks_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetControlDetails_Control_Tasks_Edges_Node) GetDue() *models.DateTime {
+	if t == nil {
+		t = &GetControlDetails_Control_Tasks_Edges_Node{}
+	}
+	return t.Due
+}
+func (t *GetControlDetails_Control_Tasks_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetControlDetails_Control_Tasks_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetControlDetails_Control_Tasks_Edges_Node) GetStatus() *enums.TaskStatus {
+	if t == nil {
+		t = &GetControlDetails_Control_Tasks_Edges_Node{}
+	}
+	return &t.Status
+}
+func (t *GetControlDetails_Control_Tasks_Edges_Node) GetTitle() string {
+	if t == nil {
+		t = &GetControlDetails_Control_Tasks_Edges_Node{}
+	}
+	return t.Title
+}
+
+type GetControlDetails_Control_Tasks_Edges struct {
+	Node *GetControlDetails_Control_Tasks_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetControlDetails_Control_Tasks_Edges) GetNode() *GetControlDetails_Control_Tasks_Edges_Node {
+	if t == nil {
+		t = &GetControlDetails_Control_Tasks_Edges{}
+	}
+	return t.Node
+}
+
+type GetControlDetails_Control_Tasks struct {
+	Edges      []*GetControlDetails_Control_Tasks_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                    `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetControlDetails_Control_Tasks) GetEdges() []*GetControlDetails_Control_Tasks_Edges {
+	if t == nil {
+		t = &GetControlDetails_Control_Tasks{}
+	}
+	return t.Edges
+}
+func (t *GetControlDetails_Control_Tasks) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetControlDetails_Control_Tasks{}
+	}
+	return t.TotalCount
+}
+
+type GetControlDetails_Control_Programs_Edges_Node struct {
+	DisplayID string              `json:"displayID" graphql:"displayID"`
+	ID        string              `json:"id" graphql:"id"`
+	Name      string              `json:"name" graphql:"name"`
+	Status    enums.ProgramStatus `json:"status" graphql:"status"`
+}
+
+func (t *GetControlDetails_Control_Programs_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetControlDetails_Control_Programs_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetControlDetails_Control_Programs_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetControlDetails_Control_Programs_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetControlDetails_Control_Programs_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetControlDetails_Control_Programs_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetControlDetails_Control_Programs_Edges_Node) GetStatus() *enums.ProgramStatus {
+	if t == nil {
+		t = &GetControlDetails_Control_Programs_Edges_Node{}
+	}
+	return &t.Status
+}
+
+type GetControlDetails_Control_Programs_Edges struct {
+	Node *GetControlDetails_Control_Programs_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetControlDetails_Control_Programs_Edges) GetNode() *GetControlDetails_Control_Programs_Edges_Node {
+	if t == nil {
+		t = &GetControlDetails_Control_Programs_Edges{}
+	}
+	return t.Node
+}
+
+type GetControlDetails_Control_Programs struct {
+	Edges      []*GetControlDetails_Control_Programs_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                       `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetControlDetails_Control_Programs) GetEdges() []*GetControlDetails_Control_Programs_Edges {
+	if t == nil {
+		t = &GetControlDetails_Control_Programs{}
+	}
+	return t.Edges
+}
+func (t *GetControlDetails_Control_Programs) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetControlDetails_Control_Programs{}
+	}
+	return t.TotalCount
+}
+
+type GetControlDetails_Control_Subcontrols_Edges_Node struct {
+	ID      string               `json:"id" graphql:"id"`
+	RefCode string               `json:"refCode" graphql:"refCode"`
+	Status  *enums.ControlStatus `json:"status,omitempty" graphql:"status"`
+	Title   *string              `json:"title,omitempty" graphql:"title"`
+}
+
+func (t *GetControlDetails_Control_Subcontrols_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetControlDetails_Control_Subcontrols_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetControlDetails_Control_Subcontrols_Edges_Node) GetRefCode() string {
+	if t == nil {
+		t = &GetControlDetails_Control_Subcontrols_Edges_Node{}
+	}
+	return t.RefCode
+}
+func (t *GetControlDetails_Control_Subcontrols_Edges_Node) GetStatus() *enums.ControlStatus {
+	if t == nil {
+		t = &GetControlDetails_Control_Subcontrols_Edges_Node{}
+	}
+	return t.Status
+}
+func (t *GetControlDetails_Control_Subcontrols_Edges_Node) GetTitle() *string {
+	if t == nil {
+		t = &GetControlDetails_Control_Subcontrols_Edges_Node{}
+	}
+	return t.Title
+}
+
+type GetControlDetails_Control_Subcontrols_Edges struct {
+	Node *GetControlDetails_Control_Subcontrols_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetControlDetails_Control_Subcontrols_Edges) GetNode() *GetControlDetails_Control_Subcontrols_Edges_Node {
+	if t == nil {
+		t = &GetControlDetails_Control_Subcontrols_Edges{}
+	}
+	return t.Node
+}
+
+type GetControlDetails_Control_Subcontrols struct {
+	Edges      []*GetControlDetails_Control_Subcontrols_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                          `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetControlDetails_Control_Subcontrols) GetEdges() []*GetControlDetails_Control_Subcontrols_Edges {
+	if t == nil {
+		t = &GetControlDetails_Control_Subcontrols{}
+	}
+	return t.Edges
+}
+func (t *GetControlDetails_Control_Subcontrols) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetControlDetails_Control_Subcontrols{}
+	}
+	return t.TotalCount
+}
+
+type GetControlDetails_Control_ControlImplementations_Edges_Node struct {
+	ID                 string                `json:"id" graphql:"id"`
+	ImplementationDate *time.Time            `json:"implementationDate,omitempty" graphql:"implementationDate"`
+	Status             *enums.DocumentStatus `json:"status,omitempty" graphql:"status"`
+	Verified           *bool                 `json:"verified,omitempty" graphql:"verified"`
+}
+
+func (t *GetControlDetails_Control_ControlImplementations_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetControlDetails_Control_ControlImplementations_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetControlDetails_Control_ControlImplementations_Edges_Node) GetImplementationDate() *time.Time {
+	if t == nil {
+		t = &GetControlDetails_Control_ControlImplementations_Edges_Node{}
+	}
+	return t.ImplementationDate
+}
+func (t *GetControlDetails_Control_ControlImplementations_Edges_Node) GetStatus() *enums.DocumentStatus {
+	if t == nil {
+		t = &GetControlDetails_Control_ControlImplementations_Edges_Node{}
+	}
+	return t.Status
+}
+func (t *GetControlDetails_Control_ControlImplementations_Edges_Node) GetVerified() *bool {
+	if t == nil {
+		t = &GetControlDetails_Control_ControlImplementations_Edges_Node{}
+	}
+	return t.Verified
+}
+
+type GetControlDetails_Control_ControlImplementations_Edges struct {
+	Node *GetControlDetails_Control_ControlImplementations_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetControlDetails_Control_ControlImplementations_Edges) GetNode() *GetControlDetails_Control_ControlImplementations_Edges_Node {
+	if t == nil {
+		t = &GetControlDetails_Control_ControlImplementations_Edges{}
+	}
+	return t.Node
+}
+
+type GetControlDetails_Control_ControlImplementations struct {
+	Edges      []*GetControlDetails_Control_ControlImplementations_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                                     `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetControlDetails_Control_ControlImplementations) GetEdges() []*GetControlDetails_Control_ControlImplementations_Edges {
+	if t == nil {
+		t = &GetControlDetails_Control_ControlImplementations{}
+	}
+	return t.Edges
+}
+func (t *GetControlDetails_Control_ControlImplementations) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetControlDetails_Control_ControlImplementations{}
+	}
+	return t.TotalCount
+}
+
+type GetControlDetails_Control struct {
+	Category               *string                                          `json:"category,omitempty" graphql:"category"`
+	ControlImplementations GetControlDetails_Control_ControlImplementations `json:"controlImplementations" graphql:"controlImplementations"`
+	ControlOwner           *GetControlDetails_Control_ControlOwner          `json:"controlOwner,omitempty" graphql:"controlOwner"`
+	Delegate               *GetControlDetails_Control_Delegate              `json:"delegate,omitempty" graphql:"delegate"`
+	Description            *string                                          `json:"description,omitempty" graphql:"description"`
+	DisplayID              string                                           `json:"displayID" graphql:"displayID"`
+	Evidence               GetControlDetails_Control_Evidence               `json:"evidence" graphql:"evidence"`
+	ID                     string                                           `json:"id" graphql:"id"`
+	ImplementationGuidance []*models.ImplementationGuidance                 `json:"implementationGuidance,omitempty" graphql:"implementationGuidance"`
+	InternalPolicies       GetControlDetails_Control_InternalPolicies       `json:"internalPolicies" graphql:"internalPolicies"`
+	Procedures             GetControlDetails_Control_Procedures             `json:"procedures" graphql:"procedures"`
+	Programs               GetControlDetails_Control_Programs               `json:"programs" graphql:"programs"`
+	RefCode                string                                           `json:"refCode" graphql:"refCode"`
+	ReferenceFramework     *string                                          `json:"referenceFramework,omitempty" graphql:"referenceFramework"`
+	Risks                  GetControlDetails_Control_Risks                  `json:"risks" graphql:"risks"`
+	Source                 *enums.ControlSource                             `json:"source,omitempty" graphql:"source"`
+	Status                 *enums.ControlStatus                             `json:"status,omitempty" graphql:"status"`
+	Subcategory            *string                                          `json:"subcategory,omitempty" graphql:"subcategory"`
+	Subcontrols            GetControlDetails_Control_Subcontrols            `json:"subcontrols" graphql:"subcontrols"`
+	Tasks                  GetControlDetails_Control_Tasks                  `json:"tasks" graphql:"tasks"`
+	Title                  *string                                          `json:"title,omitempty" graphql:"title"`
+}
+
+func (t *GetControlDetails_Control) GetCategory() *string {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return t.Category
+}
+func (t *GetControlDetails_Control) GetControlImplementations() *GetControlDetails_Control_ControlImplementations {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return &t.ControlImplementations
+}
+func (t *GetControlDetails_Control) GetControlOwner() *GetControlDetails_Control_ControlOwner {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return t.ControlOwner
+}
+func (t *GetControlDetails_Control) GetDelegate() *GetControlDetails_Control_Delegate {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return t.Delegate
+}
+func (t *GetControlDetails_Control) GetDescription() *string {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return t.Description
+}
+func (t *GetControlDetails_Control) GetDisplayID() string {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return t.DisplayID
+}
+func (t *GetControlDetails_Control) GetEvidence() *GetControlDetails_Control_Evidence {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return &t.Evidence
+}
+func (t *GetControlDetails_Control) GetID() string {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return t.ID
+}
+func (t *GetControlDetails_Control) GetImplementationGuidance() []*models.ImplementationGuidance {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return t.ImplementationGuidance
+}
+func (t *GetControlDetails_Control) GetInternalPolicies() *GetControlDetails_Control_InternalPolicies {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return &t.InternalPolicies
+}
+func (t *GetControlDetails_Control) GetProcedures() *GetControlDetails_Control_Procedures {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return &t.Procedures
+}
+func (t *GetControlDetails_Control) GetPrograms() *GetControlDetails_Control_Programs {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return &t.Programs
+}
+func (t *GetControlDetails_Control) GetRefCode() string {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return t.RefCode
+}
+func (t *GetControlDetails_Control) GetReferenceFramework() *string {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return t.ReferenceFramework
+}
+func (t *GetControlDetails_Control) GetRisks() *GetControlDetails_Control_Risks {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return &t.Risks
+}
+func (t *GetControlDetails_Control) GetSource() *enums.ControlSource {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return t.Source
+}
+func (t *GetControlDetails_Control) GetStatus() *enums.ControlStatus {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return t.Status
+}
+func (t *GetControlDetails_Control) GetSubcategory() *string {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return t.Subcategory
+}
+func (t *GetControlDetails_Control) GetSubcontrols() *GetControlDetails_Control_Subcontrols {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return &t.Subcontrols
+}
+func (t *GetControlDetails_Control) GetTasks() *GetControlDetails_Control_Tasks {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return &t.Tasks
+}
+func (t *GetControlDetails_Control) GetTitle() *string {
+	if t == nil {
+		t = &GetControlDetails_Control{}
+	}
+	return t.Title
+}
+
+type GetControlReports_ControlReports_PageInfo struct {
+	EndCursor       *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage     bool    `json:"hasNextPage" graphql:"hasNextPage"`
+	HasPreviousPage bool    `json:"hasPreviousPage" graphql:"hasPreviousPage"`
+	StartCursor     *string `json:"startCursor,omitempty" graphql:"startCursor"`
+}
+
+func (t *GetControlReports_ControlReports_PageInfo) GetEndCursor() *string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *GetControlReports_ControlReports_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &GetControlReports_ControlReports_PageInfo{}
+	}
+	return t.HasNextPage
+}
+func (t *GetControlReports_ControlReports_PageInfo) GetHasPreviousPage() bool {
+	if t == nil {
+		t = &GetControlReports_ControlReports_PageInfo{}
+	}
+	return t.HasPreviousPage
+}
+func (t *GetControlReports_ControlReports_PageInfo) GetStartCursor() *string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_PageInfo{}
+	}
+	return t.StartCursor
+}
+
+type GetControlReports_ControlReports_Edges_Node_ControlOwner struct {
+	DisplayName string `json:"displayName" graphql:"displayName"`
+	ID          string `json:"id" graphql:"id"`
+}
+
+func (t *GetControlReports_ControlReports_Edges_Node_ControlOwner) GetDisplayName() string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_ControlOwner{}
+	}
+	return t.DisplayName
+}
+func (t *GetControlReports_ControlReports_Edges_Node_ControlOwner) GetID() string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_ControlOwner{}
+	}
+	return t.ID
+}
+
+type GetControlReports_ControlReports_Edges_Node_EvidenceStatus_CountByStatus struct {
+	Status     enums.EvidenceStatus `json:"status" graphql:"status"`
+	TotalCount int64                `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetControlReports_ControlReports_Edges_Node_EvidenceStatus_CountByStatus) GetStatus() *enums.EvidenceStatus {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_EvidenceStatus_CountByStatus{}
+	}
+	return &t.Status
+}
+func (t *GetControlReports_ControlReports_Edges_Node_EvidenceStatus_CountByStatus) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_EvidenceStatus_CountByStatus{}
+	}
+	return t.TotalCount
+}
+
+type GetControlReports_ControlReports_Edges_Node_EvidenceStatus struct {
+	ApprovedCount  int64                                                                       `json:"approvedCount" graphql:"approvedCount"`
+	CountByStatus  []*GetControlReports_ControlReports_Edges_Node_EvidenceStatus_CountByStatus `json:"countByStatus,omitempty" graphql:"countByStatus"`
+	InheritedCount int64                                                                       `json:"inheritedCount" graphql:"inheritedCount"`
+	TotalCount     int64                                                                       `json:"totalCount" graphql:"totalCount"`
+	WorstStatus    *enums.EvidenceStatus                                                       `json:"worstStatus,omitempty" graphql:"worstStatus"`
+}
+
+func (t *GetControlReports_ControlReports_Edges_Node_EvidenceStatus) GetApprovedCount() int64 {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_EvidenceStatus{}
+	}
+	return t.ApprovedCount
+}
+func (t *GetControlReports_ControlReports_Edges_Node_EvidenceStatus) GetCountByStatus() []*GetControlReports_ControlReports_Edges_Node_EvidenceStatus_CountByStatus {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_EvidenceStatus{}
+	}
+	return t.CountByStatus
+}
+func (t *GetControlReports_ControlReports_Edges_Node_EvidenceStatus) GetInheritedCount() int64 {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_EvidenceStatus{}
+	}
+	return t.InheritedCount
+}
+func (t *GetControlReports_ControlReports_Edges_Node_EvidenceStatus) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_EvidenceStatus{}
+	}
+	return t.TotalCount
+}
+func (t *GetControlReports_ControlReports_Edges_Node_EvidenceStatus) GetWorstStatus() *enums.EvidenceStatus {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_EvidenceStatus{}
+	}
+	return t.WorstStatus
+}
+
+type GetControlReports_ControlReports_Edges_Node_LinkedPolicies_InternalPolicies struct {
+	ID               string               `json:"id" graphql:"id"`
+	InheritedFromIDs []string             `json:"inheritedFromIDs,omitempty" graphql:"inheritedFromIDs"`
+	Name             string               `json:"name" graphql:"name"`
+	Status           enums.DocumentStatus `json:"status" graphql:"status"`
+}
+
+func (t *GetControlReports_ControlReports_Edges_Node_LinkedPolicies_InternalPolicies) GetID() string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_LinkedPolicies_InternalPolicies{}
+	}
+	return t.ID
+}
+func (t *GetControlReports_ControlReports_Edges_Node_LinkedPolicies_InternalPolicies) GetInheritedFromIDs() []string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_LinkedPolicies_InternalPolicies{}
+	}
+	return t.InheritedFromIDs
+}
+func (t *GetControlReports_ControlReports_Edges_Node_LinkedPolicies_InternalPolicies) GetName() string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_LinkedPolicies_InternalPolicies{}
+	}
+	return t.Name
+}
+func (t *GetControlReports_ControlReports_Edges_Node_LinkedPolicies_InternalPolicies) GetStatus() *enums.DocumentStatus {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_LinkedPolicies_InternalPolicies{}
+	}
+	return &t.Status
+}
+
+type GetControlReports_ControlReports_Edges_Node_LinkedPolicies struct {
+	InternalPolicies []*GetControlReports_ControlReports_Edges_Node_LinkedPolicies_InternalPolicies `json:"internalPolicies,omitempty" graphql:"internalPolicies"`
+	TotalCount       int64                                                                          `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetControlReports_ControlReports_Edges_Node_LinkedPolicies) GetInternalPolicies() []*GetControlReports_ControlReports_Edges_Node_LinkedPolicies_InternalPolicies {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_LinkedPolicies{}
+	}
+	return t.InternalPolicies
+}
+func (t *GetControlReports_ControlReports_Edges_Node_LinkedPolicies) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_LinkedPolicies{}
+	}
+	return t.TotalCount
+}
+
+type GetControlReports_ControlReports_Edges_Node_RelatedControls struct {
+	Category           *string              `json:"category,omitempty" graphql:"category"`
+	ID                 string               `json:"id" graphql:"id"`
+	IsSubcontrol       bool                 `json:"isSubcontrol" graphql:"isSubcontrol"`
+	ParentControlID    *string              `json:"parentControlID,omitempty" graphql:"parentControlID"`
+	RefCode            string               `json:"refCode" graphql:"refCode"`
+	ReferenceFramework *string              `json:"referenceFramework,omitempty" graphql:"referenceFramework"`
+	Status             *enums.ControlStatus `json:"status,omitempty" graphql:"status"`
+	Subcategory        *string              `json:"subcategory,omitempty" graphql:"subcategory"`
+	Title              *string              `json:"title,omitempty" graphql:"title"`
+}
+
+func (t *GetControlReports_ControlReports_Edges_Node_RelatedControls) GetCategory() *string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_RelatedControls{}
+	}
+	return t.Category
+}
+func (t *GetControlReports_ControlReports_Edges_Node_RelatedControls) GetID() string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_RelatedControls{}
+	}
+	return t.ID
+}
+func (t *GetControlReports_ControlReports_Edges_Node_RelatedControls) GetIsSubcontrol() bool {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_RelatedControls{}
+	}
+	return t.IsSubcontrol
+}
+func (t *GetControlReports_ControlReports_Edges_Node_RelatedControls) GetParentControlID() *string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_RelatedControls{}
+	}
+	return t.ParentControlID
+}
+func (t *GetControlReports_ControlReports_Edges_Node_RelatedControls) GetRefCode() string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_RelatedControls{}
+	}
+	return t.RefCode
+}
+func (t *GetControlReports_ControlReports_Edges_Node_RelatedControls) GetReferenceFramework() *string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_RelatedControls{}
+	}
+	return t.ReferenceFramework
+}
+func (t *GetControlReports_ControlReports_Edges_Node_RelatedControls) GetStatus() *enums.ControlStatus {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_RelatedControls{}
+	}
+	return t.Status
+}
+func (t *GetControlReports_ControlReports_Edges_Node_RelatedControls) GetSubcategory() *string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_RelatedControls{}
+	}
+	return t.Subcategory
+}
+func (t *GetControlReports_ControlReports_Edges_Node_RelatedControls) GetTitle() *string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node_RelatedControls{}
+	}
+	return t.Title
+}
+
+type GetControlReports_ControlReports_Edges_Node struct {
+	Category           *string                                                        `json:"category,omitempty" graphql:"category"`
+	ControlOwner       *GetControlReports_ControlReports_Edges_Node_ControlOwner      `json:"controlOwner,omitempty" graphql:"controlOwner"`
+	Description        *string                                                        `json:"description,omitempty" graphql:"description"`
+	EvidenceStatus     *GetControlReports_ControlReports_Edges_Node_EvidenceStatus    `json:"evidenceStatus,omitempty" graphql:"evidenceStatus"`
+	ID                 string                                                         `json:"id" graphql:"id"`
+	LinkedPolicies     *GetControlReports_ControlReports_Edges_Node_LinkedPolicies    `json:"linkedPolicies,omitempty" graphql:"linkedPolicies"`
+	ParentControlID    *string                                                        `json:"parentControlID,omitempty" graphql:"parentControlID"`
+	RefCode            string                                                         `json:"refCode" graphql:"refCode"`
+	ReferenceFramework *string                                                        `json:"referenceFramework,omitempty" graphql:"referenceFramework"`
+	RelatedControls    []*GetControlReports_ControlReports_Edges_Node_RelatedControls `json:"relatedControls,omitempty" graphql:"relatedControls"`
+	Status             *enums.ControlStatus                                           `json:"status,omitempty" graphql:"status"`
+	Subcategory        *string                                                        `json:"subcategory,omitempty" graphql:"subcategory"`
+	Title              *string                                                        `json:"title,omitempty" graphql:"title"`
+}
+
+func (t *GetControlReports_ControlReports_Edges_Node) GetCategory() *string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node{}
+	}
+	return t.Category
+}
+func (t *GetControlReports_ControlReports_Edges_Node) GetControlOwner() *GetControlReports_ControlReports_Edges_Node_ControlOwner {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node{}
+	}
+	return t.ControlOwner
+}
+func (t *GetControlReports_ControlReports_Edges_Node) GetDescription() *string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node{}
+	}
+	return t.Description
+}
+func (t *GetControlReports_ControlReports_Edges_Node) GetEvidenceStatus() *GetControlReports_ControlReports_Edges_Node_EvidenceStatus {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node{}
+	}
+	return t.EvidenceStatus
+}
+func (t *GetControlReports_ControlReports_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetControlReports_ControlReports_Edges_Node) GetLinkedPolicies() *GetControlReports_ControlReports_Edges_Node_LinkedPolicies {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node{}
+	}
+	return t.LinkedPolicies
+}
+func (t *GetControlReports_ControlReports_Edges_Node) GetParentControlID() *string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node{}
+	}
+	return t.ParentControlID
+}
+func (t *GetControlReports_ControlReports_Edges_Node) GetRefCode() string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node{}
+	}
+	return t.RefCode
+}
+func (t *GetControlReports_ControlReports_Edges_Node) GetReferenceFramework() *string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node{}
+	}
+	return t.ReferenceFramework
+}
+func (t *GetControlReports_ControlReports_Edges_Node) GetRelatedControls() []*GetControlReports_ControlReports_Edges_Node_RelatedControls {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node{}
+	}
+	return t.RelatedControls
+}
+func (t *GetControlReports_ControlReports_Edges_Node) GetStatus() *enums.ControlStatus {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node{}
+	}
+	return t.Status
+}
+func (t *GetControlReports_ControlReports_Edges_Node) GetSubcategory() *string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node{}
+	}
+	return t.Subcategory
+}
+func (t *GetControlReports_ControlReports_Edges_Node) GetTitle() *string {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges_Node{}
+	}
+	return t.Title
+}
+
+type GetControlReports_ControlReports_Edges struct {
+	Node *GetControlReports_ControlReports_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetControlReports_ControlReports_Edges) GetNode() *GetControlReports_ControlReports_Edges_Node {
+	if t == nil {
+		t = &GetControlReports_ControlReports_Edges{}
+	}
+	return t.Node
+}
+
+type GetControlReports_ControlReports struct {
+	Edges      []*GetControlReports_ControlReports_Edges `json:"edges,omitempty" graphql:"edges"`
+	PageInfo   GetControlReports_ControlReports_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                                     `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetControlReports_ControlReports) GetEdges() []*GetControlReports_ControlReports_Edges {
+	if t == nil {
+		t = &GetControlReports_ControlReports{}
+	}
+	return t.Edges
+}
+func (t *GetControlReports_ControlReports) GetPageInfo() *GetControlReports_ControlReports_PageInfo {
+	if t == nil {
+		t = &GetControlReports_ControlReports{}
+	}
+	return &t.PageInfo
+}
+func (t *GetControlReports_ControlReports) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetControlReports_ControlReports{}
+	}
+	return t.TotalCount
+}
+
 type CreateBulkControlImplementation_CreateBulkControlImplementation_ControlImplementations_Controls_Edges_Node struct {
 	RefCode string `json:"refCode" graphql:"refCode"`
 }
@@ -38718,6 +39786,756 @@ func (t *UpdateEntity_UpdateEntity) GetEntity() *UpdateEntity_UpdateEntity_Entit
 	return &t.Entity
 }
 
+type GetEntitiesCatalog_EntitiesCatalog_PageInfo struct {
+	EndCursor       *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage     bool    `json:"hasNextPage" graphql:"hasNextPage"`
+	HasPreviousPage bool    `json:"hasPreviousPage" graphql:"hasPreviousPage"`
+	StartCursor     *string `json:"startCursor,omitempty" graphql:"startCursor"`
+}
+
+func (t *GetEntitiesCatalog_EntitiesCatalog_PageInfo) GetEndCursor() *string {
+	if t == nil {
+		t = &GetEntitiesCatalog_EntitiesCatalog_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *GetEntitiesCatalog_EntitiesCatalog_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &GetEntitiesCatalog_EntitiesCatalog_PageInfo{}
+	}
+	return t.HasNextPage
+}
+func (t *GetEntitiesCatalog_EntitiesCatalog_PageInfo) GetHasPreviousPage() bool {
+	if t == nil {
+		t = &GetEntitiesCatalog_EntitiesCatalog_PageInfo{}
+	}
+	return t.HasPreviousPage
+}
+func (t *GetEntitiesCatalog_EntitiesCatalog_PageInfo) GetStartCursor() *string {
+	if t == nil {
+		t = &GetEntitiesCatalog_EntitiesCatalog_PageInfo{}
+	}
+	return t.StartCursor
+}
+
+type GetEntitiesCatalog_EntitiesCatalog_Edges_Node struct {
+	CatalogKey       *string  `json:"catalogKey,omitempty" graphql:"catalogKey"`
+	Description      *string  `json:"description,omitempty" graphql:"description"`
+	DisplayName      *string  `json:"displayName,omitempty" graphql:"displayName"`
+	Domains          []string `json:"domains,omitempty" graphql:"domains"`
+	HasSoc2          *bool    `json:"hasSoc2,omitempty" graphql:"hasSoc2"`
+	ID               string   `json:"id" graphql:"id"`
+	LogoRemoteURL    *string  `json:"logoRemoteURL,omitempty" graphql:"logoRemoteURL"`
+	Name             *string  `json:"name,omitempty" graphql:"name"`
+	ProvidedServices []string `json:"providedServices,omitempty" graphql:"providedServices"`
+	StatusPageURL    *string  `json:"statusPageURL,omitempty" graphql:"statusPageURL"`
+	Tags             []string `json:"tags,omitempty" graphql:"tags"`
+}
+
+func (t *GetEntitiesCatalog_EntitiesCatalog_Edges_Node) GetCatalogKey() *string {
+	if t == nil {
+		t = &GetEntitiesCatalog_EntitiesCatalog_Edges_Node{}
+	}
+	return t.CatalogKey
+}
+func (t *GetEntitiesCatalog_EntitiesCatalog_Edges_Node) GetDescription() *string {
+	if t == nil {
+		t = &GetEntitiesCatalog_EntitiesCatalog_Edges_Node{}
+	}
+	return t.Description
+}
+func (t *GetEntitiesCatalog_EntitiesCatalog_Edges_Node) GetDisplayName() *string {
+	if t == nil {
+		t = &GetEntitiesCatalog_EntitiesCatalog_Edges_Node{}
+	}
+	return t.DisplayName
+}
+func (t *GetEntitiesCatalog_EntitiesCatalog_Edges_Node) GetDomains() []string {
+	if t == nil {
+		t = &GetEntitiesCatalog_EntitiesCatalog_Edges_Node{}
+	}
+	return t.Domains
+}
+func (t *GetEntitiesCatalog_EntitiesCatalog_Edges_Node) GetHasSoc2() *bool {
+	if t == nil {
+		t = &GetEntitiesCatalog_EntitiesCatalog_Edges_Node{}
+	}
+	return t.HasSoc2
+}
+func (t *GetEntitiesCatalog_EntitiesCatalog_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetEntitiesCatalog_EntitiesCatalog_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetEntitiesCatalog_EntitiesCatalog_Edges_Node) GetLogoRemoteURL() *string {
+	if t == nil {
+		t = &GetEntitiesCatalog_EntitiesCatalog_Edges_Node{}
+	}
+	return t.LogoRemoteURL
+}
+func (t *GetEntitiesCatalog_EntitiesCatalog_Edges_Node) GetName() *string {
+	if t == nil {
+		t = &GetEntitiesCatalog_EntitiesCatalog_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetEntitiesCatalog_EntitiesCatalog_Edges_Node) GetProvidedServices() []string {
+	if t == nil {
+		t = &GetEntitiesCatalog_EntitiesCatalog_Edges_Node{}
+	}
+	return t.ProvidedServices
+}
+func (t *GetEntitiesCatalog_EntitiesCatalog_Edges_Node) GetStatusPageURL() *string {
+	if t == nil {
+		t = &GetEntitiesCatalog_EntitiesCatalog_Edges_Node{}
+	}
+	return t.StatusPageURL
+}
+func (t *GetEntitiesCatalog_EntitiesCatalog_Edges_Node) GetTags() []string {
+	if t == nil {
+		t = &GetEntitiesCatalog_EntitiesCatalog_Edges_Node{}
+	}
+	return t.Tags
+}
+
+type GetEntitiesCatalog_EntitiesCatalog_Edges struct {
+	Node *GetEntitiesCatalog_EntitiesCatalog_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetEntitiesCatalog_EntitiesCatalog_Edges) GetNode() *GetEntitiesCatalog_EntitiesCatalog_Edges_Node {
+	if t == nil {
+		t = &GetEntitiesCatalog_EntitiesCatalog_Edges{}
+	}
+	return t.Node
+}
+
+type GetEntitiesCatalog_EntitiesCatalog struct {
+	Edges      []*GetEntitiesCatalog_EntitiesCatalog_Edges `json:"edges,omitempty" graphql:"edges"`
+	PageInfo   GetEntitiesCatalog_EntitiesCatalog_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                                       `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetEntitiesCatalog_EntitiesCatalog) GetEdges() []*GetEntitiesCatalog_EntitiesCatalog_Edges {
+	if t == nil {
+		t = &GetEntitiesCatalog_EntitiesCatalog{}
+	}
+	return t.Edges
+}
+func (t *GetEntitiesCatalog_EntitiesCatalog) GetPageInfo() *GetEntitiesCatalog_EntitiesCatalog_PageInfo {
+	if t == nil {
+		t = &GetEntitiesCatalog_EntitiesCatalog{}
+	}
+	return &t.PageInfo
+}
+func (t *GetEntitiesCatalog_EntitiesCatalog) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetEntitiesCatalog_EntitiesCatalog{}
+	}
+	return t.TotalCount
+}
+
+type GetEntityDetails_Entity_Assets_Edges_Node struct {
+	AssetType   enums.AssetType `json:"assetType" graphql:"assetType"`
+	DisplayName *string         `json:"displayName,omitempty" graphql:"displayName"`
+	ID          string          `json:"id" graphql:"id"`
+	Name        string          `json:"name" graphql:"name"`
+}
+
+func (t *GetEntityDetails_Entity_Assets_Edges_Node) GetAssetType() *enums.AssetType {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Assets_Edges_Node{}
+	}
+	return &t.AssetType
+}
+func (t *GetEntityDetails_Entity_Assets_Edges_Node) GetDisplayName() *string {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Assets_Edges_Node{}
+	}
+	return t.DisplayName
+}
+func (t *GetEntityDetails_Entity_Assets_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Assets_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetEntityDetails_Entity_Assets_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Assets_Edges_Node{}
+	}
+	return t.Name
+}
+
+type GetEntityDetails_Entity_Assets_Edges struct {
+	Node *GetEntityDetails_Entity_Assets_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetEntityDetails_Entity_Assets_Edges) GetNode() *GetEntityDetails_Entity_Assets_Edges_Node {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Assets_Edges{}
+	}
+	return t.Node
+}
+
+type GetEntityDetails_Entity_Assets struct {
+	Edges      []*GetEntityDetails_Entity_Assets_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                   `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetEntityDetails_Entity_Assets) GetEdges() []*GetEntityDetails_Entity_Assets_Edges {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Assets{}
+	}
+	return t.Edges
+}
+func (t *GetEntityDetails_Entity_Assets) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Assets{}
+	}
+	return t.TotalCount
+}
+
+type GetEntityDetails_Entity_Reviews_Edges_Node struct {
+	ID         string           `json:"id" graphql:"id"`
+	ReviewedAt *models.DateTime `json:"reviewedAt,omitempty" graphql:"reviewedAt"`
+	State      *string          `json:"state,omitempty" graphql:"state"`
+	Title      string           `json:"title" graphql:"title"`
+}
+
+func (t *GetEntityDetails_Entity_Reviews_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Reviews_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetEntityDetails_Entity_Reviews_Edges_Node) GetReviewedAt() *models.DateTime {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Reviews_Edges_Node{}
+	}
+	return t.ReviewedAt
+}
+func (t *GetEntityDetails_Entity_Reviews_Edges_Node) GetState() *string {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Reviews_Edges_Node{}
+	}
+	return t.State
+}
+func (t *GetEntityDetails_Entity_Reviews_Edges_Node) GetTitle() string {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Reviews_Edges_Node{}
+	}
+	return t.Title
+}
+
+type GetEntityDetails_Entity_Reviews_Edges struct {
+	Node *GetEntityDetails_Entity_Reviews_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetEntityDetails_Entity_Reviews_Edges) GetNode() *GetEntityDetails_Entity_Reviews_Edges_Node {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Reviews_Edges{}
+	}
+	return t.Node
+}
+
+type GetEntityDetails_Entity_Reviews struct {
+	Edges      []*GetEntityDetails_Entity_Reviews_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                    `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetEntityDetails_Entity_Reviews) GetEdges() []*GetEntityDetails_Entity_Reviews_Edges {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Reviews{}
+	}
+	return t.Edges
+}
+func (t *GetEntityDetails_Entity_Reviews) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Reviews{}
+	}
+	return t.TotalCount
+}
+
+type GetEntityDetails_Entity_Contacts_Edges_Node struct {
+	Email    *string `json:"email,omitempty" graphql:"email"`
+	FullName *string `json:"fullName,omitempty" graphql:"fullName"`
+	ID       string  `json:"id" graphql:"id"`
+	Title    *string `json:"title,omitempty" graphql:"title"`
+}
+
+func (t *GetEntityDetails_Entity_Contacts_Edges_Node) GetEmail() *string {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Contacts_Edges_Node{}
+	}
+	return t.Email
+}
+func (t *GetEntityDetails_Entity_Contacts_Edges_Node) GetFullName() *string {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Contacts_Edges_Node{}
+	}
+	return t.FullName
+}
+func (t *GetEntityDetails_Entity_Contacts_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Contacts_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetEntityDetails_Entity_Contacts_Edges_Node) GetTitle() *string {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Contacts_Edges_Node{}
+	}
+	return t.Title
+}
+
+type GetEntityDetails_Entity_Contacts_Edges struct {
+	Node *GetEntityDetails_Entity_Contacts_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetEntityDetails_Entity_Contacts_Edges) GetNode() *GetEntityDetails_Entity_Contacts_Edges_Node {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Contacts_Edges{}
+	}
+	return t.Node
+}
+
+type GetEntityDetails_Entity_Contacts struct {
+	Edges      []*GetEntityDetails_Entity_Contacts_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                     `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetEntityDetails_Entity_Contacts) GetEdges() []*GetEntityDetails_Entity_Contacts_Edges {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Contacts{}
+	}
+	return t.Edges
+}
+func (t *GetEntityDetails_Entity_Contacts) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetEntityDetails_Entity_Contacts{}
+	}
+	return t.TotalCount
+}
+
+type GetEntityDetails_Entity struct {
+	ApprovedForUse    *bool                            `json:"approvedForUse,omitempty" graphql:"approvedForUse"`
+	Assets            GetEntityDetails_Entity_Assets   `json:"assets" graphql:"assets"`
+	Contacts          GetEntityDetails_Entity_Contacts `json:"contacts" graphql:"contacts"`
+	ContractRenewalAt *models.DateTime                 `json:"contractRenewalAt,omitempty" graphql:"contractRenewalAt"`
+	Description       *string                          `json:"description,omitempty" graphql:"description"`
+	DisplayName       *string                          `json:"displayName,omitempty" graphql:"displayName"`
+	Domains           []string                         `json:"domains,omitempty" graphql:"domains"`
+	HasSoc2           *bool                            `json:"hasSoc2,omitempty" graphql:"hasSoc2"`
+	ID                string                           `json:"id" graphql:"id"`
+	Name              *string                          `json:"name,omitempty" graphql:"name"`
+	NextReviewAt      *models.DateTime                 `json:"nextReviewAt,omitempty" graphql:"nextReviewAt"`
+	ProvidedServices  []string                         `json:"providedServices,omitempty" graphql:"providedServices"`
+	Reviews           GetEntityDetails_Entity_Reviews  `json:"reviews" graphql:"reviews"`
+	RiskRating        *string                          `json:"riskRating,omitempty" graphql:"riskRating"`
+	RiskScore         *int64                           `json:"riskScore,omitempty" graphql:"riskScore"`
+	Soc2PeriodEnd     *models.DateTime                 `json:"soc2PeriodEnd,omitempty" graphql:"soc2PeriodEnd"`
+	Status            *enums.EntityStatus              `json:"status,omitempty" graphql:"status"`
+	Tier              *enums.VendorTier                `json:"tier,omitempty" graphql:"tier"`
+}
+
+func (t *GetEntityDetails_Entity) GetApprovedForUse() *bool {
+	if t == nil {
+		t = &GetEntityDetails_Entity{}
+	}
+	return t.ApprovedForUse
+}
+func (t *GetEntityDetails_Entity) GetAssets() *GetEntityDetails_Entity_Assets {
+	if t == nil {
+		t = &GetEntityDetails_Entity{}
+	}
+	return &t.Assets
+}
+func (t *GetEntityDetails_Entity) GetContacts() *GetEntityDetails_Entity_Contacts {
+	if t == nil {
+		t = &GetEntityDetails_Entity{}
+	}
+	return &t.Contacts
+}
+func (t *GetEntityDetails_Entity) GetContractRenewalAt() *models.DateTime {
+	if t == nil {
+		t = &GetEntityDetails_Entity{}
+	}
+	return t.ContractRenewalAt
+}
+func (t *GetEntityDetails_Entity) GetDescription() *string {
+	if t == nil {
+		t = &GetEntityDetails_Entity{}
+	}
+	return t.Description
+}
+func (t *GetEntityDetails_Entity) GetDisplayName() *string {
+	if t == nil {
+		t = &GetEntityDetails_Entity{}
+	}
+	return t.DisplayName
+}
+func (t *GetEntityDetails_Entity) GetDomains() []string {
+	if t == nil {
+		t = &GetEntityDetails_Entity{}
+	}
+	return t.Domains
+}
+func (t *GetEntityDetails_Entity) GetHasSoc2() *bool {
+	if t == nil {
+		t = &GetEntityDetails_Entity{}
+	}
+	return t.HasSoc2
+}
+func (t *GetEntityDetails_Entity) GetID() string {
+	if t == nil {
+		t = &GetEntityDetails_Entity{}
+	}
+	return t.ID
+}
+func (t *GetEntityDetails_Entity) GetName() *string {
+	if t == nil {
+		t = &GetEntityDetails_Entity{}
+	}
+	return t.Name
+}
+func (t *GetEntityDetails_Entity) GetNextReviewAt() *models.DateTime {
+	if t == nil {
+		t = &GetEntityDetails_Entity{}
+	}
+	return t.NextReviewAt
+}
+func (t *GetEntityDetails_Entity) GetProvidedServices() []string {
+	if t == nil {
+		t = &GetEntityDetails_Entity{}
+	}
+	return t.ProvidedServices
+}
+func (t *GetEntityDetails_Entity) GetReviews() *GetEntityDetails_Entity_Reviews {
+	if t == nil {
+		t = &GetEntityDetails_Entity{}
+	}
+	return &t.Reviews
+}
+func (t *GetEntityDetails_Entity) GetRiskRating() *string {
+	if t == nil {
+		t = &GetEntityDetails_Entity{}
+	}
+	return t.RiskRating
+}
+func (t *GetEntityDetails_Entity) GetRiskScore() *int64 {
+	if t == nil {
+		t = &GetEntityDetails_Entity{}
+	}
+	return t.RiskScore
+}
+func (t *GetEntityDetails_Entity) GetSoc2PeriodEnd() *models.DateTime {
+	if t == nil {
+		t = &GetEntityDetails_Entity{}
+	}
+	return t.Soc2PeriodEnd
+}
+func (t *GetEntityDetails_Entity) GetStatus() *enums.EntityStatus {
+	if t == nil {
+		t = &GetEntityDetails_Entity{}
+	}
+	return t.Status
+}
+func (t *GetEntityDetails_Entity) GetTier() *enums.VendorTier {
+	if t == nil {
+		t = &GetEntityDetails_Entity{}
+	}
+	return t.Tier
+}
+
+type GetVendorScoringContext_Entity_VendorRiskScores_Edges_Node struct {
+	Answer      *string `json:"answer,omitempty" graphql:"answer"`
+	ID          string  `json:"id" graphql:"id"`
+	QuestionKey string  `json:"questionKey" graphql:"questionKey"`
+	Score       float64 `json:"score" graphql:"score"`
+}
+
+func (t *GetVendorScoringContext_Entity_VendorRiskScores_Edges_Node) GetAnswer() *string {
+	if t == nil {
+		t = &GetVendorScoringContext_Entity_VendorRiskScores_Edges_Node{}
+	}
+	return t.Answer
+}
+func (t *GetVendorScoringContext_Entity_VendorRiskScores_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetVendorScoringContext_Entity_VendorRiskScores_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetVendorScoringContext_Entity_VendorRiskScores_Edges_Node) GetQuestionKey() string {
+	if t == nil {
+		t = &GetVendorScoringContext_Entity_VendorRiskScores_Edges_Node{}
+	}
+	return t.QuestionKey
+}
+func (t *GetVendorScoringContext_Entity_VendorRiskScores_Edges_Node) GetScore() float64 {
+	if t == nil {
+		t = &GetVendorScoringContext_Entity_VendorRiskScores_Edges_Node{}
+	}
+	return t.Score
+}
+
+type GetVendorScoringContext_Entity_VendorRiskScores_Edges struct {
+	Node *GetVendorScoringContext_Entity_VendorRiskScores_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetVendorScoringContext_Entity_VendorRiskScores_Edges) GetNode() *GetVendorScoringContext_Entity_VendorRiskScores_Edges_Node {
+	if t == nil {
+		t = &GetVendorScoringContext_Entity_VendorRiskScores_Edges{}
+	}
+	return t.Node
+}
+
+type GetVendorScoringContext_Entity_VendorRiskScores struct {
+	Edges []*GetVendorScoringContext_Entity_VendorRiskScores_Edges `json:"edges,omitempty" graphql:"edges"`
+}
+
+func (t *GetVendorScoringContext_Entity_VendorRiskScores) GetEdges() []*GetVendorScoringContext_Entity_VendorRiskScores_Edges {
+	if t == nil {
+		t = &GetVendorScoringContext_Entity_VendorRiskScores{}
+	}
+	return t.Edges
+}
+
+type GetVendorScoringContext_Entity struct {
+	DisplayName       *string                                         `json:"displayName,omitempty" graphql:"displayName"`
+	HasSoc2           *bool                                           `json:"hasSoc2,omitempty" graphql:"hasSoc2"`
+	ID                string                                          `json:"id" graphql:"id"`
+	LastReviewedAt    *models.DateTime                                `json:"lastReviewedAt,omitempty" graphql:"lastReviewedAt"`
+	Name              *string                                         `json:"name,omitempty" graphql:"name"`
+	NextReviewAt      *models.DateTime                                `json:"nextReviewAt,omitempty" graphql:"nextReviewAt"`
+	ReviewFrequency   *enums.Frequency                                `json:"reviewFrequency,omitempty" graphql:"reviewFrequency"`
+	RiskRating        *string                                         `json:"riskRating,omitempty" graphql:"riskRating"`
+	RiskScore         *int64                                          `json:"riskScore,omitempty" graphql:"riskScore"`
+	RiskScoreCoverage *int64                                          `json:"riskScoreCoverage,omitempty" graphql:"riskScoreCoverage"`
+	Soc2PeriodEnd     *models.DateTime                                `json:"soc2PeriodEnd,omitempty" graphql:"soc2PeriodEnd"`
+	Tier              *enums.VendorTier                               `json:"tier,omitempty" graphql:"tier"`
+	VendorRiskScores  GetVendorScoringContext_Entity_VendorRiskScores `json:"vendorRiskScores" graphql:"vendorRiskScores"`
+}
+
+func (t *GetVendorScoringContext_Entity) GetDisplayName() *string {
+	if t == nil {
+		t = &GetVendorScoringContext_Entity{}
+	}
+	return t.DisplayName
+}
+func (t *GetVendorScoringContext_Entity) GetHasSoc2() *bool {
+	if t == nil {
+		t = &GetVendorScoringContext_Entity{}
+	}
+	return t.HasSoc2
+}
+func (t *GetVendorScoringContext_Entity) GetID() string {
+	if t == nil {
+		t = &GetVendorScoringContext_Entity{}
+	}
+	return t.ID
+}
+func (t *GetVendorScoringContext_Entity) GetLastReviewedAt() *models.DateTime {
+	if t == nil {
+		t = &GetVendorScoringContext_Entity{}
+	}
+	return t.LastReviewedAt
+}
+func (t *GetVendorScoringContext_Entity) GetName() *string {
+	if t == nil {
+		t = &GetVendorScoringContext_Entity{}
+	}
+	return t.Name
+}
+func (t *GetVendorScoringContext_Entity) GetNextReviewAt() *models.DateTime {
+	if t == nil {
+		t = &GetVendorScoringContext_Entity{}
+	}
+	return t.NextReviewAt
+}
+func (t *GetVendorScoringContext_Entity) GetReviewFrequency() *enums.Frequency {
+	if t == nil {
+		t = &GetVendorScoringContext_Entity{}
+	}
+	return t.ReviewFrequency
+}
+func (t *GetVendorScoringContext_Entity) GetRiskRating() *string {
+	if t == nil {
+		t = &GetVendorScoringContext_Entity{}
+	}
+	return t.RiskRating
+}
+func (t *GetVendorScoringContext_Entity) GetRiskScore() *int64 {
+	if t == nil {
+		t = &GetVendorScoringContext_Entity{}
+	}
+	return t.RiskScore
+}
+func (t *GetVendorScoringContext_Entity) GetRiskScoreCoverage() *int64 {
+	if t == nil {
+		t = &GetVendorScoringContext_Entity{}
+	}
+	return t.RiskScoreCoverage
+}
+func (t *GetVendorScoringContext_Entity) GetSoc2PeriodEnd() *models.DateTime {
+	if t == nil {
+		t = &GetVendorScoringContext_Entity{}
+	}
+	return t.Soc2PeriodEnd
+}
+func (t *GetVendorScoringContext_Entity) GetTier() *enums.VendorTier {
+	if t == nil {
+		t = &GetVendorScoringContext_Entity{}
+	}
+	return t.Tier
+}
+func (t *GetVendorScoringContext_Entity) GetVendorRiskScores() *GetVendorScoringContext_Entity_VendorRiskScores {
+	if t == nil {
+		t = &GetVendorScoringContext_Entity{}
+	}
+	return &t.VendorRiskScores
+}
+
+type GetVendorScoringContext_VendorScoringConfigs_Edges_Node struct {
+	ID             string                  `json:"id" graphql:"id"`
+	Questions      string                  `json:"questions" graphql:"questions"`
+	RiskThresholds string                  `json:"riskThresholds" graphql:"riskThresholds"`
+	ScoringMode    enums.VendorScoringMode `json:"scoringMode" graphql:"scoringMode"`
+}
+
+func (t *GetVendorScoringContext_VendorScoringConfigs_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetVendorScoringContext_VendorScoringConfigs_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetVendorScoringContext_VendorScoringConfigs_Edges_Node) GetQuestions() string {
+	if t == nil {
+		t = &GetVendorScoringContext_VendorScoringConfigs_Edges_Node{}
+	}
+	return t.Questions
+}
+func (t *GetVendorScoringContext_VendorScoringConfigs_Edges_Node) GetRiskThresholds() string {
+	if t == nil {
+		t = &GetVendorScoringContext_VendorScoringConfigs_Edges_Node{}
+	}
+	return t.RiskThresholds
+}
+func (t *GetVendorScoringContext_VendorScoringConfigs_Edges_Node) GetScoringMode() *enums.VendorScoringMode {
+	if t == nil {
+		t = &GetVendorScoringContext_VendorScoringConfigs_Edges_Node{}
+	}
+	return &t.ScoringMode
+}
+
+type GetVendorScoringContext_VendorScoringConfigs_Edges struct {
+	Node *GetVendorScoringContext_VendorScoringConfigs_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetVendorScoringContext_VendorScoringConfigs_Edges) GetNode() *GetVendorScoringContext_VendorScoringConfigs_Edges_Node {
+	if t == nil {
+		t = &GetVendorScoringContext_VendorScoringConfigs_Edges{}
+	}
+	return t.Node
+}
+
+type GetVendorScoringContext_VendorScoringConfigs struct {
+	Edges []*GetVendorScoringContext_VendorScoringConfigs_Edges `json:"edges,omitempty" graphql:"edges"`
+}
+
+func (t *GetVendorScoringContext_VendorScoringConfigs) GetEdges() []*GetVendorScoringContext_VendorScoringConfigs_Edges {
+	if t == nil {
+		t = &GetVendorScoringContext_VendorScoringConfigs{}
+	}
+	return t.Edges
+}
+
+type AdoptEntity_AdoptEntity_Entity struct {
+	CatalogID        *string             `json:"catalogID,omitempty" graphql:"catalogID"`
+	CatalogKey       *string             `json:"catalogKey,omitempty" graphql:"catalogKey"`
+	Description      *string             `json:"description,omitempty" graphql:"description"`
+	DisplayName      *string             `json:"displayName,omitempty" graphql:"displayName"`
+	Domains          []string            `json:"domains,omitempty" graphql:"domains"`
+	HasSoc2          *bool               `json:"hasSoc2,omitempty" graphql:"hasSoc2"`
+	ID               string              `json:"id" graphql:"id"`
+	Name             *string             `json:"name,omitempty" graphql:"name"`
+	ProvidedServices []string            `json:"providedServices,omitempty" graphql:"providedServices"`
+	Status           *enums.EntityStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *AdoptEntity_AdoptEntity_Entity) GetCatalogID() *string {
+	if t == nil {
+		t = &AdoptEntity_AdoptEntity_Entity{}
+	}
+	return t.CatalogID
+}
+func (t *AdoptEntity_AdoptEntity_Entity) GetCatalogKey() *string {
+	if t == nil {
+		t = &AdoptEntity_AdoptEntity_Entity{}
+	}
+	return t.CatalogKey
+}
+func (t *AdoptEntity_AdoptEntity_Entity) GetDescription() *string {
+	if t == nil {
+		t = &AdoptEntity_AdoptEntity_Entity{}
+	}
+	return t.Description
+}
+func (t *AdoptEntity_AdoptEntity_Entity) GetDisplayName() *string {
+	if t == nil {
+		t = &AdoptEntity_AdoptEntity_Entity{}
+	}
+	return t.DisplayName
+}
+func (t *AdoptEntity_AdoptEntity_Entity) GetDomains() []string {
+	if t == nil {
+		t = &AdoptEntity_AdoptEntity_Entity{}
+	}
+	return t.Domains
+}
+func (t *AdoptEntity_AdoptEntity_Entity) GetHasSoc2() *bool {
+	if t == nil {
+		t = &AdoptEntity_AdoptEntity_Entity{}
+	}
+	return t.HasSoc2
+}
+func (t *AdoptEntity_AdoptEntity_Entity) GetID() string {
+	if t == nil {
+		t = &AdoptEntity_AdoptEntity_Entity{}
+	}
+	return t.ID
+}
+func (t *AdoptEntity_AdoptEntity_Entity) GetName() *string {
+	if t == nil {
+		t = &AdoptEntity_AdoptEntity_Entity{}
+	}
+	return t.Name
+}
+func (t *AdoptEntity_AdoptEntity_Entity) GetProvidedServices() []string {
+	if t == nil {
+		t = &AdoptEntity_AdoptEntity_Entity{}
+	}
+	return t.ProvidedServices
+}
+func (t *AdoptEntity_AdoptEntity_Entity) GetStatus() *enums.EntityStatus {
+	if t == nil {
+		t = &AdoptEntity_AdoptEntity_Entity{}
+	}
+	return t.Status
+}
+
+type AdoptEntity_AdoptEntity struct {
+	Entity AdoptEntity_AdoptEntity_Entity `json:"entity" graphql:"entity"`
+}
+
+func (t *AdoptEntity_AdoptEntity) GetEntity() *AdoptEntity_AdoptEntity_Entity {
+	if t == nil {
+		t = &AdoptEntity_AdoptEntity{}
+	}
+	return &t.Entity
+}
+
 type CreateBulkCSVEntityType_CreateBulkCSVEntityType_EntityTypes struct {
 	CreatedAt *time.Time `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy *string    `json:"createdBy,omitempty" graphql:"createdBy"`
@@ -41416,6 +43234,602 @@ func (t *UpdateEvidence_UpdateEvidence) GetEvidence() *UpdateEvidence_UpdateEvid
 		t = &UpdateEvidence_UpdateEvidence{}
 	}
 	return &t.Evidence
+}
+
+type GetEvidenceDetails_Evidence_Controls_Edges_Node struct {
+	ID                 string  `json:"id" graphql:"id"`
+	RefCode            string  `json:"refCode" graphql:"refCode"`
+	ReferenceFramework *string `json:"referenceFramework,omitempty" graphql:"referenceFramework"`
+	Title              *string `json:"title,omitempty" graphql:"title"`
+}
+
+func (t *GetEvidenceDetails_Evidence_Controls_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Controls_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetEvidenceDetails_Evidence_Controls_Edges_Node) GetRefCode() string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Controls_Edges_Node{}
+	}
+	return t.RefCode
+}
+func (t *GetEvidenceDetails_Evidence_Controls_Edges_Node) GetReferenceFramework() *string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Controls_Edges_Node{}
+	}
+	return t.ReferenceFramework
+}
+func (t *GetEvidenceDetails_Evidence_Controls_Edges_Node) GetTitle() *string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Controls_Edges_Node{}
+	}
+	return t.Title
+}
+
+type GetEvidenceDetails_Evidence_Controls_Edges struct {
+	Node *GetEvidenceDetails_Evidence_Controls_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetEvidenceDetails_Evidence_Controls_Edges) GetNode() *GetEvidenceDetails_Evidence_Controls_Edges_Node {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Controls_Edges{}
+	}
+	return t.Node
+}
+
+type GetEvidenceDetails_Evidence_Controls struct {
+	Edges      []*GetEvidenceDetails_Evidence_Controls_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                         `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetEvidenceDetails_Evidence_Controls) GetEdges() []*GetEvidenceDetails_Evidence_Controls_Edges {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Controls{}
+	}
+	return t.Edges
+}
+func (t *GetEvidenceDetails_Evidence_Controls) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Controls{}
+	}
+	return t.TotalCount
+}
+
+type GetEvidenceDetails_Evidence_Subcontrols_Edges_Node struct {
+	ID                 string  `json:"id" graphql:"id"`
+	RefCode            string  `json:"refCode" graphql:"refCode"`
+	ReferenceFramework *string `json:"referenceFramework,omitempty" graphql:"referenceFramework"`
+	Title              *string `json:"title,omitempty" graphql:"title"`
+}
+
+func (t *GetEvidenceDetails_Evidence_Subcontrols_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Subcontrols_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetEvidenceDetails_Evidence_Subcontrols_Edges_Node) GetRefCode() string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Subcontrols_Edges_Node{}
+	}
+	return t.RefCode
+}
+func (t *GetEvidenceDetails_Evidence_Subcontrols_Edges_Node) GetReferenceFramework() *string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Subcontrols_Edges_Node{}
+	}
+	return t.ReferenceFramework
+}
+func (t *GetEvidenceDetails_Evidence_Subcontrols_Edges_Node) GetTitle() *string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Subcontrols_Edges_Node{}
+	}
+	return t.Title
+}
+
+type GetEvidenceDetails_Evidence_Subcontrols_Edges struct {
+	Node *GetEvidenceDetails_Evidence_Subcontrols_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetEvidenceDetails_Evidence_Subcontrols_Edges) GetNode() *GetEvidenceDetails_Evidence_Subcontrols_Edges_Node {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Subcontrols_Edges{}
+	}
+	return t.Node
+}
+
+type GetEvidenceDetails_Evidence_Subcontrols struct {
+	Edges      []*GetEvidenceDetails_Evidence_Subcontrols_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                            `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetEvidenceDetails_Evidence_Subcontrols) GetEdges() []*GetEvidenceDetails_Evidence_Subcontrols_Edges {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Subcontrols{}
+	}
+	return t.Edges
+}
+func (t *GetEvidenceDetails_Evidence_Subcontrols) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Subcontrols{}
+	}
+	return t.TotalCount
+}
+
+type GetEvidenceDetails_Evidence_Programs_Edges_Node struct {
+	DisplayID string              `json:"displayID" graphql:"displayID"`
+	ID        string              `json:"id" graphql:"id"`
+	Name      string              `json:"name" graphql:"name"`
+	Status    enums.ProgramStatus `json:"status" graphql:"status"`
+}
+
+func (t *GetEvidenceDetails_Evidence_Programs_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Programs_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetEvidenceDetails_Evidence_Programs_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Programs_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetEvidenceDetails_Evidence_Programs_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Programs_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetEvidenceDetails_Evidence_Programs_Edges_Node) GetStatus() *enums.ProgramStatus {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Programs_Edges_Node{}
+	}
+	return &t.Status
+}
+
+type GetEvidenceDetails_Evidence_Programs_Edges struct {
+	Node *GetEvidenceDetails_Evidence_Programs_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetEvidenceDetails_Evidence_Programs_Edges) GetNode() *GetEvidenceDetails_Evidence_Programs_Edges_Node {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Programs_Edges{}
+	}
+	return t.Node
+}
+
+type GetEvidenceDetails_Evidence_Programs struct {
+	Edges      []*GetEvidenceDetails_Evidence_Programs_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                         `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetEvidenceDetails_Evidence_Programs) GetEdges() []*GetEvidenceDetails_Evidence_Programs_Edges {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Programs{}
+	}
+	return t.Edges
+}
+func (t *GetEvidenceDetails_Evidence_Programs) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Programs{}
+	}
+	return t.TotalCount
+}
+
+type GetEvidenceDetails_Evidence_Tasks_Edges_Node struct {
+	DisplayID string           `json:"displayID" graphql:"displayID"`
+	Due       *models.DateTime `json:"due,omitempty" graphql:"due"`
+	ID        string           `json:"id" graphql:"id"`
+	Status    enums.TaskStatus `json:"status" graphql:"status"`
+	Title     string           `json:"title" graphql:"title"`
+}
+
+func (t *GetEvidenceDetails_Evidence_Tasks_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Tasks_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetEvidenceDetails_Evidence_Tasks_Edges_Node) GetDue() *models.DateTime {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Tasks_Edges_Node{}
+	}
+	return t.Due
+}
+func (t *GetEvidenceDetails_Evidence_Tasks_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Tasks_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetEvidenceDetails_Evidence_Tasks_Edges_Node) GetStatus() *enums.TaskStatus {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Tasks_Edges_Node{}
+	}
+	return &t.Status
+}
+func (t *GetEvidenceDetails_Evidence_Tasks_Edges_Node) GetTitle() string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Tasks_Edges_Node{}
+	}
+	return t.Title
+}
+
+type GetEvidenceDetails_Evidence_Tasks_Edges struct {
+	Node *GetEvidenceDetails_Evidence_Tasks_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetEvidenceDetails_Evidence_Tasks_Edges) GetNode() *GetEvidenceDetails_Evidence_Tasks_Edges_Node {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Tasks_Edges{}
+	}
+	return t.Node
+}
+
+type GetEvidenceDetails_Evidence_Tasks struct {
+	Edges      []*GetEvidenceDetails_Evidence_Tasks_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                      `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetEvidenceDetails_Evidence_Tasks) GetEdges() []*GetEvidenceDetails_Evidence_Tasks_Edges {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Tasks{}
+	}
+	return t.Edges
+}
+func (t *GetEvidenceDetails_Evidence_Tasks) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Tasks{}
+	}
+	return t.TotalCount
+}
+
+type GetEvidenceDetails_Evidence_Files_Edges_Node struct {
+	ID                    string `json:"id" graphql:"id"`
+	ProvidedFileExtension string `json:"providedFileExtension" graphql:"providedFileExtension"`
+	ProvidedFileName      string `json:"providedFileName" graphql:"providedFileName"`
+}
+
+func (t *GetEvidenceDetails_Evidence_Files_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Files_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetEvidenceDetails_Evidence_Files_Edges_Node) GetProvidedFileExtension() string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Files_Edges_Node{}
+	}
+	return t.ProvidedFileExtension
+}
+func (t *GetEvidenceDetails_Evidence_Files_Edges_Node) GetProvidedFileName() string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Files_Edges_Node{}
+	}
+	return t.ProvidedFileName
+}
+
+type GetEvidenceDetails_Evidence_Files_Edges struct {
+	Node *GetEvidenceDetails_Evidence_Files_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetEvidenceDetails_Evidence_Files_Edges) GetNode() *GetEvidenceDetails_Evidence_Files_Edges_Node {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Files_Edges{}
+	}
+	return t.Node
+}
+
+type GetEvidenceDetails_Evidence_Files struct {
+	Edges      []*GetEvidenceDetails_Evidence_Files_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                      `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetEvidenceDetails_Evidence_Files) GetEdges() []*GetEvidenceDetails_Evidence_Files_Edges {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Files{}
+	}
+	return t.Edges
+}
+func (t *GetEvidenceDetails_Evidence_Files) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence_Files{}
+	}
+	return t.TotalCount
+}
+
+type GetEvidenceDetails_Evidence struct {
+	CollectionProcedure *string                                 `json:"collectionProcedure,omitempty" graphql:"collectionProcedure"`
+	Controls            GetEvidenceDetails_Evidence_Controls    `json:"controls" graphql:"controls"`
+	CreationDate        models.DateTime                         `json:"creationDate" graphql:"creationDate"`
+	Description         *string                                 `json:"description,omitempty" graphql:"description"`
+	DisplayID           string                                  `json:"displayID" graphql:"displayID"`
+	Files               GetEvidenceDetails_Evidence_Files       `json:"files" graphql:"files"`
+	ID                  string                                  `json:"id" graphql:"id"`
+	IsAutomated         *bool                                   `json:"isAutomated,omitempty" graphql:"isAutomated"`
+	Name                string                                  `json:"name" graphql:"name"`
+	Programs            GetEvidenceDetails_Evidence_Programs    `json:"programs" graphql:"programs"`
+	RenewalDate         *models.DateTime                        `json:"renewalDate,omitempty" graphql:"renewalDate"`
+	Source              *string                                 `json:"source,omitempty" graphql:"source"`
+	Status              *enums.EvidenceStatus                   `json:"status,omitempty" graphql:"status"`
+	Subcontrols         GetEvidenceDetails_Evidence_Subcontrols `json:"subcontrols" graphql:"subcontrols"`
+	Tasks               GetEvidenceDetails_Evidence_Tasks       `json:"tasks" graphql:"tasks"`
+	URL                 *string                                 `json:"url,omitempty" graphql:"url"`
+}
+
+func (t *GetEvidenceDetails_Evidence) GetCollectionProcedure() *string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence{}
+	}
+	return t.CollectionProcedure
+}
+func (t *GetEvidenceDetails_Evidence) GetControls() *GetEvidenceDetails_Evidence_Controls {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence{}
+	}
+	return &t.Controls
+}
+func (t *GetEvidenceDetails_Evidence) GetCreationDate() *models.DateTime {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence{}
+	}
+	return &t.CreationDate
+}
+func (t *GetEvidenceDetails_Evidence) GetDescription() *string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence{}
+	}
+	return t.Description
+}
+func (t *GetEvidenceDetails_Evidence) GetDisplayID() string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence{}
+	}
+	return t.DisplayID
+}
+func (t *GetEvidenceDetails_Evidence) GetFiles() *GetEvidenceDetails_Evidence_Files {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence{}
+	}
+	return &t.Files
+}
+func (t *GetEvidenceDetails_Evidence) GetID() string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence{}
+	}
+	return t.ID
+}
+func (t *GetEvidenceDetails_Evidence) GetIsAutomated() *bool {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence{}
+	}
+	return t.IsAutomated
+}
+func (t *GetEvidenceDetails_Evidence) GetName() string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence{}
+	}
+	return t.Name
+}
+func (t *GetEvidenceDetails_Evidence) GetPrograms() *GetEvidenceDetails_Evidence_Programs {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence{}
+	}
+	return &t.Programs
+}
+func (t *GetEvidenceDetails_Evidence) GetRenewalDate() *models.DateTime {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence{}
+	}
+	return t.RenewalDate
+}
+func (t *GetEvidenceDetails_Evidence) GetSource() *string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence{}
+	}
+	return t.Source
+}
+func (t *GetEvidenceDetails_Evidence) GetStatus() *enums.EvidenceStatus {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence{}
+	}
+	return t.Status
+}
+func (t *GetEvidenceDetails_Evidence) GetSubcontrols() *GetEvidenceDetails_Evidence_Subcontrols {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence{}
+	}
+	return &t.Subcontrols
+}
+func (t *GetEvidenceDetails_Evidence) GetTasks() *GetEvidenceDetails_Evidence_Tasks {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence{}
+	}
+	return &t.Tasks
+}
+func (t *GetEvidenceDetails_Evidence) GetURL() *string {
+	if t == nil {
+		t = &GetEvidenceDetails_Evidence{}
+	}
+	return t.URL
+}
+
+type GetEvidencesWithControls_Evidences_PageInfo struct {
+	EndCursor       *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage     bool    `json:"hasNextPage" graphql:"hasNextPage"`
+	HasPreviousPage bool    `json:"hasPreviousPage" graphql:"hasPreviousPage"`
+	StartCursor     *string `json:"startCursor,omitempty" graphql:"startCursor"`
+}
+
+func (t *GetEvidencesWithControls_Evidences_PageInfo) GetEndCursor() *string {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *GetEvidencesWithControls_Evidences_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences_PageInfo{}
+	}
+	return t.HasNextPage
+}
+func (t *GetEvidencesWithControls_Evidences_PageInfo) GetHasPreviousPage() bool {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences_PageInfo{}
+	}
+	return t.HasPreviousPage
+}
+func (t *GetEvidencesWithControls_Evidences_PageInfo) GetStartCursor() *string {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences_PageInfo{}
+	}
+	return t.StartCursor
+}
+
+type GetEvidencesWithControls_Evidences_Edges_Node_Controls_Edges_Node struct {
+	ID                 string  `json:"id" graphql:"id"`
+	RefCode            string  `json:"refCode" graphql:"refCode"`
+	ReferenceFramework *string `json:"referenceFramework,omitempty" graphql:"referenceFramework"`
+}
+
+func (t *GetEvidencesWithControls_Evidences_Edges_Node_Controls_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences_Edges_Node_Controls_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetEvidencesWithControls_Evidences_Edges_Node_Controls_Edges_Node) GetRefCode() string {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences_Edges_Node_Controls_Edges_Node{}
+	}
+	return t.RefCode
+}
+func (t *GetEvidencesWithControls_Evidences_Edges_Node_Controls_Edges_Node) GetReferenceFramework() *string {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences_Edges_Node_Controls_Edges_Node{}
+	}
+	return t.ReferenceFramework
+}
+
+type GetEvidencesWithControls_Evidences_Edges_Node_Controls_Edges struct {
+	Node *GetEvidencesWithControls_Evidences_Edges_Node_Controls_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetEvidencesWithControls_Evidences_Edges_Node_Controls_Edges) GetNode() *GetEvidencesWithControls_Evidences_Edges_Node_Controls_Edges_Node {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences_Edges_Node_Controls_Edges{}
+	}
+	return t.Node
+}
+
+type GetEvidencesWithControls_Evidences_Edges_Node_Controls struct {
+	Edges []*GetEvidencesWithControls_Evidences_Edges_Node_Controls_Edges `json:"edges,omitempty" graphql:"edges"`
+}
+
+func (t *GetEvidencesWithControls_Evidences_Edges_Node_Controls) GetEdges() []*GetEvidencesWithControls_Evidences_Edges_Node_Controls_Edges {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences_Edges_Node_Controls{}
+	}
+	return t.Edges
+}
+
+type GetEvidencesWithControls_Evidences_Edges_Node struct {
+	Controls    GetEvidencesWithControls_Evidences_Edges_Node_Controls `json:"controls" graphql:"controls"`
+	DisplayID   string                                                 `json:"displayID" graphql:"displayID"`
+	ID          string                                                 `json:"id" graphql:"id"`
+	IsAutomated *bool                                                  `json:"isAutomated,omitempty" graphql:"isAutomated"`
+	Name        string                                                 `json:"name" graphql:"name"`
+	RenewalDate *models.DateTime                                       `json:"renewalDate,omitempty" graphql:"renewalDate"`
+	Source      *string                                                `json:"source,omitempty" graphql:"source"`
+	Status      *enums.EvidenceStatus                                  `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *GetEvidencesWithControls_Evidences_Edges_Node) GetControls() *GetEvidencesWithControls_Evidences_Edges_Node_Controls {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences_Edges_Node{}
+	}
+	return &t.Controls
+}
+func (t *GetEvidencesWithControls_Evidences_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetEvidencesWithControls_Evidences_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetEvidencesWithControls_Evidences_Edges_Node) GetIsAutomated() *bool {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences_Edges_Node{}
+	}
+	return t.IsAutomated
+}
+func (t *GetEvidencesWithControls_Evidences_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetEvidencesWithControls_Evidences_Edges_Node) GetRenewalDate() *models.DateTime {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences_Edges_Node{}
+	}
+	return t.RenewalDate
+}
+func (t *GetEvidencesWithControls_Evidences_Edges_Node) GetSource() *string {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences_Edges_Node{}
+	}
+	return t.Source
+}
+func (t *GetEvidencesWithControls_Evidences_Edges_Node) GetStatus() *enums.EvidenceStatus {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences_Edges_Node{}
+	}
+	return t.Status
+}
+
+type GetEvidencesWithControls_Evidences_Edges struct {
+	Node *GetEvidencesWithControls_Evidences_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetEvidencesWithControls_Evidences_Edges) GetNode() *GetEvidencesWithControls_Evidences_Edges_Node {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences_Edges{}
+	}
+	return t.Node
+}
+
+type GetEvidencesWithControls_Evidences struct {
+	Edges      []*GetEvidencesWithControls_Evidences_Edges `json:"edges,omitempty" graphql:"edges"`
+	PageInfo   GetEvidencesWithControls_Evidences_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                                       `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetEvidencesWithControls_Evidences) GetEdges() []*GetEvidencesWithControls_Evidences_Edges {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences{}
+	}
+	return t.Edges
+}
+func (t *GetEvidencesWithControls_Evidences) GetPageInfo() *GetEvidencesWithControls_Evidences_PageInfo {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences{}
+	}
+	return &t.PageInfo
+}
+func (t *GetEvidencesWithControls_Evidences) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetEvidencesWithControls_Evidences{}
+	}
+	return t.TotalCount
 }
 
 type CreateExport_CreateExport_Export struct {
@@ -57445,6 +59859,470 @@ func (t *UpdateInternalPolicyWithFile_UpdateInternalPolicy) GetInternalPolicy() 
 	return &t.InternalPolicy
 }
 
+type GetInternalPolicyDetails_InternalPolicy_Approver struct {
+	DisplayName string `json:"displayName" graphql:"displayName"`
+	ID          string `json:"id" graphql:"id"`
+}
+
+func (t *GetInternalPolicyDetails_InternalPolicy_Approver) GetDisplayName() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Approver{}
+	}
+	return t.DisplayName
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Approver) GetID() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Approver{}
+	}
+	return t.ID
+}
+
+type GetInternalPolicyDetails_InternalPolicy_Delegate struct {
+	DisplayName string `json:"displayName" graphql:"displayName"`
+	ID          string `json:"id" graphql:"id"`
+}
+
+func (t *GetInternalPolicyDetails_InternalPolicy_Delegate) GetDisplayName() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Delegate{}
+	}
+	return t.DisplayName
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Delegate) GetID() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Delegate{}
+	}
+	return t.ID
+}
+
+type GetInternalPolicyDetails_InternalPolicy_Controls_Edges_Node struct {
+	ID                 string  `json:"id" graphql:"id"`
+	RefCode            string  `json:"refCode" graphql:"refCode"`
+	ReferenceFramework *string `json:"referenceFramework,omitempty" graphql:"referenceFramework"`
+	Title              *string `json:"title,omitempty" graphql:"title"`
+}
+
+func (t *GetInternalPolicyDetails_InternalPolicy_Controls_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Controls_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Controls_Edges_Node) GetRefCode() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Controls_Edges_Node{}
+	}
+	return t.RefCode
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Controls_Edges_Node) GetReferenceFramework() *string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Controls_Edges_Node{}
+	}
+	return t.ReferenceFramework
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Controls_Edges_Node) GetTitle() *string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Controls_Edges_Node{}
+	}
+	return t.Title
+}
+
+type GetInternalPolicyDetails_InternalPolicy_Controls_Edges struct {
+	Node *GetInternalPolicyDetails_InternalPolicy_Controls_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetInternalPolicyDetails_InternalPolicy_Controls_Edges) GetNode() *GetInternalPolicyDetails_InternalPolicy_Controls_Edges_Node {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Controls_Edges{}
+	}
+	return t.Node
+}
+
+type GetInternalPolicyDetails_InternalPolicy_Controls struct {
+	Edges      []*GetInternalPolicyDetails_InternalPolicy_Controls_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                                     `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetInternalPolicyDetails_InternalPolicy_Controls) GetEdges() []*GetInternalPolicyDetails_InternalPolicy_Controls_Edges {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Controls{}
+	}
+	return t.Edges
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Controls) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Controls{}
+	}
+	return t.TotalCount
+}
+
+type GetInternalPolicyDetails_InternalPolicy_Procedures_Edges_Node struct {
+	DisplayID string                `json:"displayID" graphql:"displayID"`
+	ID        string                `json:"id" graphql:"id"`
+	Name      string                `json:"name" graphql:"name"`
+	Status    *enums.DocumentStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *GetInternalPolicyDetails_InternalPolicy_Procedures_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Procedures_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Procedures_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Procedures_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Procedures_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Procedures_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Procedures_Edges_Node) GetStatus() *enums.DocumentStatus {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Procedures_Edges_Node{}
+	}
+	return t.Status
+}
+
+type GetInternalPolicyDetails_InternalPolicy_Procedures_Edges struct {
+	Node *GetInternalPolicyDetails_InternalPolicy_Procedures_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetInternalPolicyDetails_InternalPolicy_Procedures_Edges) GetNode() *GetInternalPolicyDetails_InternalPolicy_Procedures_Edges_Node {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Procedures_Edges{}
+	}
+	return t.Node
+}
+
+type GetInternalPolicyDetails_InternalPolicy_Procedures struct {
+	Edges      []*GetInternalPolicyDetails_InternalPolicy_Procedures_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                                       `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetInternalPolicyDetails_InternalPolicy_Procedures) GetEdges() []*GetInternalPolicyDetails_InternalPolicy_Procedures_Edges {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Procedures{}
+	}
+	return t.Edges
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Procedures) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Procedures{}
+	}
+	return t.TotalCount
+}
+
+type GetInternalPolicyDetails_InternalPolicy_Risks_Edges_Node struct {
+	DisplayID string            `json:"displayID" graphql:"displayID"`
+	ID        string            `json:"id" graphql:"id"`
+	Name      string            `json:"name" graphql:"name"`
+	Score     *float64          `json:"score,omitempty" graphql:"score"`
+	Status    *enums.RiskStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *GetInternalPolicyDetails_InternalPolicy_Risks_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Risks_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Risks_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Risks_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Risks_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Risks_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Risks_Edges_Node) GetScore() *float64 {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Risks_Edges_Node{}
+	}
+	return t.Score
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Risks_Edges_Node) GetStatus() *enums.RiskStatus {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Risks_Edges_Node{}
+	}
+	return t.Status
+}
+
+type GetInternalPolicyDetails_InternalPolicy_Risks_Edges struct {
+	Node *GetInternalPolicyDetails_InternalPolicy_Risks_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetInternalPolicyDetails_InternalPolicy_Risks_Edges) GetNode() *GetInternalPolicyDetails_InternalPolicy_Risks_Edges_Node {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Risks_Edges{}
+	}
+	return t.Node
+}
+
+type GetInternalPolicyDetails_InternalPolicy_Risks struct {
+	Edges      []*GetInternalPolicyDetails_InternalPolicy_Risks_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                                  `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetInternalPolicyDetails_InternalPolicy_Risks) GetEdges() []*GetInternalPolicyDetails_InternalPolicy_Risks_Edges {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Risks{}
+	}
+	return t.Edges
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Risks) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Risks{}
+	}
+	return t.TotalCount
+}
+
+type GetInternalPolicyDetails_InternalPolicy_Programs_Edges_Node struct {
+	DisplayID string              `json:"displayID" graphql:"displayID"`
+	ID        string              `json:"id" graphql:"id"`
+	Name      string              `json:"name" graphql:"name"`
+	Status    enums.ProgramStatus `json:"status" graphql:"status"`
+}
+
+func (t *GetInternalPolicyDetails_InternalPolicy_Programs_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Programs_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Programs_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Programs_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Programs_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Programs_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Programs_Edges_Node) GetStatus() *enums.ProgramStatus {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Programs_Edges_Node{}
+	}
+	return &t.Status
+}
+
+type GetInternalPolicyDetails_InternalPolicy_Programs_Edges struct {
+	Node *GetInternalPolicyDetails_InternalPolicy_Programs_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetInternalPolicyDetails_InternalPolicy_Programs_Edges) GetNode() *GetInternalPolicyDetails_InternalPolicy_Programs_Edges_Node {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Programs_Edges{}
+	}
+	return t.Node
+}
+
+type GetInternalPolicyDetails_InternalPolicy_Programs struct {
+	Edges      []*GetInternalPolicyDetails_InternalPolicy_Programs_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                                     `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetInternalPolicyDetails_InternalPolicy_Programs) GetEdges() []*GetInternalPolicyDetails_InternalPolicy_Programs_Edges {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Programs{}
+	}
+	return t.Edges
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Programs) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Programs{}
+	}
+	return t.TotalCount
+}
+
+type GetInternalPolicyDetails_InternalPolicy_Tasks_Edges_Node struct {
+	DisplayID string           `json:"displayID" graphql:"displayID"`
+	Due       *models.DateTime `json:"due,omitempty" graphql:"due"`
+	ID        string           `json:"id" graphql:"id"`
+	Status    enums.TaskStatus `json:"status" graphql:"status"`
+	Title     string           `json:"title" graphql:"title"`
+}
+
+func (t *GetInternalPolicyDetails_InternalPolicy_Tasks_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Tasks_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Tasks_Edges_Node) GetDue() *models.DateTime {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Tasks_Edges_Node{}
+	}
+	return t.Due
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Tasks_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Tasks_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Tasks_Edges_Node) GetStatus() *enums.TaskStatus {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Tasks_Edges_Node{}
+	}
+	return &t.Status
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Tasks_Edges_Node) GetTitle() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Tasks_Edges_Node{}
+	}
+	return t.Title
+}
+
+type GetInternalPolicyDetails_InternalPolicy_Tasks_Edges struct {
+	Node *GetInternalPolicyDetails_InternalPolicy_Tasks_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetInternalPolicyDetails_InternalPolicy_Tasks_Edges) GetNode() *GetInternalPolicyDetails_InternalPolicy_Tasks_Edges_Node {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Tasks_Edges{}
+	}
+	return t.Node
+}
+
+type GetInternalPolicyDetails_InternalPolicy_Tasks struct {
+	Edges      []*GetInternalPolicyDetails_InternalPolicy_Tasks_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                                  `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetInternalPolicyDetails_InternalPolicy_Tasks) GetEdges() []*GetInternalPolicyDetails_InternalPolicy_Tasks_Edges {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Tasks{}
+	}
+	return t.Edges
+}
+func (t *GetInternalPolicyDetails_InternalPolicy_Tasks) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy_Tasks{}
+	}
+	return t.TotalCount
+}
+
+type GetInternalPolicyDetails_InternalPolicy struct {
+	ApprovalRequired *bool                                              `json:"approvalRequired,omitempty" graphql:"approvalRequired"`
+	Approver         *GetInternalPolicyDetails_InternalPolicy_Approver  `json:"approver,omitempty" graphql:"approver"`
+	Controls         GetInternalPolicyDetails_InternalPolicy_Controls   `json:"controls" graphql:"controls"`
+	Delegate         *GetInternalPolicyDetails_InternalPolicy_Delegate  `json:"delegate,omitempty" graphql:"delegate"`
+	Details          *string                                            `json:"details,omitempty" graphql:"details"`
+	DisplayID        string                                             `json:"displayID" graphql:"displayID"`
+	ID               string                                             `json:"id" graphql:"id"`
+	Name             string                                             `json:"name" graphql:"name"`
+	Procedures       GetInternalPolicyDetails_InternalPolicy_Procedures `json:"procedures" graphql:"procedures"`
+	Programs         GetInternalPolicyDetails_InternalPolicy_Programs   `json:"programs" graphql:"programs"`
+	ReviewDue        *time.Time                                         `json:"reviewDue,omitempty" graphql:"reviewDue"`
+	Risks            GetInternalPolicyDetails_InternalPolicy_Risks      `json:"risks" graphql:"risks"`
+	Status           *enums.DocumentStatus                              `json:"status,omitempty" graphql:"status"`
+	Summary          *string                                            `json:"summary,omitempty" graphql:"summary"`
+	Tasks            GetInternalPolicyDetails_InternalPolicy_Tasks      `json:"tasks" graphql:"tasks"`
+}
+
+func (t *GetInternalPolicyDetails_InternalPolicy) GetApprovalRequired() *bool {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy{}
+	}
+	return t.ApprovalRequired
+}
+func (t *GetInternalPolicyDetails_InternalPolicy) GetApprover() *GetInternalPolicyDetails_InternalPolicy_Approver {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy{}
+	}
+	return t.Approver
+}
+func (t *GetInternalPolicyDetails_InternalPolicy) GetControls() *GetInternalPolicyDetails_InternalPolicy_Controls {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy{}
+	}
+	return &t.Controls
+}
+func (t *GetInternalPolicyDetails_InternalPolicy) GetDelegate() *GetInternalPolicyDetails_InternalPolicy_Delegate {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy{}
+	}
+	return t.Delegate
+}
+func (t *GetInternalPolicyDetails_InternalPolicy) GetDetails() *string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy{}
+	}
+	return t.Details
+}
+func (t *GetInternalPolicyDetails_InternalPolicy) GetDisplayID() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy{}
+	}
+	return t.DisplayID
+}
+func (t *GetInternalPolicyDetails_InternalPolicy) GetID() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy{}
+	}
+	return t.ID
+}
+func (t *GetInternalPolicyDetails_InternalPolicy) GetName() string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy{}
+	}
+	return t.Name
+}
+func (t *GetInternalPolicyDetails_InternalPolicy) GetProcedures() *GetInternalPolicyDetails_InternalPolicy_Procedures {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy{}
+	}
+	return &t.Procedures
+}
+func (t *GetInternalPolicyDetails_InternalPolicy) GetPrograms() *GetInternalPolicyDetails_InternalPolicy_Programs {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy{}
+	}
+	return &t.Programs
+}
+func (t *GetInternalPolicyDetails_InternalPolicy) GetReviewDue() *time.Time {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy{}
+	}
+	return t.ReviewDue
+}
+func (t *GetInternalPolicyDetails_InternalPolicy) GetRisks() *GetInternalPolicyDetails_InternalPolicy_Risks {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy{}
+	}
+	return &t.Risks
+}
+func (t *GetInternalPolicyDetails_InternalPolicy) GetStatus() *enums.DocumentStatus {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy{}
+	}
+	return t.Status
+}
+func (t *GetInternalPolicyDetails_InternalPolicy) GetSummary() *string {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy{}
+	}
+	return t.Summary
+}
+func (t *GetInternalPolicyDetails_InternalPolicy) GetTasks() *GetInternalPolicyDetails_InternalPolicy_Tasks {
+	if t == nil {
+		t = &GetInternalPolicyDetails_InternalPolicy{}
+	}
+	return &t.Tasks
+}
+
 type CreateBulkCSVInvite_CreateBulkCSVInvite_Invites struct {
 	CreatedAt         *time.Time         `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy         *string            `json:"createdBy,omitempty" graphql:"createdBy"`
@@ -67977,6 +70855,275 @@ func (t *UpdateOrganizationBrandingSetting_UpdateOrganizationBrandingSetting) Ge
 	return &t.OrganizationBrandingSetting
 }
 
+type GetOrganizationProfile_Organizations_Edges_Node_Setting struct {
+	AllowSupportAccess            *bool              `json:"allowSupportAccess,omitempty" graphql:"allowSupportAccess"`
+	AllowedEmailDomains           []string           `json:"allowedEmailDomains,omitempty" graphql:"allowedEmailDomains"`
+	Domains                       []string           `json:"domains,omitempty" graphql:"domains"`
+	GeoLocation                   *enums.Region      `json:"geoLocation,omitempty" graphql:"geoLocation"`
+	IdentityProvider              *enums.SSOProvider `json:"identityProvider,omitempty" graphql:"identityProvider"`
+	IdentityProviderLoginEnforced bool               `json:"identityProviderLoginEnforced" graphql:"identityProviderLoginEnforced"`
+	MultifactorAuthEnforced       *bool              `json:"multifactorAuthEnforced,omitempty" graphql:"multifactorAuthEnforced"`
+}
+
+func (t *GetOrganizationProfile_Organizations_Edges_Node_Setting) GetAllowSupportAccess() *bool {
+	if t == nil {
+		t = &GetOrganizationProfile_Organizations_Edges_Node_Setting{}
+	}
+	return t.AllowSupportAccess
+}
+func (t *GetOrganizationProfile_Organizations_Edges_Node_Setting) GetAllowedEmailDomains() []string {
+	if t == nil {
+		t = &GetOrganizationProfile_Organizations_Edges_Node_Setting{}
+	}
+	return t.AllowedEmailDomains
+}
+func (t *GetOrganizationProfile_Organizations_Edges_Node_Setting) GetDomains() []string {
+	if t == nil {
+		t = &GetOrganizationProfile_Organizations_Edges_Node_Setting{}
+	}
+	return t.Domains
+}
+func (t *GetOrganizationProfile_Organizations_Edges_Node_Setting) GetGeoLocation() *enums.Region {
+	if t == nil {
+		t = &GetOrganizationProfile_Organizations_Edges_Node_Setting{}
+	}
+	return t.GeoLocation
+}
+func (t *GetOrganizationProfile_Organizations_Edges_Node_Setting) GetIdentityProvider() *enums.SSOProvider {
+	if t == nil {
+		t = &GetOrganizationProfile_Organizations_Edges_Node_Setting{}
+	}
+	return t.IdentityProvider
+}
+func (t *GetOrganizationProfile_Organizations_Edges_Node_Setting) GetIdentityProviderLoginEnforced() bool {
+	if t == nil {
+		t = &GetOrganizationProfile_Organizations_Edges_Node_Setting{}
+	}
+	return t.IdentityProviderLoginEnforced
+}
+func (t *GetOrganizationProfile_Organizations_Edges_Node_Setting) GetMultifactorAuthEnforced() *bool {
+	if t == nil {
+		t = &GetOrganizationProfile_Organizations_Edges_Node_Setting{}
+	}
+	return t.MultifactorAuthEnforced
+}
+
+type GetOrganizationProfile_Organizations_Edges_Node struct {
+	CreatedAt   *time.Time                                               `json:"createdAt,omitempty" graphql:"createdAt"`
+	Description *string                                                  `json:"description,omitempty" graphql:"description"`
+	DisplayName string                                                   `json:"displayName" graphql:"displayName"`
+	ID          string                                                   `json:"id" graphql:"id"`
+	Name        string                                                   `json:"name" graphql:"name"`
+	Setting     *GetOrganizationProfile_Organizations_Edges_Node_Setting `json:"setting,omitempty" graphql:"setting"`
+	Tags        []string                                                 `json:"tags,omitempty" graphql:"tags"`
+}
+
+func (t *GetOrganizationProfile_Organizations_Edges_Node) GetCreatedAt() *time.Time {
+	if t == nil {
+		t = &GetOrganizationProfile_Organizations_Edges_Node{}
+	}
+	return t.CreatedAt
+}
+func (t *GetOrganizationProfile_Organizations_Edges_Node) GetDescription() *string {
+	if t == nil {
+		t = &GetOrganizationProfile_Organizations_Edges_Node{}
+	}
+	return t.Description
+}
+func (t *GetOrganizationProfile_Organizations_Edges_Node) GetDisplayName() string {
+	if t == nil {
+		t = &GetOrganizationProfile_Organizations_Edges_Node{}
+	}
+	return t.DisplayName
+}
+func (t *GetOrganizationProfile_Organizations_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetOrganizationProfile_Organizations_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetOrganizationProfile_Organizations_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetOrganizationProfile_Organizations_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetOrganizationProfile_Organizations_Edges_Node) GetSetting() *GetOrganizationProfile_Organizations_Edges_Node_Setting {
+	if t == nil {
+		t = &GetOrganizationProfile_Organizations_Edges_Node{}
+	}
+	return t.Setting
+}
+func (t *GetOrganizationProfile_Organizations_Edges_Node) GetTags() []string {
+	if t == nil {
+		t = &GetOrganizationProfile_Organizations_Edges_Node{}
+	}
+	return t.Tags
+}
+
+type GetOrganizationProfile_Organizations_Edges struct {
+	Node *GetOrganizationProfile_Organizations_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetOrganizationProfile_Organizations_Edges) GetNode() *GetOrganizationProfile_Organizations_Edges_Node {
+	if t == nil {
+		t = &GetOrganizationProfile_Organizations_Edges{}
+	}
+	return t.Node
+}
+
+type GetOrganizationProfile_Organizations struct {
+	Edges []*GetOrganizationProfile_Organizations_Edges `json:"edges,omitempty" graphql:"edges"`
+}
+
+func (t *GetOrganizationProfile_Organizations) GetEdges() []*GetOrganizationProfile_Organizations_Edges {
+	if t == nil {
+		t = &GetOrganizationProfile_Organizations{}
+	}
+	return t.Edges
+}
+
+type GetOrganizationProfile_Programs_Edges_Node struct {
+	EndDate       *time.Time          `json:"endDate,omitempty" graphql:"endDate"`
+	FrameworkName *string             `json:"frameworkName,omitempty" graphql:"frameworkName"`
+	ID            string              `json:"id" graphql:"id"`
+	Name          string              `json:"name" graphql:"name"`
+	StartDate     *time.Time          `json:"startDate,omitempty" graphql:"startDate"`
+	Status        enums.ProgramStatus `json:"status" graphql:"status"`
+}
+
+func (t *GetOrganizationProfile_Programs_Edges_Node) GetEndDate() *time.Time {
+	if t == nil {
+		t = &GetOrganizationProfile_Programs_Edges_Node{}
+	}
+	return t.EndDate
+}
+func (t *GetOrganizationProfile_Programs_Edges_Node) GetFrameworkName() *string {
+	if t == nil {
+		t = &GetOrganizationProfile_Programs_Edges_Node{}
+	}
+	return t.FrameworkName
+}
+func (t *GetOrganizationProfile_Programs_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetOrganizationProfile_Programs_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetOrganizationProfile_Programs_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetOrganizationProfile_Programs_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetOrganizationProfile_Programs_Edges_Node) GetStartDate() *time.Time {
+	if t == nil {
+		t = &GetOrganizationProfile_Programs_Edges_Node{}
+	}
+	return t.StartDate
+}
+func (t *GetOrganizationProfile_Programs_Edges_Node) GetStatus() *enums.ProgramStatus {
+	if t == nil {
+		t = &GetOrganizationProfile_Programs_Edges_Node{}
+	}
+	return &t.Status
+}
+
+type GetOrganizationProfile_Programs_Edges struct {
+	Node *GetOrganizationProfile_Programs_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetOrganizationProfile_Programs_Edges) GetNode() *GetOrganizationProfile_Programs_Edges_Node {
+	if t == nil {
+		t = &GetOrganizationProfile_Programs_Edges{}
+	}
+	return t.Node
+}
+
+type GetOrganizationProfile_Programs struct {
+	Edges      []*GetOrganizationProfile_Programs_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                    `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetOrganizationProfile_Programs) GetEdges() []*GetOrganizationProfile_Programs_Edges {
+	if t == nil {
+		t = &GetOrganizationProfile_Programs{}
+	}
+	return t.Edges
+}
+func (t *GetOrganizationProfile_Programs) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetOrganizationProfile_Programs{}
+	}
+	return t.TotalCount
+}
+
+type GetOrganizationProfile_Controls struct {
+	TotalCount int64 `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetOrganizationProfile_Controls) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetOrganizationProfile_Controls{}
+	}
+	return t.TotalCount
+}
+
+type GetOrganizationProfile_Evidences struct {
+	TotalCount int64 `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetOrganizationProfile_Evidences) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetOrganizationProfile_Evidences{}
+	}
+	return t.TotalCount
+}
+
+type GetOrganizationProfile_Risks struct {
+	TotalCount int64 `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetOrganizationProfile_Risks) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetOrganizationProfile_Risks{}
+	}
+	return t.TotalCount
+}
+
+type GetOrganizationProfile_InternalPolicies struct {
+	TotalCount int64 `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetOrganizationProfile_InternalPolicies) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetOrganizationProfile_InternalPolicies{}
+	}
+	return t.TotalCount
+}
+
+type GetOrganizationProfile_Entities struct {
+	TotalCount int64 `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetOrganizationProfile_Entities) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetOrganizationProfile_Entities{}
+	}
+	return t.TotalCount
+}
+
+type GetOrganizationProfile_OrgMemberships struct {
+	TotalCount int64 `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetOrganizationProfile_OrgMemberships) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetOrganizationProfile_OrgMemberships{}
+	}
+	return t.TotalCount
+}
+
 type CreateOrganizationSetting_CreateOrganizationSetting_OrganizationSetting struct {
 	AllowMatchingDomainsAutojoin     *bool              `json:"allowMatchingDomainsAutojoin,omitempty" graphql:"allowMatchingDomainsAutojoin"`
 	AllowedEmailDomains              []string           `json:"allowedEmailDomains,omitempty" graphql:"allowedEmailDomains"`
@@ -69929,6 +73076,138 @@ func (t *UpdateOrgMembership_UpdateOrgMembership) GetOrgMembership() *UpdateOrgM
 		t = &UpdateOrgMembership_UpdateOrgMembership{}
 	}
 	return &t.OrgMembership
+}
+
+type GetOrgMembershipsWithUser_OrgMemberships_PageInfo struct {
+	EndCursor       *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage     bool    `json:"hasNextPage" graphql:"hasNextPage"`
+	HasPreviousPage bool    `json:"hasPreviousPage" graphql:"hasPreviousPage"`
+	StartCursor     *string `json:"startCursor,omitempty" graphql:"startCursor"`
+}
+
+func (t *GetOrgMembershipsWithUser_OrgMemberships_PageInfo) GetEndCursor() *string {
+	if t == nil {
+		t = &GetOrgMembershipsWithUser_OrgMemberships_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *GetOrgMembershipsWithUser_OrgMemberships_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &GetOrgMembershipsWithUser_OrgMemberships_PageInfo{}
+	}
+	return t.HasNextPage
+}
+func (t *GetOrgMembershipsWithUser_OrgMemberships_PageInfo) GetHasPreviousPage() bool {
+	if t == nil {
+		t = &GetOrgMembershipsWithUser_OrgMemberships_PageInfo{}
+	}
+	return t.HasPreviousPage
+}
+func (t *GetOrgMembershipsWithUser_OrgMemberships_PageInfo) GetStartCursor() *string {
+	if t == nil {
+		t = &GetOrgMembershipsWithUser_OrgMemberships_PageInfo{}
+	}
+	return t.StartCursor
+}
+
+type GetOrgMembershipsWithUser_OrgMemberships_Edges_Node_User struct {
+	DisplayName string  `json:"displayName" graphql:"displayName"`
+	Email       string  `json:"email" graphql:"email"`
+	FirstName   *string `json:"firstName,omitempty" graphql:"firstName"`
+	ID          string  `json:"id" graphql:"id"`
+	LastName    *string `json:"lastName,omitempty" graphql:"lastName"`
+}
+
+func (t *GetOrgMembershipsWithUser_OrgMemberships_Edges_Node_User) GetDisplayName() string {
+	if t == nil {
+		t = &GetOrgMembershipsWithUser_OrgMemberships_Edges_Node_User{}
+	}
+	return t.DisplayName
+}
+func (t *GetOrgMembershipsWithUser_OrgMemberships_Edges_Node_User) GetEmail() string {
+	if t == nil {
+		t = &GetOrgMembershipsWithUser_OrgMemberships_Edges_Node_User{}
+	}
+	return t.Email
+}
+func (t *GetOrgMembershipsWithUser_OrgMemberships_Edges_Node_User) GetFirstName() *string {
+	if t == nil {
+		t = &GetOrgMembershipsWithUser_OrgMemberships_Edges_Node_User{}
+	}
+	return t.FirstName
+}
+func (t *GetOrgMembershipsWithUser_OrgMemberships_Edges_Node_User) GetID() string {
+	if t == nil {
+		t = &GetOrgMembershipsWithUser_OrgMemberships_Edges_Node_User{}
+	}
+	return t.ID
+}
+func (t *GetOrgMembershipsWithUser_OrgMemberships_Edges_Node_User) GetLastName() *string {
+	if t == nil {
+		t = &GetOrgMembershipsWithUser_OrgMemberships_Edges_Node_User{}
+	}
+	return t.LastName
+}
+
+type GetOrgMembershipsWithUser_OrgMemberships_Edges_Node struct {
+	ID   string                                                   `json:"id" graphql:"id"`
+	Role enums.Role                                               `json:"role" graphql:"role"`
+	User GetOrgMembershipsWithUser_OrgMemberships_Edges_Node_User `json:"user" graphql:"user"`
+}
+
+func (t *GetOrgMembershipsWithUser_OrgMemberships_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetOrgMembershipsWithUser_OrgMemberships_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetOrgMembershipsWithUser_OrgMemberships_Edges_Node) GetRole() *enums.Role {
+	if t == nil {
+		t = &GetOrgMembershipsWithUser_OrgMemberships_Edges_Node{}
+	}
+	return &t.Role
+}
+func (t *GetOrgMembershipsWithUser_OrgMemberships_Edges_Node) GetUser() *GetOrgMembershipsWithUser_OrgMemberships_Edges_Node_User {
+	if t == nil {
+		t = &GetOrgMembershipsWithUser_OrgMemberships_Edges_Node{}
+	}
+	return &t.User
+}
+
+type GetOrgMembershipsWithUser_OrgMemberships_Edges struct {
+	Node *GetOrgMembershipsWithUser_OrgMemberships_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetOrgMembershipsWithUser_OrgMemberships_Edges) GetNode() *GetOrgMembershipsWithUser_OrgMemberships_Edges_Node {
+	if t == nil {
+		t = &GetOrgMembershipsWithUser_OrgMemberships_Edges{}
+	}
+	return t.Node
+}
+
+type GetOrgMembershipsWithUser_OrgMemberships struct {
+	Edges      []*GetOrgMembershipsWithUser_OrgMemberships_Edges `json:"edges,omitempty" graphql:"edges"`
+	PageInfo   GetOrgMembershipsWithUser_OrgMemberships_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                                             `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetOrgMembershipsWithUser_OrgMemberships) GetEdges() []*GetOrgMembershipsWithUser_OrgMemberships_Edges {
+	if t == nil {
+		t = &GetOrgMembershipsWithUser_OrgMemberships{}
+	}
+	return t.Edges
+}
+func (t *GetOrgMembershipsWithUser_OrgMemberships) GetPageInfo() *GetOrgMembershipsWithUser_OrgMemberships_PageInfo {
+	if t == nil {
+		t = &GetOrgMembershipsWithUser_OrgMemberships{}
+	}
+	return &t.PageInfo
+}
+func (t *GetOrgMembershipsWithUser_OrgMemberships) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetOrgMembershipsWithUser_OrgMemberships{}
+	}
+	return t.TotalCount
 }
 
 type GetAllOrgSubscriptions_OrgSubscriptions_PageInfo struct {
@@ -79445,6 +82724,516 @@ func (t *UpdateUserRoleInProgram_UpdateProgramMembership) GetProgramMembership()
 	return &t.ProgramMembership
 }
 
+type GetProgramDetails_Program_Controls_Edges_Node struct {
+	ID      string               `json:"id" graphql:"id"`
+	RefCode string               `json:"refCode" graphql:"refCode"`
+	Status  *enums.ControlStatus `json:"status,omitempty" graphql:"status"`
+	Title   *string              `json:"title,omitempty" graphql:"title"`
+}
+
+func (t *GetProgramDetails_Program_Controls_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetProgramDetails_Program_Controls_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetProgramDetails_Program_Controls_Edges_Node) GetRefCode() string {
+	if t == nil {
+		t = &GetProgramDetails_Program_Controls_Edges_Node{}
+	}
+	return t.RefCode
+}
+func (t *GetProgramDetails_Program_Controls_Edges_Node) GetStatus() *enums.ControlStatus {
+	if t == nil {
+		t = &GetProgramDetails_Program_Controls_Edges_Node{}
+	}
+	return t.Status
+}
+func (t *GetProgramDetails_Program_Controls_Edges_Node) GetTitle() *string {
+	if t == nil {
+		t = &GetProgramDetails_Program_Controls_Edges_Node{}
+	}
+	return t.Title
+}
+
+type GetProgramDetails_Program_Controls_Edges struct {
+	Node *GetProgramDetails_Program_Controls_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetProgramDetails_Program_Controls_Edges) GetNode() *GetProgramDetails_Program_Controls_Edges_Node {
+	if t == nil {
+		t = &GetProgramDetails_Program_Controls_Edges{}
+	}
+	return t.Node
+}
+
+type GetProgramDetails_Program_Controls struct {
+	Edges      []*GetProgramDetails_Program_Controls_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                       `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetProgramDetails_Program_Controls) GetEdges() []*GetProgramDetails_Program_Controls_Edges {
+	if t == nil {
+		t = &GetProgramDetails_Program_Controls{}
+	}
+	return t.Edges
+}
+func (t *GetProgramDetails_Program_Controls) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetProgramDetails_Program_Controls{}
+	}
+	return t.TotalCount
+}
+
+type GetProgramDetails_Program_Evidence_Edges_Node struct {
+	DisplayID   string                `json:"displayID" graphql:"displayID"`
+	ID          string                `json:"id" graphql:"id"`
+	Name        string                `json:"name" graphql:"name"`
+	RenewalDate *models.DateTime      `json:"renewalDate,omitempty" graphql:"renewalDate"`
+	Status      *enums.EvidenceStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *GetProgramDetails_Program_Evidence_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetProgramDetails_Program_Evidence_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetProgramDetails_Program_Evidence_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetProgramDetails_Program_Evidence_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetProgramDetails_Program_Evidence_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetProgramDetails_Program_Evidence_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetProgramDetails_Program_Evidence_Edges_Node) GetRenewalDate() *models.DateTime {
+	if t == nil {
+		t = &GetProgramDetails_Program_Evidence_Edges_Node{}
+	}
+	return t.RenewalDate
+}
+func (t *GetProgramDetails_Program_Evidence_Edges_Node) GetStatus() *enums.EvidenceStatus {
+	if t == nil {
+		t = &GetProgramDetails_Program_Evidence_Edges_Node{}
+	}
+	return t.Status
+}
+
+type GetProgramDetails_Program_Evidence_Edges struct {
+	Node *GetProgramDetails_Program_Evidence_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetProgramDetails_Program_Evidence_Edges) GetNode() *GetProgramDetails_Program_Evidence_Edges_Node {
+	if t == nil {
+		t = &GetProgramDetails_Program_Evidence_Edges{}
+	}
+	return t.Node
+}
+
+type GetProgramDetails_Program_Evidence struct {
+	Edges      []*GetProgramDetails_Program_Evidence_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                       `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetProgramDetails_Program_Evidence) GetEdges() []*GetProgramDetails_Program_Evidence_Edges {
+	if t == nil {
+		t = &GetProgramDetails_Program_Evidence{}
+	}
+	return t.Edges
+}
+func (t *GetProgramDetails_Program_Evidence) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetProgramDetails_Program_Evidence{}
+	}
+	return t.TotalCount
+}
+
+type GetProgramDetails_Program_Risks_Edges_Node struct {
+	DisplayID string            `json:"displayID" graphql:"displayID"`
+	ID        string            `json:"id" graphql:"id"`
+	Name      string            `json:"name" graphql:"name"`
+	Score     *float64          `json:"score,omitempty" graphql:"score"`
+	Status    *enums.RiskStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *GetProgramDetails_Program_Risks_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetProgramDetails_Program_Risks_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetProgramDetails_Program_Risks_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetProgramDetails_Program_Risks_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetProgramDetails_Program_Risks_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetProgramDetails_Program_Risks_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetProgramDetails_Program_Risks_Edges_Node) GetScore() *float64 {
+	if t == nil {
+		t = &GetProgramDetails_Program_Risks_Edges_Node{}
+	}
+	return t.Score
+}
+func (t *GetProgramDetails_Program_Risks_Edges_Node) GetStatus() *enums.RiskStatus {
+	if t == nil {
+		t = &GetProgramDetails_Program_Risks_Edges_Node{}
+	}
+	return t.Status
+}
+
+type GetProgramDetails_Program_Risks_Edges struct {
+	Node *GetProgramDetails_Program_Risks_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetProgramDetails_Program_Risks_Edges) GetNode() *GetProgramDetails_Program_Risks_Edges_Node {
+	if t == nil {
+		t = &GetProgramDetails_Program_Risks_Edges{}
+	}
+	return t.Node
+}
+
+type GetProgramDetails_Program_Risks struct {
+	Edges      []*GetProgramDetails_Program_Risks_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                    `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetProgramDetails_Program_Risks) GetEdges() []*GetProgramDetails_Program_Risks_Edges {
+	if t == nil {
+		t = &GetProgramDetails_Program_Risks{}
+	}
+	return t.Edges
+}
+func (t *GetProgramDetails_Program_Risks) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetProgramDetails_Program_Risks{}
+	}
+	return t.TotalCount
+}
+
+type GetProgramDetails_Program_Tasks_Edges_Node struct {
+	DisplayID string           `json:"displayID" graphql:"displayID"`
+	Due       *models.DateTime `json:"due,omitempty" graphql:"due"`
+	ID        string           `json:"id" graphql:"id"`
+	Status    enums.TaskStatus `json:"status" graphql:"status"`
+	Title     string           `json:"title" graphql:"title"`
+}
+
+func (t *GetProgramDetails_Program_Tasks_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetProgramDetails_Program_Tasks_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetProgramDetails_Program_Tasks_Edges_Node) GetDue() *models.DateTime {
+	if t == nil {
+		t = &GetProgramDetails_Program_Tasks_Edges_Node{}
+	}
+	return t.Due
+}
+func (t *GetProgramDetails_Program_Tasks_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetProgramDetails_Program_Tasks_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetProgramDetails_Program_Tasks_Edges_Node) GetStatus() *enums.TaskStatus {
+	if t == nil {
+		t = &GetProgramDetails_Program_Tasks_Edges_Node{}
+	}
+	return &t.Status
+}
+func (t *GetProgramDetails_Program_Tasks_Edges_Node) GetTitle() string {
+	if t == nil {
+		t = &GetProgramDetails_Program_Tasks_Edges_Node{}
+	}
+	return t.Title
+}
+
+type GetProgramDetails_Program_Tasks_Edges struct {
+	Node *GetProgramDetails_Program_Tasks_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetProgramDetails_Program_Tasks_Edges) GetNode() *GetProgramDetails_Program_Tasks_Edges_Node {
+	if t == nil {
+		t = &GetProgramDetails_Program_Tasks_Edges{}
+	}
+	return t.Node
+}
+
+type GetProgramDetails_Program_Tasks struct {
+	Edges      []*GetProgramDetails_Program_Tasks_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                    `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetProgramDetails_Program_Tasks) GetEdges() []*GetProgramDetails_Program_Tasks_Edges {
+	if t == nil {
+		t = &GetProgramDetails_Program_Tasks{}
+	}
+	return t.Edges
+}
+func (t *GetProgramDetails_Program_Tasks) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetProgramDetails_Program_Tasks{}
+	}
+	return t.TotalCount
+}
+
+type GetProgramDetails_Program_InternalPolicies_Edges_Node struct {
+	DisplayID string                `json:"displayID" graphql:"displayID"`
+	ID        string                `json:"id" graphql:"id"`
+	Name      string                `json:"name" graphql:"name"`
+	Status    *enums.DocumentStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *GetProgramDetails_Program_InternalPolicies_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetProgramDetails_Program_InternalPolicies_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetProgramDetails_Program_InternalPolicies_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetProgramDetails_Program_InternalPolicies_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetProgramDetails_Program_InternalPolicies_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetProgramDetails_Program_InternalPolicies_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetProgramDetails_Program_InternalPolicies_Edges_Node) GetStatus() *enums.DocumentStatus {
+	if t == nil {
+		t = &GetProgramDetails_Program_InternalPolicies_Edges_Node{}
+	}
+	return t.Status
+}
+
+type GetProgramDetails_Program_InternalPolicies_Edges struct {
+	Node *GetProgramDetails_Program_InternalPolicies_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetProgramDetails_Program_InternalPolicies_Edges) GetNode() *GetProgramDetails_Program_InternalPolicies_Edges_Node {
+	if t == nil {
+		t = &GetProgramDetails_Program_InternalPolicies_Edges{}
+	}
+	return t.Node
+}
+
+type GetProgramDetails_Program_InternalPolicies struct {
+	Edges      []*GetProgramDetails_Program_InternalPolicies_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                               `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetProgramDetails_Program_InternalPolicies) GetEdges() []*GetProgramDetails_Program_InternalPolicies_Edges {
+	if t == nil {
+		t = &GetProgramDetails_Program_InternalPolicies{}
+	}
+	return t.Edges
+}
+func (t *GetProgramDetails_Program_InternalPolicies) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetProgramDetails_Program_InternalPolicies{}
+	}
+	return t.TotalCount
+}
+
+type GetProgramDetails_Program_Procedures_Edges_Node struct {
+	DisplayID string                `json:"displayID" graphql:"displayID"`
+	ID        string                `json:"id" graphql:"id"`
+	Name      string                `json:"name" graphql:"name"`
+	Status    *enums.DocumentStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *GetProgramDetails_Program_Procedures_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetProgramDetails_Program_Procedures_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetProgramDetails_Program_Procedures_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetProgramDetails_Program_Procedures_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetProgramDetails_Program_Procedures_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetProgramDetails_Program_Procedures_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetProgramDetails_Program_Procedures_Edges_Node) GetStatus() *enums.DocumentStatus {
+	if t == nil {
+		t = &GetProgramDetails_Program_Procedures_Edges_Node{}
+	}
+	return t.Status
+}
+
+type GetProgramDetails_Program_Procedures_Edges struct {
+	Node *GetProgramDetails_Program_Procedures_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetProgramDetails_Program_Procedures_Edges) GetNode() *GetProgramDetails_Program_Procedures_Edges_Node {
+	if t == nil {
+		t = &GetProgramDetails_Program_Procedures_Edges{}
+	}
+	return t.Node
+}
+
+type GetProgramDetails_Program_Procedures struct {
+	Edges      []*GetProgramDetails_Program_Procedures_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                         `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetProgramDetails_Program_Procedures) GetEdges() []*GetProgramDetails_Program_Procedures_Edges {
+	if t == nil {
+		t = &GetProgramDetails_Program_Procedures{}
+	}
+	return t.Edges
+}
+func (t *GetProgramDetails_Program_Procedures) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetProgramDetails_Program_Procedures{}
+	}
+	return t.TotalCount
+}
+
+type GetProgramDetails_Program struct {
+	AuditFirm        *string                                    `json:"auditFirm,omitempty" graphql:"auditFirm"`
+	Auditor          *string                                    `json:"auditor,omitempty" graphql:"auditor"`
+	AuditorReady     bool                                       `json:"auditorReady" graphql:"auditorReady"`
+	Controls         GetProgramDetails_Program_Controls         `json:"controls" graphql:"controls"`
+	Description      *string                                    `json:"description,omitempty" graphql:"description"`
+	DisplayID        string                                     `json:"displayID" graphql:"displayID"`
+	EndDate          *time.Time                                 `json:"endDate,omitempty" graphql:"endDate"`
+	Evidence         GetProgramDetails_Program_Evidence         `json:"evidence" graphql:"evidence"`
+	FrameworkName    *string                                    `json:"frameworkName,omitempty" graphql:"frameworkName"`
+	ID               string                                     `json:"id" graphql:"id"`
+	InternalPolicies GetProgramDetails_Program_InternalPolicies `json:"internalPolicies" graphql:"internalPolicies"`
+	Name             string                                     `json:"name" graphql:"name"`
+	Procedures       GetProgramDetails_Program_Procedures       `json:"procedures" graphql:"procedures"`
+	Risks            GetProgramDetails_Program_Risks            `json:"risks" graphql:"risks"`
+	StartDate        *time.Time                                 `json:"startDate,omitempty" graphql:"startDate"`
+	Status           enums.ProgramStatus                        `json:"status" graphql:"status"`
+	Tasks            GetProgramDetails_Program_Tasks            `json:"tasks" graphql:"tasks"`
+}
+
+func (t *GetProgramDetails_Program) GetAuditFirm() *string {
+	if t == nil {
+		t = &GetProgramDetails_Program{}
+	}
+	return t.AuditFirm
+}
+func (t *GetProgramDetails_Program) GetAuditor() *string {
+	if t == nil {
+		t = &GetProgramDetails_Program{}
+	}
+	return t.Auditor
+}
+func (t *GetProgramDetails_Program) GetAuditorReady() bool {
+	if t == nil {
+		t = &GetProgramDetails_Program{}
+	}
+	return t.AuditorReady
+}
+func (t *GetProgramDetails_Program) GetControls() *GetProgramDetails_Program_Controls {
+	if t == nil {
+		t = &GetProgramDetails_Program{}
+	}
+	return &t.Controls
+}
+func (t *GetProgramDetails_Program) GetDescription() *string {
+	if t == nil {
+		t = &GetProgramDetails_Program{}
+	}
+	return t.Description
+}
+func (t *GetProgramDetails_Program) GetDisplayID() string {
+	if t == nil {
+		t = &GetProgramDetails_Program{}
+	}
+	return t.DisplayID
+}
+func (t *GetProgramDetails_Program) GetEndDate() *time.Time {
+	if t == nil {
+		t = &GetProgramDetails_Program{}
+	}
+	return t.EndDate
+}
+func (t *GetProgramDetails_Program) GetEvidence() *GetProgramDetails_Program_Evidence {
+	if t == nil {
+		t = &GetProgramDetails_Program{}
+	}
+	return &t.Evidence
+}
+func (t *GetProgramDetails_Program) GetFrameworkName() *string {
+	if t == nil {
+		t = &GetProgramDetails_Program{}
+	}
+	return t.FrameworkName
+}
+func (t *GetProgramDetails_Program) GetID() string {
+	if t == nil {
+		t = &GetProgramDetails_Program{}
+	}
+	return t.ID
+}
+func (t *GetProgramDetails_Program) GetInternalPolicies() *GetProgramDetails_Program_InternalPolicies {
+	if t == nil {
+		t = &GetProgramDetails_Program{}
+	}
+	return &t.InternalPolicies
+}
+func (t *GetProgramDetails_Program) GetName() string {
+	if t == nil {
+		t = &GetProgramDetails_Program{}
+	}
+	return t.Name
+}
+func (t *GetProgramDetails_Program) GetProcedures() *GetProgramDetails_Program_Procedures {
+	if t == nil {
+		t = &GetProgramDetails_Program{}
+	}
+	return &t.Procedures
+}
+func (t *GetProgramDetails_Program) GetRisks() *GetProgramDetails_Program_Risks {
+	if t == nil {
+		t = &GetProgramDetails_Program{}
+	}
+	return &t.Risks
+}
+func (t *GetProgramDetails_Program) GetStartDate() *time.Time {
+	if t == nil {
+		t = &GetProgramDetails_Program{}
+	}
+	return t.StartDate
+}
+func (t *GetProgramDetails_Program) GetStatus() *enums.ProgramStatus {
+	if t == nil {
+		t = &GetProgramDetails_Program{}
+	}
+	return &t.Status
+}
+func (t *GetProgramDetails_Program) GetTasks() *GetProgramDetails_Program_Tasks {
+	if t == nil {
+		t = &GetProgramDetails_Program{}
+	}
+	return &t.Tasks
+}
+
 type CreateBulkCSVProgramMembership_CreateBulkCSVProgramMembership_ProgramMemberships_User struct {
 	DisplayName string  `json:"displayName" graphql:"displayName"`
 	Email       string  `json:"email" graphql:"email"`
@@ -88168,6 +91957,416 @@ func (t *UpdateRisk_UpdateRisk) GetRisk() *UpdateRisk_UpdateRisk_Risk {
 	return &t.Risk
 }
 
+type GetRiskDetails_Risk_Stakeholder struct {
+	DisplayName string `json:"displayName" graphql:"displayName"`
+	ID          string `json:"id" graphql:"id"`
+}
+
+func (t *GetRiskDetails_Risk_Stakeholder) GetDisplayName() string {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Stakeholder{}
+	}
+	return t.DisplayName
+}
+func (t *GetRiskDetails_Risk_Stakeholder) GetID() string {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Stakeholder{}
+	}
+	return t.ID
+}
+
+type GetRiskDetails_Risk_Delegate struct {
+	DisplayName string `json:"displayName" graphql:"displayName"`
+	ID          string `json:"id" graphql:"id"`
+}
+
+func (t *GetRiskDetails_Risk_Delegate) GetDisplayName() string {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Delegate{}
+	}
+	return t.DisplayName
+}
+func (t *GetRiskDetails_Risk_Delegate) GetID() string {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Delegate{}
+	}
+	return t.ID
+}
+
+type GetRiskDetails_Risk_Controls_Edges_Node struct {
+	ID                 string  `json:"id" graphql:"id"`
+	RefCode            string  `json:"refCode" graphql:"refCode"`
+	ReferenceFramework *string `json:"referenceFramework,omitempty" graphql:"referenceFramework"`
+	Title              *string `json:"title,omitempty" graphql:"title"`
+}
+
+func (t *GetRiskDetails_Risk_Controls_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Controls_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetRiskDetails_Risk_Controls_Edges_Node) GetRefCode() string {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Controls_Edges_Node{}
+	}
+	return t.RefCode
+}
+func (t *GetRiskDetails_Risk_Controls_Edges_Node) GetReferenceFramework() *string {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Controls_Edges_Node{}
+	}
+	return t.ReferenceFramework
+}
+func (t *GetRiskDetails_Risk_Controls_Edges_Node) GetTitle() *string {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Controls_Edges_Node{}
+	}
+	return t.Title
+}
+
+type GetRiskDetails_Risk_Controls_Edges struct {
+	Node *GetRiskDetails_Risk_Controls_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetRiskDetails_Risk_Controls_Edges) GetNode() *GetRiskDetails_Risk_Controls_Edges_Node {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Controls_Edges{}
+	}
+	return t.Node
+}
+
+type GetRiskDetails_Risk_Controls struct {
+	Edges      []*GetRiskDetails_Risk_Controls_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                 `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetRiskDetails_Risk_Controls) GetEdges() []*GetRiskDetails_Risk_Controls_Edges {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Controls{}
+	}
+	return t.Edges
+}
+func (t *GetRiskDetails_Risk_Controls) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Controls{}
+	}
+	return t.TotalCount
+}
+
+type GetRiskDetails_Risk_Programs_Edges_Node struct {
+	DisplayID string              `json:"displayID" graphql:"displayID"`
+	ID        string              `json:"id" graphql:"id"`
+	Name      string              `json:"name" graphql:"name"`
+	Status    enums.ProgramStatus `json:"status" graphql:"status"`
+}
+
+func (t *GetRiskDetails_Risk_Programs_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Programs_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetRiskDetails_Risk_Programs_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Programs_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetRiskDetails_Risk_Programs_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Programs_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetRiskDetails_Risk_Programs_Edges_Node) GetStatus() *enums.ProgramStatus {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Programs_Edges_Node{}
+	}
+	return &t.Status
+}
+
+type GetRiskDetails_Risk_Programs_Edges struct {
+	Node *GetRiskDetails_Risk_Programs_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetRiskDetails_Risk_Programs_Edges) GetNode() *GetRiskDetails_Risk_Programs_Edges_Node {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Programs_Edges{}
+	}
+	return t.Node
+}
+
+type GetRiskDetails_Risk_Programs struct {
+	Edges      []*GetRiskDetails_Risk_Programs_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                 `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetRiskDetails_Risk_Programs) GetEdges() []*GetRiskDetails_Risk_Programs_Edges {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Programs{}
+	}
+	return t.Edges
+}
+func (t *GetRiskDetails_Risk_Programs) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Programs{}
+	}
+	return t.TotalCount
+}
+
+type GetRiskDetails_Risk_Tasks_Edges_Node struct {
+	DisplayID string           `json:"displayID" graphql:"displayID"`
+	Due       *models.DateTime `json:"due,omitempty" graphql:"due"`
+	ID        string           `json:"id" graphql:"id"`
+	Status    enums.TaskStatus `json:"status" graphql:"status"`
+	Title     string           `json:"title" graphql:"title"`
+}
+
+func (t *GetRiskDetails_Risk_Tasks_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Tasks_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetRiskDetails_Risk_Tasks_Edges_Node) GetDue() *models.DateTime {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Tasks_Edges_Node{}
+	}
+	return t.Due
+}
+func (t *GetRiskDetails_Risk_Tasks_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Tasks_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetRiskDetails_Risk_Tasks_Edges_Node) GetStatus() *enums.TaskStatus {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Tasks_Edges_Node{}
+	}
+	return &t.Status
+}
+func (t *GetRiskDetails_Risk_Tasks_Edges_Node) GetTitle() string {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Tasks_Edges_Node{}
+	}
+	return t.Title
+}
+
+type GetRiskDetails_Risk_Tasks_Edges struct {
+	Node *GetRiskDetails_Risk_Tasks_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetRiskDetails_Risk_Tasks_Edges) GetNode() *GetRiskDetails_Risk_Tasks_Edges_Node {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Tasks_Edges{}
+	}
+	return t.Node
+}
+
+type GetRiskDetails_Risk_Tasks struct {
+	Edges      []*GetRiskDetails_Risk_Tasks_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                              `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetRiskDetails_Risk_Tasks) GetEdges() []*GetRiskDetails_Risk_Tasks_Edges {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Tasks{}
+	}
+	return t.Edges
+}
+func (t *GetRiskDetails_Risk_Tasks) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Tasks{}
+	}
+	return t.TotalCount
+}
+
+type GetRiskDetails_Risk_Entities_Edges_Node struct {
+	DisplayName *string `json:"displayName,omitempty" graphql:"displayName"`
+	ID          string  `json:"id" graphql:"id"`
+	Name        *string `json:"name,omitempty" graphql:"name"`
+}
+
+func (t *GetRiskDetails_Risk_Entities_Edges_Node) GetDisplayName() *string {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Entities_Edges_Node{}
+	}
+	return t.DisplayName
+}
+func (t *GetRiskDetails_Risk_Entities_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Entities_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetRiskDetails_Risk_Entities_Edges_Node) GetName() *string {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Entities_Edges_Node{}
+	}
+	return t.Name
+}
+
+type GetRiskDetails_Risk_Entities_Edges struct {
+	Node *GetRiskDetails_Risk_Entities_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetRiskDetails_Risk_Entities_Edges) GetNode() *GetRiskDetails_Risk_Entities_Edges_Node {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Entities_Edges{}
+	}
+	return t.Node
+}
+
+type GetRiskDetails_Risk_Entities struct {
+	Edges      []*GetRiskDetails_Risk_Entities_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                 `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetRiskDetails_Risk_Entities) GetEdges() []*GetRiskDetails_Risk_Entities_Edges {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Entities{}
+	}
+	return t.Edges
+}
+func (t *GetRiskDetails_Risk_Entities) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetRiskDetails_Risk_Entities{}
+	}
+	return t.TotalCount
+}
+
+type GetRiskDetails_Risk struct {
+	BusinessCosts *string                          `json:"businessCosts,omitempty" graphql:"businessCosts"`
+	Controls      GetRiskDetails_Risk_Controls     `json:"controls" graphql:"controls"`
+	Delegate      *GetRiskDetails_Risk_Delegate    `json:"delegate,omitempty" graphql:"delegate"`
+	Details       *string                          `json:"details,omitempty" graphql:"details"`
+	DisplayID     string                           `json:"displayID" graphql:"displayID"`
+	Entities      GetRiskDetails_Risk_Entities     `json:"entities" graphql:"entities"`
+	ID            string                           `json:"id" graphql:"id"`
+	Impact        *enums.RiskImpact                `json:"impact,omitempty" graphql:"impact"`
+	Likelihood    *enums.RiskLikelihood            `json:"likelihood,omitempty" graphql:"likelihood"`
+	Mitigation    *string                          `json:"mitigation,omitempty" graphql:"mitigation"`
+	Name          string                           `json:"name" graphql:"name"`
+	Programs      GetRiskDetails_Risk_Programs     `json:"programs" graphql:"programs"`
+	ResidualScore *float64                         `json:"residualScore,omitempty" graphql:"residualScore"`
+	RiskDecision  *enums.RiskDecision              `json:"riskDecision,omitempty" graphql:"riskDecision"`
+	Score         *float64                         `json:"score,omitempty" graphql:"score"`
+	Stakeholder   *GetRiskDetails_Risk_Stakeholder `json:"stakeholder,omitempty" graphql:"stakeholder"`
+	Status        *enums.RiskStatus                `json:"status,omitempty" graphql:"status"`
+	Tasks         GetRiskDetails_Risk_Tasks        `json:"tasks" graphql:"tasks"`
+}
+
+func (t *GetRiskDetails_Risk) GetBusinessCosts() *string {
+	if t == nil {
+		t = &GetRiskDetails_Risk{}
+	}
+	return t.BusinessCosts
+}
+func (t *GetRiskDetails_Risk) GetControls() *GetRiskDetails_Risk_Controls {
+	if t == nil {
+		t = &GetRiskDetails_Risk{}
+	}
+	return &t.Controls
+}
+func (t *GetRiskDetails_Risk) GetDelegate() *GetRiskDetails_Risk_Delegate {
+	if t == nil {
+		t = &GetRiskDetails_Risk{}
+	}
+	return t.Delegate
+}
+func (t *GetRiskDetails_Risk) GetDetails() *string {
+	if t == nil {
+		t = &GetRiskDetails_Risk{}
+	}
+	return t.Details
+}
+func (t *GetRiskDetails_Risk) GetDisplayID() string {
+	if t == nil {
+		t = &GetRiskDetails_Risk{}
+	}
+	return t.DisplayID
+}
+func (t *GetRiskDetails_Risk) GetEntities() *GetRiskDetails_Risk_Entities {
+	if t == nil {
+		t = &GetRiskDetails_Risk{}
+	}
+	return &t.Entities
+}
+func (t *GetRiskDetails_Risk) GetID() string {
+	if t == nil {
+		t = &GetRiskDetails_Risk{}
+	}
+	return t.ID
+}
+func (t *GetRiskDetails_Risk) GetImpact() *enums.RiskImpact {
+	if t == nil {
+		t = &GetRiskDetails_Risk{}
+	}
+	return t.Impact
+}
+func (t *GetRiskDetails_Risk) GetLikelihood() *enums.RiskLikelihood {
+	if t == nil {
+		t = &GetRiskDetails_Risk{}
+	}
+	return t.Likelihood
+}
+func (t *GetRiskDetails_Risk) GetMitigation() *string {
+	if t == nil {
+		t = &GetRiskDetails_Risk{}
+	}
+	return t.Mitigation
+}
+func (t *GetRiskDetails_Risk) GetName() string {
+	if t == nil {
+		t = &GetRiskDetails_Risk{}
+	}
+	return t.Name
+}
+func (t *GetRiskDetails_Risk) GetPrograms() *GetRiskDetails_Risk_Programs {
+	if t == nil {
+		t = &GetRiskDetails_Risk{}
+	}
+	return &t.Programs
+}
+func (t *GetRiskDetails_Risk) GetResidualScore() *float64 {
+	if t == nil {
+		t = &GetRiskDetails_Risk{}
+	}
+	return t.ResidualScore
+}
+func (t *GetRiskDetails_Risk) GetRiskDecision() *enums.RiskDecision {
+	if t == nil {
+		t = &GetRiskDetails_Risk{}
+	}
+	return t.RiskDecision
+}
+func (t *GetRiskDetails_Risk) GetScore() *float64 {
+	if t == nil {
+		t = &GetRiskDetails_Risk{}
+	}
+	return t.Score
+}
+func (t *GetRiskDetails_Risk) GetStakeholder() *GetRiskDetails_Risk_Stakeholder {
+	if t == nil {
+		t = &GetRiskDetails_Risk{}
+	}
+	return t.Stakeholder
+}
+func (t *GetRiskDetails_Risk) GetStatus() *enums.RiskStatus {
+	if t == nil {
+		t = &GetRiskDetails_Risk{}
+	}
+	return t.Status
+}
+func (t *GetRiskDetails_Risk) GetTasks() *GetRiskDetails_Risk_Tasks {
+	if t == nil {
+		t = &GetRiskDetails_Risk{}
+	}
+	return &t.Tasks
+}
+
 type CreateBulkCSVScan_CreateBulkCSVScan_Scans struct {
 	AssignedTo                 *string          `json:"assignedTo,omitempty" graphql:"assignedTo"`
 	AssignedToGroupID          *string          `json:"assignedToGroupID,omitempty" graphql:"assignedToGroupID"`
@@ -93195,6 +97394,1080 @@ func (t *GlobalSearch_Search) GetVulnerabilities() *GlobalSearch_Search_Vulnerab
 		t = &GlobalSearch_Search{}
 	}
 	return t.Vulnerabilities
+}
+
+type FindRecords_Controls_PageInfo struct {
+	EndCursor   *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage bool    `json:"hasNextPage" graphql:"hasNextPage"`
+}
+
+func (t *FindRecords_Controls_PageInfo) GetEndCursor() *string {
+	if t == nil {
+		t = &FindRecords_Controls_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *FindRecords_Controls_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &FindRecords_Controls_PageInfo{}
+	}
+	return t.HasNextPage
+}
+
+type FindRecords_Controls_Edges_Node struct {
+	DisplayID          string               `json:"displayID" graphql:"displayID"`
+	ID                 string               `json:"id" graphql:"id"`
+	RefCode            string               `json:"refCode" graphql:"refCode"`
+	ReferenceFramework *string              `json:"referenceFramework,omitempty" graphql:"referenceFramework"`
+	Status             *enums.ControlStatus `json:"status,omitempty" graphql:"status"`
+	Title              *string              `json:"title,omitempty" graphql:"title"`
+}
+
+func (t *FindRecords_Controls_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &FindRecords_Controls_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *FindRecords_Controls_Edges_Node) GetID() string {
+	if t == nil {
+		t = &FindRecords_Controls_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *FindRecords_Controls_Edges_Node) GetRefCode() string {
+	if t == nil {
+		t = &FindRecords_Controls_Edges_Node{}
+	}
+	return t.RefCode
+}
+func (t *FindRecords_Controls_Edges_Node) GetReferenceFramework() *string {
+	if t == nil {
+		t = &FindRecords_Controls_Edges_Node{}
+	}
+	return t.ReferenceFramework
+}
+func (t *FindRecords_Controls_Edges_Node) GetStatus() *enums.ControlStatus {
+	if t == nil {
+		t = &FindRecords_Controls_Edges_Node{}
+	}
+	return t.Status
+}
+func (t *FindRecords_Controls_Edges_Node) GetTitle() *string {
+	if t == nil {
+		t = &FindRecords_Controls_Edges_Node{}
+	}
+	return t.Title
+}
+
+type FindRecords_Controls_Edges struct {
+	Node *FindRecords_Controls_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *FindRecords_Controls_Edges) GetNode() *FindRecords_Controls_Edges_Node {
+	if t == nil {
+		t = &FindRecords_Controls_Edges{}
+	}
+	return t.Node
+}
+
+type FindRecords_Controls struct {
+	Edges      []*FindRecords_Controls_Edges `json:"edges,omitempty" graphql:"edges"`
+	PageInfo   FindRecords_Controls_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                         `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *FindRecords_Controls) GetEdges() []*FindRecords_Controls_Edges {
+	if t == nil {
+		t = &FindRecords_Controls{}
+	}
+	return t.Edges
+}
+func (t *FindRecords_Controls) GetPageInfo() *FindRecords_Controls_PageInfo {
+	if t == nil {
+		t = &FindRecords_Controls{}
+	}
+	return &t.PageInfo
+}
+func (t *FindRecords_Controls) GetTotalCount() int64 {
+	if t == nil {
+		t = &FindRecords_Controls{}
+	}
+	return t.TotalCount
+}
+
+type FindRecords_Subcontrols_PageInfo struct {
+	EndCursor   *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage bool    `json:"hasNextPage" graphql:"hasNextPage"`
+}
+
+func (t *FindRecords_Subcontrols_PageInfo) GetEndCursor() *string {
+	if t == nil {
+		t = &FindRecords_Subcontrols_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *FindRecords_Subcontrols_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &FindRecords_Subcontrols_PageInfo{}
+	}
+	return t.HasNextPage
+}
+
+type FindRecords_Subcontrols_Edges_Node struct {
+	DisplayID          string               `json:"displayID" graphql:"displayID"`
+	ID                 string               `json:"id" graphql:"id"`
+	RefCode            string               `json:"refCode" graphql:"refCode"`
+	ReferenceFramework *string              `json:"referenceFramework,omitempty" graphql:"referenceFramework"`
+	Status             *enums.ControlStatus `json:"status,omitempty" graphql:"status"`
+	Title              *string              `json:"title,omitempty" graphql:"title"`
+}
+
+func (t *FindRecords_Subcontrols_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &FindRecords_Subcontrols_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *FindRecords_Subcontrols_Edges_Node) GetID() string {
+	if t == nil {
+		t = &FindRecords_Subcontrols_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *FindRecords_Subcontrols_Edges_Node) GetRefCode() string {
+	if t == nil {
+		t = &FindRecords_Subcontrols_Edges_Node{}
+	}
+	return t.RefCode
+}
+func (t *FindRecords_Subcontrols_Edges_Node) GetReferenceFramework() *string {
+	if t == nil {
+		t = &FindRecords_Subcontrols_Edges_Node{}
+	}
+	return t.ReferenceFramework
+}
+func (t *FindRecords_Subcontrols_Edges_Node) GetStatus() *enums.ControlStatus {
+	if t == nil {
+		t = &FindRecords_Subcontrols_Edges_Node{}
+	}
+	return t.Status
+}
+func (t *FindRecords_Subcontrols_Edges_Node) GetTitle() *string {
+	if t == nil {
+		t = &FindRecords_Subcontrols_Edges_Node{}
+	}
+	return t.Title
+}
+
+type FindRecords_Subcontrols_Edges struct {
+	Node *FindRecords_Subcontrols_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *FindRecords_Subcontrols_Edges) GetNode() *FindRecords_Subcontrols_Edges_Node {
+	if t == nil {
+		t = &FindRecords_Subcontrols_Edges{}
+	}
+	return t.Node
+}
+
+type FindRecords_Subcontrols struct {
+	Edges      []*FindRecords_Subcontrols_Edges `json:"edges,omitempty" graphql:"edges"`
+	PageInfo   FindRecords_Subcontrols_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                            `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *FindRecords_Subcontrols) GetEdges() []*FindRecords_Subcontrols_Edges {
+	if t == nil {
+		t = &FindRecords_Subcontrols{}
+	}
+	return t.Edges
+}
+func (t *FindRecords_Subcontrols) GetPageInfo() *FindRecords_Subcontrols_PageInfo {
+	if t == nil {
+		t = &FindRecords_Subcontrols{}
+	}
+	return &t.PageInfo
+}
+func (t *FindRecords_Subcontrols) GetTotalCount() int64 {
+	if t == nil {
+		t = &FindRecords_Subcontrols{}
+	}
+	return t.TotalCount
+}
+
+type FindRecords_Programs_PageInfo struct {
+	EndCursor   *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage bool    `json:"hasNextPage" graphql:"hasNextPage"`
+}
+
+func (t *FindRecords_Programs_PageInfo) GetEndCursor() *string {
+	if t == nil {
+		t = &FindRecords_Programs_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *FindRecords_Programs_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &FindRecords_Programs_PageInfo{}
+	}
+	return t.HasNextPage
+}
+
+type FindRecords_Programs_Edges_Node struct {
+	DisplayID string              `json:"displayID" graphql:"displayID"`
+	ID        string              `json:"id" graphql:"id"`
+	Name      string              `json:"name" graphql:"name"`
+	Status    enums.ProgramStatus `json:"status" graphql:"status"`
+}
+
+func (t *FindRecords_Programs_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &FindRecords_Programs_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *FindRecords_Programs_Edges_Node) GetID() string {
+	if t == nil {
+		t = &FindRecords_Programs_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *FindRecords_Programs_Edges_Node) GetName() string {
+	if t == nil {
+		t = &FindRecords_Programs_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *FindRecords_Programs_Edges_Node) GetStatus() *enums.ProgramStatus {
+	if t == nil {
+		t = &FindRecords_Programs_Edges_Node{}
+	}
+	return &t.Status
+}
+
+type FindRecords_Programs_Edges struct {
+	Node *FindRecords_Programs_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *FindRecords_Programs_Edges) GetNode() *FindRecords_Programs_Edges_Node {
+	if t == nil {
+		t = &FindRecords_Programs_Edges{}
+	}
+	return t.Node
+}
+
+type FindRecords_Programs struct {
+	Edges      []*FindRecords_Programs_Edges `json:"edges,omitempty" graphql:"edges"`
+	PageInfo   FindRecords_Programs_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                         `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *FindRecords_Programs) GetEdges() []*FindRecords_Programs_Edges {
+	if t == nil {
+		t = &FindRecords_Programs{}
+	}
+	return t.Edges
+}
+func (t *FindRecords_Programs) GetPageInfo() *FindRecords_Programs_PageInfo {
+	if t == nil {
+		t = &FindRecords_Programs{}
+	}
+	return &t.PageInfo
+}
+func (t *FindRecords_Programs) GetTotalCount() int64 {
+	if t == nil {
+		t = &FindRecords_Programs{}
+	}
+	return t.TotalCount
+}
+
+type FindRecords_Evidences_PageInfo struct {
+	EndCursor   *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage bool    `json:"hasNextPage" graphql:"hasNextPage"`
+}
+
+func (t *FindRecords_Evidences_PageInfo) GetEndCursor() *string {
+	if t == nil {
+		t = &FindRecords_Evidences_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *FindRecords_Evidences_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &FindRecords_Evidences_PageInfo{}
+	}
+	return t.HasNextPage
+}
+
+type FindRecords_Evidences_Edges_Node struct {
+	DisplayID string                `json:"displayID" graphql:"displayID"`
+	ID        string                `json:"id" graphql:"id"`
+	Name      string                `json:"name" graphql:"name"`
+	Status    *enums.EvidenceStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *FindRecords_Evidences_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &FindRecords_Evidences_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *FindRecords_Evidences_Edges_Node) GetID() string {
+	if t == nil {
+		t = &FindRecords_Evidences_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *FindRecords_Evidences_Edges_Node) GetName() string {
+	if t == nil {
+		t = &FindRecords_Evidences_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *FindRecords_Evidences_Edges_Node) GetStatus() *enums.EvidenceStatus {
+	if t == nil {
+		t = &FindRecords_Evidences_Edges_Node{}
+	}
+	return t.Status
+}
+
+type FindRecords_Evidences_Edges struct {
+	Node *FindRecords_Evidences_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *FindRecords_Evidences_Edges) GetNode() *FindRecords_Evidences_Edges_Node {
+	if t == nil {
+		t = &FindRecords_Evidences_Edges{}
+	}
+	return t.Node
+}
+
+type FindRecords_Evidences struct {
+	Edges      []*FindRecords_Evidences_Edges `json:"edges,omitempty" graphql:"edges"`
+	PageInfo   FindRecords_Evidences_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                          `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *FindRecords_Evidences) GetEdges() []*FindRecords_Evidences_Edges {
+	if t == nil {
+		t = &FindRecords_Evidences{}
+	}
+	return t.Edges
+}
+func (t *FindRecords_Evidences) GetPageInfo() *FindRecords_Evidences_PageInfo {
+	if t == nil {
+		t = &FindRecords_Evidences{}
+	}
+	return &t.PageInfo
+}
+func (t *FindRecords_Evidences) GetTotalCount() int64 {
+	if t == nil {
+		t = &FindRecords_Evidences{}
+	}
+	return t.TotalCount
+}
+
+type FindRecords_InternalPolicies_PageInfo struct {
+	EndCursor   *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage bool    `json:"hasNextPage" graphql:"hasNextPage"`
+}
+
+func (t *FindRecords_InternalPolicies_PageInfo) GetEndCursor() *string {
+	if t == nil {
+		t = &FindRecords_InternalPolicies_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *FindRecords_InternalPolicies_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &FindRecords_InternalPolicies_PageInfo{}
+	}
+	return t.HasNextPage
+}
+
+type FindRecords_InternalPolicies_Edges_Node struct {
+	DisplayID string                `json:"displayID" graphql:"displayID"`
+	ID        string                `json:"id" graphql:"id"`
+	Name      string                `json:"name" graphql:"name"`
+	Status    *enums.DocumentStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *FindRecords_InternalPolicies_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &FindRecords_InternalPolicies_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *FindRecords_InternalPolicies_Edges_Node) GetID() string {
+	if t == nil {
+		t = &FindRecords_InternalPolicies_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *FindRecords_InternalPolicies_Edges_Node) GetName() string {
+	if t == nil {
+		t = &FindRecords_InternalPolicies_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *FindRecords_InternalPolicies_Edges_Node) GetStatus() *enums.DocumentStatus {
+	if t == nil {
+		t = &FindRecords_InternalPolicies_Edges_Node{}
+	}
+	return t.Status
+}
+
+type FindRecords_InternalPolicies_Edges struct {
+	Node *FindRecords_InternalPolicies_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *FindRecords_InternalPolicies_Edges) GetNode() *FindRecords_InternalPolicies_Edges_Node {
+	if t == nil {
+		t = &FindRecords_InternalPolicies_Edges{}
+	}
+	return t.Node
+}
+
+type FindRecords_InternalPolicies struct {
+	Edges      []*FindRecords_InternalPolicies_Edges `json:"edges,omitempty" graphql:"edges"`
+	PageInfo   FindRecords_InternalPolicies_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                                 `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *FindRecords_InternalPolicies) GetEdges() []*FindRecords_InternalPolicies_Edges {
+	if t == nil {
+		t = &FindRecords_InternalPolicies{}
+	}
+	return t.Edges
+}
+func (t *FindRecords_InternalPolicies) GetPageInfo() *FindRecords_InternalPolicies_PageInfo {
+	if t == nil {
+		t = &FindRecords_InternalPolicies{}
+	}
+	return &t.PageInfo
+}
+func (t *FindRecords_InternalPolicies) GetTotalCount() int64 {
+	if t == nil {
+		t = &FindRecords_InternalPolicies{}
+	}
+	return t.TotalCount
+}
+
+type FindRecords_Procedures_PageInfo struct {
+	EndCursor   *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage bool    `json:"hasNextPage" graphql:"hasNextPage"`
+}
+
+func (t *FindRecords_Procedures_PageInfo) GetEndCursor() *string {
+	if t == nil {
+		t = &FindRecords_Procedures_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *FindRecords_Procedures_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &FindRecords_Procedures_PageInfo{}
+	}
+	return t.HasNextPage
+}
+
+type FindRecords_Procedures_Edges_Node struct {
+	DisplayID string                `json:"displayID" graphql:"displayID"`
+	ID        string                `json:"id" graphql:"id"`
+	Name      string                `json:"name" graphql:"name"`
+	Status    *enums.DocumentStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *FindRecords_Procedures_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &FindRecords_Procedures_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *FindRecords_Procedures_Edges_Node) GetID() string {
+	if t == nil {
+		t = &FindRecords_Procedures_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *FindRecords_Procedures_Edges_Node) GetName() string {
+	if t == nil {
+		t = &FindRecords_Procedures_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *FindRecords_Procedures_Edges_Node) GetStatus() *enums.DocumentStatus {
+	if t == nil {
+		t = &FindRecords_Procedures_Edges_Node{}
+	}
+	return t.Status
+}
+
+type FindRecords_Procedures_Edges struct {
+	Node *FindRecords_Procedures_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *FindRecords_Procedures_Edges) GetNode() *FindRecords_Procedures_Edges_Node {
+	if t == nil {
+		t = &FindRecords_Procedures_Edges{}
+	}
+	return t.Node
+}
+
+type FindRecords_Procedures struct {
+	Edges      []*FindRecords_Procedures_Edges `json:"edges,omitempty" graphql:"edges"`
+	PageInfo   FindRecords_Procedures_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                           `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *FindRecords_Procedures) GetEdges() []*FindRecords_Procedures_Edges {
+	if t == nil {
+		t = &FindRecords_Procedures{}
+	}
+	return t.Edges
+}
+func (t *FindRecords_Procedures) GetPageInfo() *FindRecords_Procedures_PageInfo {
+	if t == nil {
+		t = &FindRecords_Procedures{}
+	}
+	return &t.PageInfo
+}
+func (t *FindRecords_Procedures) GetTotalCount() int64 {
+	if t == nil {
+		t = &FindRecords_Procedures{}
+	}
+	return t.TotalCount
+}
+
+type FindRecords_Risks_PageInfo struct {
+	EndCursor   *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage bool    `json:"hasNextPage" graphql:"hasNextPage"`
+}
+
+func (t *FindRecords_Risks_PageInfo) GetEndCursor() *string {
+	if t == nil {
+		t = &FindRecords_Risks_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *FindRecords_Risks_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &FindRecords_Risks_PageInfo{}
+	}
+	return t.HasNextPage
+}
+
+type FindRecords_Risks_Edges_Node struct {
+	DisplayID string            `json:"displayID" graphql:"displayID"`
+	ID        string            `json:"id" graphql:"id"`
+	Name      string            `json:"name" graphql:"name"`
+	Score     *float64          `json:"score,omitempty" graphql:"score"`
+	Status    *enums.RiskStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *FindRecords_Risks_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &FindRecords_Risks_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *FindRecords_Risks_Edges_Node) GetID() string {
+	if t == nil {
+		t = &FindRecords_Risks_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *FindRecords_Risks_Edges_Node) GetName() string {
+	if t == nil {
+		t = &FindRecords_Risks_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *FindRecords_Risks_Edges_Node) GetScore() *float64 {
+	if t == nil {
+		t = &FindRecords_Risks_Edges_Node{}
+	}
+	return t.Score
+}
+func (t *FindRecords_Risks_Edges_Node) GetStatus() *enums.RiskStatus {
+	if t == nil {
+		t = &FindRecords_Risks_Edges_Node{}
+	}
+	return t.Status
+}
+
+type FindRecords_Risks_Edges struct {
+	Node *FindRecords_Risks_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *FindRecords_Risks_Edges) GetNode() *FindRecords_Risks_Edges_Node {
+	if t == nil {
+		t = &FindRecords_Risks_Edges{}
+	}
+	return t.Node
+}
+
+type FindRecords_Risks struct {
+	Edges      []*FindRecords_Risks_Edges `json:"edges,omitempty" graphql:"edges"`
+	PageInfo   FindRecords_Risks_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                      `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *FindRecords_Risks) GetEdges() []*FindRecords_Risks_Edges {
+	if t == nil {
+		t = &FindRecords_Risks{}
+	}
+	return t.Edges
+}
+func (t *FindRecords_Risks) GetPageInfo() *FindRecords_Risks_PageInfo {
+	if t == nil {
+		t = &FindRecords_Risks{}
+	}
+	return &t.PageInfo
+}
+func (t *FindRecords_Risks) GetTotalCount() int64 {
+	if t == nil {
+		t = &FindRecords_Risks{}
+	}
+	return t.TotalCount
+}
+
+type FindRecords_Tasks_PageInfo struct {
+	EndCursor   *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage bool    `json:"hasNextPage" graphql:"hasNextPage"`
+}
+
+func (t *FindRecords_Tasks_PageInfo) GetEndCursor() *string {
+	if t == nil {
+		t = &FindRecords_Tasks_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *FindRecords_Tasks_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &FindRecords_Tasks_PageInfo{}
+	}
+	return t.HasNextPage
+}
+
+type FindRecords_Tasks_Edges_Node struct {
+	DisplayID string           `json:"displayID" graphql:"displayID"`
+	ID        string           `json:"id" graphql:"id"`
+	Status    enums.TaskStatus `json:"status" graphql:"status"`
+	Title     string           `json:"title" graphql:"title"`
+}
+
+func (t *FindRecords_Tasks_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &FindRecords_Tasks_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *FindRecords_Tasks_Edges_Node) GetID() string {
+	if t == nil {
+		t = &FindRecords_Tasks_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *FindRecords_Tasks_Edges_Node) GetStatus() *enums.TaskStatus {
+	if t == nil {
+		t = &FindRecords_Tasks_Edges_Node{}
+	}
+	return &t.Status
+}
+func (t *FindRecords_Tasks_Edges_Node) GetTitle() string {
+	if t == nil {
+		t = &FindRecords_Tasks_Edges_Node{}
+	}
+	return t.Title
+}
+
+type FindRecords_Tasks_Edges struct {
+	Node *FindRecords_Tasks_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *FindRecords_Tasks_Edges) GetNode() *FindRecords_Tasks_Edges_Node {
+	if t == nil {
+		t = &FindRecords_Tasks_Edges{}
+	}
+	return t.Node
+}
+
+type FindRecords_Tasks struct {
+	Edges      []*FindRecords_Tasks_Edges `json:"edges,omitempty" graphql:"edges"`
+	PageInfo   FindRecords_Tasks_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                      `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *FindRecords_Tasks) GetEdges() []*FindRecords_Tasks_Edges {
+	if t == nil {
+		t = &FindRecords_Tasks{}
+	}
+	return t.Edges
+}
+func (t *FindRecords_Tasks) GetPageInfo() *FindRecords_Tasks_PageInfo {
+	if t == nil {
+		t = &FindRecords_Tasks{}
+	}
+	return &t.PageInfo
+}
+func (t *FindRecords_Tasks) GetTotalCount() int64 {
+	if t == nil {
+		t = &FindRecords_Tasks{}
+	}
+	return t.TotalCount
+}
+
+type FindRecords_Entities_PageInfo struct {
+	EndCursor   *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage bool    `json:"hasNextPage" graphql:"hasNextPage"`
+}
+
+func (t *FindRecords_Entities_PageInfo) GetEndCursor() *string {
+	if t == nil {
+		t = &FindRecords_Entities_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *FindRecords_Entities_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &FindRecords_Entities_PageInfo{}
+	}
+	return t.HasNextPage
+}
+
+type FindRecords_Entities_Edges_Node struct {
+	DisplayName *string             `json:"displayName,omitempty" graphql:"displayName"`
+	ID          string              `json:"id" graphql:"id"`
+	Name        *string             `json:"name,omitempty" graphql:"name"`
+	Status      *enums.EntityStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *FindRecords_Entities_Edges_Node) GetDisplayName() *string {
+	if t == nil {
+		t = &FindRecords_Entities_Edges_Node{}
+	}
+	return t.DisplayName
+}
+func (t *FindRecords_Entities_Edges_Node) GetID() string {
+	if t == nil {
+		t = &FindRecords_Entities_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *FindRecords_Entities_Edges_Node) GetName() *string {
+	if t == nil {
+		t = &FindRecords_Entities_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *FindRecords_Entities_Edges_Node) GetStatus() *enums.EntityStatus {
+	if t == nil {
+		t = &FindRecords_Entities_Edges_Node{}
+	}
+	return t.Status
+}
+
+type FindRecords_Entities_Edges struct {
+	Node *FindRecords_Entities_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *FindRecords_Entities_Edges) GetNode() *FindRecords_Entities_Edges_Node {
+	if t == nil {
+		t = &FindRecords_Entities_Edges{}
+	}
+	return t.Node
+}
+
+type FindRecords_Entities struct {
+	Edges      []*FindRecords_Entities_Edges `json:"edges,omitempty" graphql:"edges"`
+	PageInfo   FindRecords_Entities_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                         `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *FindRecords_Entities) GetEdges() []*FindRecords_Entities_Edges {
+	if t == nil {
+		t = &FindRecords_Entities{}
+	}
+	return t.Edges
+}
+func (t *FindRecords_Entities) GetPageInfo() *FindRecords_Entities_PageInfo {
+	if t == nil {
+		t = &FindRecords_Entities{}
+	}
+	return &t.PageInfo
+}
+func (t *FindRecords_Entities) GetTotalCount() int64 {
+	if t == nil {
+		t = &FindRecords_Entities{}
+	}
+	return t.TotalCount
+}
+
+type FindRecords_Assets_PageInfo struct {
+	EndCursor   *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage bool    `json:"hasNextPage" graphql:"hasNextPage"`
+}
+
+func (t *FindRecords_Assets_PageInfo) GetEndCursor() *string {
+	if t == nil {
+		t = &FindRecords_Assets_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *FindRecords_Assets_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &FindRecords_Assets_PageInfo{}
+	}
+	return t.HasNextPage
+}
+
+type FindRecords_Assets_Edges_Node struct {
+	AssetType   enums.AssetType `json:"assetType" graphql:"assetType"`
+	DisplayName *string         `json:"displayName,omitempty" graphql:"displayName"`
+	ID          string          `json:"id" graphql:"id"`
+	Name        string          `json:"name" graphql:"name"`
+}
+
+func (t *FindRecords_Assets_Edges_Node) GetAssetType() *enums.AssetType {
+	if t == nil {
+		t = &FindRecords_Assets_Edges_Node{}
+	}
+	return &t.AssetType
+}
+func (t *FindRecords_Assets_Edges_Node) GetDisplayName() *string {
+	if t == nil {
+		t = &FindRecords_Assets_Edges_Node{}
+	}
+	return t.DisplayName
+}
+func (t *FindRecords_Assets_Edges_Node) GetID() string {
+	if t == nil {
+		t = &FindRecords_Assets_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *FindRecords_Assets_Edges_Node) GetName() string {
+	if t == nil {
+		t = &FindRecords_Assets_Edges_Node{}
+	}
+	return t.Name
+}
+
+type FindRecords_Assets_Edges struct {
+	Node *FindRecords_Assets_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *FindRecords_Assets_Edges) GetNode() *FindRecords_Assets_Edges_Node {
+	if t == nil {
+		t = &FindRecords_Assets_Edges{}
+	}
+	return t.Node
+}
+
+type FindRecords_Assets struct {
+	Edges      []*FindRecords_Assets_Edges `json:"edges,omitempty" graphql:"edges"`
+	PageInfo   FindRecords_Assets_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                       `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *FindRecords_Assets) GetEdges() []*FindRecords_Assets_Edges {
+	if t == nil {
+		t = &FindRecords_Assets{}
+	}
+	return t.Edges
+}
+func (t *FindRecords_Assets) GetPageInfo() *FindRecords_Assets_PageInfo {
+	if t == nil {
+		t = &FindRecords_Assets{}
+	}
+	return &t.PageInfo
+}
+func (t *FindRecords_Assets) GetTotalCount() int64 {
+	if t == nil {
+		t = &FindRecords_Assets{}
+	}
+	return t.TotalCount
+}
+
+type FindRecords_Vulnerabilities_PageInfo struct {
+	EndCursor   *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage bool    `json:"hasNextPage" graphql:"hasNextPage"`
+}
+
+func (t *FindRecords_Vulnerabilities_PageInfo) GetEndCursor() *string {
+	if t == nil {
+		t = &FindRecords_Vulnerabilities_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *FindRecords_Vulnerabilities_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &FindRecords_Vulnerabilities_PageInfo{}
+	}
+	return t.HasNextPage
+}
+
+type FindRecords_Vulnerabilities_Edges_Node struct {
+	CveID       *string `json:"cveID,omitempty" graphql:"cveID"`
+	DisplayID   string  `json:"displayID" graphql:"displayID"`
+	DisplayName *string `json:"displayName,omitempty" graphql:"displayName"`
+	ID          string  `json:"id" graphql:"id"`
+	Severity    *string `json:"severity,omitempty" graphql:"severity"`
+}
+
+func (t *FindRecords_Vulnerabilities_Edges_Node) GetCveID() *string {
+	if t == nil {
+		t = &FindRecords_Vulnerabilities_Edges_Node{}
+	}
+	return t.CveID
+}
+func (t *FindRecords_Vulnerabilities_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &FindRecords_Vulnerabilities_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *FindRecords_Vulnerabilities_Edges_Node) GetDisplayName() *string {
+	if t == nil {
+		t = &FindRecords_Vulnerabilities_Edges_Node{}
+	}
+	return t.DisplayName
+}
+func (t *FindRecords_Vulnerabilities_Edges_Node) GetID() string {
+	if t == nil {
+		t = &FindRecords_Vulnerabilities_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *FindRecords_Vulnerabilities_Edges_Node) GetSeverity() *string {
+	if t == nil {
+		t = &FindRecords_Vulnerabilities_Edges_Node{}
+	}
+	return t.Severity
+}
+
+type FindRecords_Vulnerabilities_Edges struct {
+	Node *FindRecords_Vulnerabilities_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *FindRecords_Vulnerabilities_Edges) GetNode() *FindRecords_Vulnerabilities_Edges_Node {
+	if t == nil {
+		t = &FindRecords_Vulnerabilities_Edges{}
+	}
+	return t.Node
+}
+
+type FindRecords_Vulnerabilities struct {
+	Edges      []*FindRecords_Vulnerabilities_Edges `json:"edges,omitempty" graphql:"edges"`
+	PageInfo   FindRecords_Vulnerabilities_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                                `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *FindRecords_Vulnerabilities) GetEdges() []*FindRecords_Vulnerabilities_Edges {
+	if t == nil {
+		t = &FindRecords_Vulnerabilities{}
+	}
+	return t.Edges
+}
+func (t *FindRecords_Vulnerabilities) GetPageInfo() *FindRecords_Vulnerabilities_PageInfo {
+	if t == nil {
+		t = &FindRecords_Vulnerabilities{}
+	}
+	return &t.PageInfo
+}
+func (t *FindRecords_Vulnerabilities) GetTotalCount() int64 {
+	if t == nil {
+		t = &FindRecords_Vulnerabilities{}
+	}
+	return t.TotalCount
+}
+
+type FindRecords_Findings_PageInfo struct {
+	EndCursor   *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage bool    `json:"hasNextPage" graphql:"hasNextPage"`
+}
+
+func (t *FindRecords_Findings_PageInfo) GetEndCursor() *string {
+	if t == nil {
+		t = &FindRecords_Findings_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *FindRecords_Findings_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &FindRecords_Findings_PageInfo{}
+	}
+	return t.HasNextPage
+}
+
+type FindRecords_Findings_Edges_Node struct {
+	DisplayID   string  `json:"displayID" graphql:"displayID"`
+	DisplayName *string `json:"displayName,omitempty" graphql:"displayName"`
+	ID          string  `json:"id" graphql:"id"`
+	Severity    *string `json:"severity,omitempty" graphql:"severity"`
+}
+
+func (t *FindRecords_Findings_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &FindRecords_Findings_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *FindRecords_Findings_Edges_Node) GetDisplayName() *string {
+	if t == nil {
+		t = &FindRecords_Findings_Edges_Node{}
+	}
+	return t.DisplayName
+}
+func (t *FindRecords_Findings_Edges_Node) GetID() string {
+	if t == nil {
+		t = &FindRecords_Findings_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *FindRecords_Findings_Edges_Node) GetSeverity() *string {
+	if t == nil {
+		t = &FindRecords_Findings_Edges_Node{}
+	}
+	return t.Severity
+}
+
+type FindRecords_Findings_Edges struct {
+	Node *FindRecords_Findings_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *FindRecords_Findings_Edges) GetNode() *FindRecords_Findings_Edges_Node {
+	if t == nil {
+		t = &FindRecords_Findings_Edges{}
+	}
+	return t.Node
+}
+
+type FindRecords_Findings struct {
+	Edges      []*FindRecords_Findings_Edges `json:"edges,omitempty" graphql:"edges"`
+	PageInfo   FindRecords_Findings_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                         `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *FindRecords_Findings) GetEdges() []*FindRecords_Findings_Edges {
+	if t == nil {
+		t = &FindRecords_Findings{}
+	}
+	return t.Edges
+}
+func (t *FindRecords_Findings) GetPageInfo() *FindRecords_Findings_PageInfo {
+	if t == nil {
+		t = &FindRecords_Findings{}
+	}
+	return &t.PageInfo
+}
+func (t *FindRecords_Findings) GetTotalCount() int64 {
+	if t == nil {
+		t = &FindRecords_Findings{}
+	}
+	return t.TotalCount
 }
 
 type CreateShareLink_CreateShareLink_ShareLink_Files_Edges_Node struct {
@@ -105609,6 +110882,470 @@ func (t *UpdateTask_UpdateTask) GetTask() *UpdateTask_UpdateTask_Task {
 		t = &UpdateTask_UpdateTask{}
 	}
 	return &t.Task
+}
+
+type GetTaskDetails_Task_Assignee struct {
+	DisplayName string `json:"displayName" graphql:"displayName"`
+	Email       string `json:"email" graphql:"email"`
+	ID          string `json:"id" graphql:"id"`
+}
+
+func (t *GetTaskDetails_Task_Assignee) GetDisplayName() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_Assignee{}
+	}
+	return t.DisplayName
+}
+func (t *GetTaskDetails_Task_Assignee) GetEmail() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_Assignee{}
+	}
+	return t.Email
+}
+func (t *GetTaskDetails_Task_Assignee) GetID() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_Assignee{}
+	}
+	return t.ID
+}
+
+type GetTaskDetails_Task_Assigner struct {
+	DisplayName string `json:"displayName" graphql:"displayName"`
+	Email       string `json:"email" graphql:"email"`
+	ID          string `json:"id" graphql:"id"`
+}
+
+func (t *GetTaskDetails_Task_Assigner) GetDisplayName() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_Assigner{}
+	}
+	return t.DisplayName
+}
+func (t *GetTaskDetails_Task_Assigner) GetEmail() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_Assigner{}
+	}
+	return t.Email
+}
+func (t *GetTaskDetails_Task_Assigner) GetID() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_Assigner{}
+	}
+	return t.ID
+}
+
+type GetTaskDetails_Task_Controls_Edges_Node struct {
+	ID                 string  `json:"id" graphql:"id"`
+	RefCode            string  `json:"refCode" graphql:"refCode"`
+	ReferenceFramework *string `json:"referenceFramework,omitempty" graphql:"referenceFramework"`
+	Title              *string `json:"title,omitempty" graphql:"title"`
+}
+
+func (t *GetTaskDetails_Task_Controls_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_Controls_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetTaskDetails_Task_Controls_Edges_Node) GetRefCode() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_Controls_Edges_Node{}
+	}
+	return t.RefCode
+}
+func (t *GetTaskDetails_Task_Controls_Edges_Node) GetReferenceFramework() *string {
+	if t == nil {
+		t = &GetTaskDetails_Task_Controls_Edges_Node{}
+	}
+	return t.ReferenceFramework
+}
+func (t *GetTaskDetails_Task_Controls_Edges_Node) GetTitle() *string {
+	if t == nil {
+		t = &GetTaskDetails_Task_Controls_Edges_Node{}
+	}
+	return t.Title
+}
+
+type GetTaskDetails_Task_Controls_Edges struct {
+	Node *GetTaskDetails_Task_Controls_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetTaskDetails_Task_Controls_Edges) GetNode() *GetTaskDetails_Task_Controls_Edges_Node {
+	if t == nil {
+		t = &GetTaskDetails_Task_Controls_Edges{}
+	}
+	return t.Node
+}
+
+type GetTaskDetails_Task_Controls struct {
+	Edges      []*GetTaskDetails_Task_Controls_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                 `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetTaskDetails_Task_Controls) GetEdges() []*GetTaskDetails_Task_Controls_Edges {
+	if t == nil {
+		t = &GetTaskDetails_Task_Controls{}
+	}
+	return t.Edges
+}
+func (t *GetTaskDetails_Task_Controls) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetTaskDetails_Task_Controls{}
+	}
+	return t.TotalCount
+}
+
+type GetTaskDetails_Task_Risks_Edges_Node struct {
+	DisplayID string            `json:"displayID" graphql:"displayID"`
+	ID        string            `json:"id" graphql:"id"`
+	Name      string            `json:"name" graphql:"name"`
+	Status    *enums.RiskStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *GetTaskDetails_Task_Risks_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_Risks_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetTaskDetails_Task_Risks_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_Risks_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetTaskDetails_Task_Risks_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_Risks_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetTaskDetails_Task_Risks_Edges_Node) GetStatus() *enums.RiskStatus {
+	if t == nil {
+		t = &GetTaskDetails_Task_Risks_Edges_Node{}
+	}
+	return t.Status
+}
+
+type GetTaskDetails_Task_Risks_Edges struct {
+	Node *GetTaskDetails_Task_Risks_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetTaskDetails_Task_Risks_Edges) GetNode() *GetTaskDetails_Task_Risks_Edges_Node {
+	if t == nil {
+		t = &GetTaskDetails_Task_Risks_Edges{}
+	}
+	return t.Node
+}
+
+type GetTaskDetails_Task_Risks struct {
+	Edges      []*GetTaskDetails_Task_Risks_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                              `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetTaskDetails_Task_Risks) GetEdges() []*GetTaskDetails_Task_Risks_Edges {
+	if t == nil {
+		t = &GetTaskDetails_Task_Risks{}
+	}
+	return t.Edges
+}
+func (t *GetTaskDetails_Task_Risks) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetTaskDetails_Task_Risks{}
+	}
+	return t.TotalCount
+}
+
+type GetTaskDetails_Task_Evidence_Edges_Node struct {
+	DisplayID string                `json:"displayID" graphql:"displayID"`
+	ID        string                `json:"id" graphql:"id"`
+	Name      string                `json:"name" graphql:"name"`
+	Status    *enums.EvidenceStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *GetTaskDetails_Task_Evidence_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_Evidence_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetTaskDetails_Task_Evidence_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_Evidence_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetTaskDetails_Task_Evidence_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_Evidence_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetTaskDetails_Task_Evidence_Edges_Node) GetStatus() *enums.EvidenceStatus {
+	if t == nil {
+		t = &GetTaskDetails_Task_Evidence_Edges_Node{}
+	}
+	return t.Status
+}
+
+type GetTaskDetails_Task_Evidence_Edges struct {
+	Node *GetTaskDetails_Task_Evidence_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetTaskDetails_Task_Evidence_Edges) GetNode() *GetTaskDetails_Task_Evidence_Edges_Node {
+	if t == nil {
+		t = &GetTaskDetails_Task_Evidence_Edges{}
+	}
+	return t.Node
+}
+
+type GetTaskDetails_Task_Evidence struct {
+	Edges      []*GetTaskDetails_Task_Evidence_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                 `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetTaskDetails_Task_Evidence) GetEdges() []*GetTaskDetails_Task_Evidence_Edges {
+	if t == nil {
+		t = &GetTaskDetails_Task_Evidence{}
+	}
+	return t.Edges
+}
+func (t *GetTaskDetails_Task_Evidence) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetTaskDetails_Task_Evidence{}
+	}
+	return t.TotalCount
+}
+
+type GetTaskDetails_Task_Programs_Edges_Node struct {
+	DisplayID string              `json:"displayID" graphql:"displayID"`
+	ID        string              `json:"id" graphql:"id"`
+	Name      string              `json:"name" graphql:"name"`
+	Status    enums.ProgramStatus `json:"status" graphql:"status"`
+}
+
+func (t *GetTaskDetails_Task_Programs_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_Programs_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetTaskDetails_Task_Programs_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_Programs_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetTaskDetails_Task_Programs_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_Programs_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetTaskDetails_Task_Programs_Edges_Node) GetStatus() *enums.ProgramStatus {
+	if t == nil {
+		t = &GetTaskDetails_Task_Programs_Edges_Node{}
+	}
+	return &t.Status
+}
+
+type GetTaskDetails_Task_Programs_Edges struct {
+	Node *GetTaskDetails_Task_Programs_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetTaskDetails_Task_Programs_Edges) GetNode() *GetTaskDetails_Task_Programs_Edges_Node {
+	if t == nil {
+		t = &GetTaskDetails_Task_Programs_Edges{}
+	}
+	return t.Node
+}
+
+type GetTaskDetails_Task_Programs struct {
+	Edges      []*GetTaskDetails_Task_Programs_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                 `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetTaskDetails_Task_Programs) GetEdges() []*GetTaskDetails_Task_Programs_Edges {
+	if t == nil {
+		t = &GetTaskDetails_Task_Programs{}
+	}
+	return t.Edges
+}
+func (t *GetTaskDetails_Task_Programs) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetTaskDetails_Task_Programs{}
+	}
+	return t.TotalCount
+}
+
+type GetTaskDetails_Task_InternalPolicies_Edges_Node struct {
+	DisplayID string                `json:"displayID" graphql:"displayID"`
+	ID        string                `json:"id" graphql:"id"`
+	Name      string                `json:"name" graphql:"name"`
+	Status    *enums.DocumentStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *GetTaskDetails_Task_InternalPolicies_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_InternalPolicies_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetTaskDetails_Task_InternalPolicies_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_InternalPolicies_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetTaskDetails_Task_InternalPolicies_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetTaskDetails_Task_InternalPolicies_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetTaskDetails_Task_InternalPolicies_Edges_Node) GetStatus() *enums.DocumentStatus {
+	if t == nil {
+		t = &GetTaskDetails_Task_InternalPolicies_Edges_Node{}
+	}
+	return t.Status
+}
+
+type GetTaskDetails_Task_InternalPolicies_Edges struct {
+	Node *GetTaskDetails_Task_InternalPolicies_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetTaskDetails_Task_InternalPolicies_Edges) GetNode() *GetTaskDetails_Task_InternalPolicies_Edges_Node {
+	if t == nil {
+		t = &GetTaskDetails_Task_InternalPolicies_Edges{}
+	}
+	return t.Node
+}
+
+type GetTaskDetails_Task_InternalPolicies struct {
+	Edges      []*GetTaskDetails_Task_InternalPolicies_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                         `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetTaskDetails_Task_InternalPolicies) GetEdges() []*GetTaskDetails_Task_InternalPolicies_Edges {
+	if t == nil {
+		t = &GetTaskDetails_Task_InternalPolicies{}
+	}
+	return t.Edges
+}
+func (t *GetTaskDetails_Task_InternalPolicies) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetTaskDetails_Task_InternalPolicies{}
+	}
+	return t.TotalCount
+}
+
+type GetTaskDetails_Task struct {
+	Assignee         *GetTaskDetails_Task_Assignee        `json:"assignee,omitempty" graphql:"assignee"`
+	Assigner         *GetTaskDetails_Task_Assigner        `json:"assigner,omitempty" graphql:"assigner"`
+	Completed        *models.DateTime                     `json:"completed,omitempty" graphql:"completed"`
+	Controls         GetTaskDetails_Task_Controls         `json:"controls" graphql:"controls"`
+	Details          *string                              `json:"details,omitempty" graphql:"details"`
+	DisplayID        string                               `json:"displayID" graphql:"displayID"`
+	Due              *models.DateTime                     `json:"due,omitempty" graphql:"due"`
+	Evidence         GetTaskDetails_Task_Evidence         `json:"evidence" graphql:"evidence"`
+	ID               string                               `json:"id" graphql:"id"`
+	InternalPolicies GetTaskDetails_Task_InternalPolicies `json:"internalPolicies" graphql:"internalPolicies"`
+	Priority         int64                                `json:"priority" graphql:"priority"`
+	Programs         GetTaskDetails_Task_Programs         `json:"programs" graphql:"programs"`
+	Risks            GetTaskDetails_Task_Risks            `json:"risks" graphql:"risks"`
+	Status           enums.TaskStatus                     `json:"status" graphql:"status"`
+	Title            string                               `json:"title" graphql:"title"`
+}
+
+func (t *GetTaskDetails_Task) GetAssignee() *GetTaskDetails_Task_Assignee {
+	if t == nil {
+		t = &GetTaskDetails_Task{}
+	}
+	return t.Assignee
+}
+func (t *GetTaskDetails_Task) GetAssigner() *GetTaskDetails_Task_Assigner {
+	if t == nil {
+		t = &GetTaskDetails_Task{}
+	}
+	return t.Assigner
+}
+func (t *GetTaskDetails_Task) GetCompleted() *models.DateTime {
+	if t == nil {
+		t = &GetTaskDetails_Task{}
+	}
+	return t.Completed
+}
+func (t *GetTaskDetails_Task) GetControls() *GetTaskDetails_Task_Controls {
+	if t == nil {
+		t = &GetTaskDetails_Task{}
+	}
+	return &t.Controls
+}
+func (t *GetTaskDetails_Task) GetDetails() *string {
+	if t == nil {
+		t = &GetTaskDetails_Task{}
+	}
+	return t.Details
+}
+func (t *GetTaskDetails_Task) GetDisplayID() string {
+	if t == nil {
+		t = &GetTaskDetails_Task{}
+	}
+	return t.DisplayID
+}
+func (t *GetTaskDetails_Task) GetDue() *models.DateTime {
+	if t == nil {
+		t = &GetTaskDetails_Task{}
+	}
+	return t.Due
+}
+func (t *GetTaskDetails_Task) GetEvidence() *GetTaskDetails_Task_Evidence {
+	if t == nil {
+		t = &GetTaskDetails_Task{}
+	}
+	return &t.Evidence
+}
+func (t *GetTaskDetails_Task) GetID() string {
+	if t == nil {
+		t = &GetTaskDetails_Task{}
+	}
+	return t.ID
+}
+func (t *GetTaskDetails_Task) GetInternalPolicies() *GetTaskDetails_Task_InternalPolicies {
+	if t == nil {
+		t = &GetTaskDetails_Task{}
+	}
+	return &t.InternalPolicies
+}
+func (t *GetTaskDetails_Task) GetPriority() int64 {
+	if t == nil {
+		t = &GetTaskDetails_Task{}
+	}
+	return t.Priority
+}
+func (t *GetTaskDetails_Task) GetPrograms() *GetTaskDetails_Task_Programs {
+	if t == nil {
+		t = &GetTaskDetails_Task{}
+	}
+	return &t.Programs
+}
+func (t *GetTaskDetails_Task) GetRisks() *GetTaskDetails_Task_Risks {
+	if t == nil {
+		t = &GetTaskDetails_Task{}
+	}
+	return &t.Risks
+}
+func (t *GetTaskDetails_Task) GetStatus() *enums.TaskStatus {
+	if t == nil {
+		t = &GetTaskDetails_Task{}
+	}
+	return &t.Status
+}
+func (t *GetTaskDetails_Task) GetTitle() string {
+	if t == nil {
+		t = &GetTaskDetails_Task{}
+	}
+	return t.Title
 }
 
 type CreateBulkCSVTemplate_CreateBulkCSVTemplate_Templates struct {
@@ -126486,6 +132223,773 @@ func (t *UpdateVulnerability_UpdateVulnerability) GetVulnerability() *UpdateVuln
 	return &t.Vulnerability
 }
 
+type GetVulnerabilityDetails_Vulnerability_Assets_Edges_Node struct {
+	AssetType   enums.AssetType `json:"assetType" graphql:"assetType"`
+	DisplayName *string         `json:"displayName,omitempty" graphql:"displayName"`
+	ID          string          `json:"id" graphql:"id"`
+	Name        string          `json:"name" graphql:"name"`
+}
+
+func (t *GetVulnerabilityDetails_Vulnerability_Assets_Edges_Node) GetAssetType() *enums.AssetType {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Assets_Edges_Node{}
+	}
+	return &t.AssetType
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Assets_Edges_Node) GetDisplayName() *string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Assets_Edges_Node{}
+	}
+	return t.DisplayName
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Assets_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Assets_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Assets_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Assets_Edges_Node{}
+	}
+	return t.Name
+}
+
+type GetVulnerabilityDetails_Vulnerability_Assets_Edges struct {
+	Node *GetVulnerabilityDetails_Vulnerability_Assets_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetVulnerabilityDetails_Vulnerability_Assets_Edges) GetNode() *GetVulnerabilityDetails_Vulnerability_Assets_Edges_Node {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Assets_Edges{}
+	}
+	return t.Node
+}
+
+type GetVulnerabilityDetails_Vulnerability_Assets struct {
+	Edges      []*GetVulnerabilityDetails_Vulnerability_Assets_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                                 `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetVulnerabilityDetails_Vulnerability_Assets) GetEdges() []*GetVulnerabilityDetails_Vulnerability_Assets_Edges {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Assets{}
+	}
+	return t.Edges
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Assets) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Assets{}
+	}
+	return t.TotalCount
+}
+
+type GetVulnerabilityDetails_Vulnerability_Entities_Edges_Node struct {
+	DisplayName *string `json:"displayName,omitempty" graphql:"displayName"`
+	ID          string  `json:"id" graphql:"id"`
+	Name        *string `json:"name,omitempty" graphql:"name"`
+}
+
+func (t *GetVulnerabilityDetails_Vulnerability_Entities_Edges_Node) GetDisplayName() *string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Entities_Edges_Node{}
+	}
+	return t.DisplayName
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Entities_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Entities_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Entities_Edges_Node) GetName() *string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Entities_Edges_Node{}
+	}
+	return t.Name
+}
+
+type GetVulnerabilityDetails_Vulnerability_Entities_Edges struct {
+	Node *GetVulnerabilityDetails_Vulnerability_Entities_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetVulnerabilityDetails_Vulnerability_Entities_Edges) GetNode() *GetVulnerabilityDetails_Vulnerability_Entities_Edges_Node {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Entities_Edges{}
+	}
+	return t.Node
+}
+
+type GetVulnerabilityDetails_Vulnerability_Entities struct {
+	Edges      []*GetVulnerabilityDetails_Vulnerability_Entities_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                                   `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetVulnerabilityDetails_Vulnerability_Entities) GetEdges() []*GetVulnerabilityDetails_Vulnerability_Entities_Edges {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Entities{}
+	}
+	return t.Edges
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Entities) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Entities{}
+	}
+	return t.TotalCount
+}
+
+type GetVulnerabilityDetails_Vulnerability_Controls_Edges_Node struct {
+	ID                 string  `json:"id" graphql:"id"`
+	RefCode            string  `json:"refCode" graphql:"refCode"`
+	ReferenceFramework *string `json:"referenceFramework,omitempty" graphql:"referenceFramework"`
+	Title              *string `json:"title,omitempty" graphql:"title"`
+}
+
+func (t *GetVulnerabilityDetails_Vulnerability_Controls_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Controls_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Controls_Edges_Node) GetRefCode() string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Controls_Edges_Node{}
+	}
+	return t.RefCode
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Controls_Edges_Node) GetReferenceFramework() *string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Controls_Edges_Node{}
+	}
+	return t.ReferenceFramework
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Controls_Edges_Node) GetTitle() *string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Controls_Edges_Node{}
+	}
+	return t.Title
+}
+
+type GetVulnerabilityDetails_Vulnerability_Controls_Edges struct {
+	Node *GetVulnerabilityDetails_Vulnerability_Controls_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetVulnerabilityDetails_Vulnerability_Controls_Edges) GetNode() *GetVulnerabilityDetails_Vulnerability_Controls_Edges_Node {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Controls_Edges{}
+	}
+	return t.Node
+}
+
+type GetVulnerabilityDetails_Vulnerability_Controls struct {
+	Edges      []*GetVulnerabilityDetails_Vulnerability_Controls_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                                   `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetVulnerabilityDetails_Vulnerability_Controls) GetEdges() []*GetVulnerabilityDetails_Vulnerability_Controls_Edges {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Controls{}
+	}
+	return t.Edges
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Controls) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Controls{}
+	}
+	return t.TotalCount
+}
+
+type GetVulnerabilityDetails_Vulnerability_Risks_Edges_Node struct {
+	DisplayID string            `json:"displayID" graphql:"displayID"`
+	ID        string            `json:"id" graphql:"id"`
+	Name      string            `json:"name" graphql:"name"`
+	Status    *enums.RiskStatus `json:"status,omitempty" graphql:"status"`
+}
+
+func (t *GetVulnerabilityDetails_Vulnerability_Risks_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Risks_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Risks_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Risks_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Risks_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Risks_Edges_Node{}
+	}
+	return t.Name
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Risks_Edges_Node) GetStatus() *enums.RiskStatus {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Risks_Edges_Node{}
+	}
+	return t.Status
+}
+
+type GetVulnerabilityDetails_Vulnerability_Risks_Edges struct {
+	Node *GetVulnerabilityDetails_Vulnerability_Risks_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetVulnerabilityDetails_Vulnerability_Risks_Edges) GetNode() *GetVulnerabilityDetails_Vulnerability_Risks_Edges_Node {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Risks_Edges{}
+	}
+	return t.Node
+}
+
+type GetVulnerabilityDetails_Vulnerability_Risks struct {
+	Edges      []*GetVulnerabilityDetails_Vulnerability_Risks_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                                `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetVulnerabilityDetails_Vulnerability_Risks) GetEdges() []*GetVulnerabilityDetails_Vulnerability_Risks_Edges {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Risks{}
+	}
+	return t.Edges
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Risks) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Risks{}
+	}
+	return t.TotalCount
+}
+
+type GetVulnerabilityDetails_Vulnerability_Findings_Edges_Node struct {
+	DisplayID   string  `json:"displayID" graphql:"displayID"`
+	DisplayName *string `json:"displayName,omitempty" graphql:"displayName"`
+	ID          string  `json:"id" graphql:"id"`
+	Severity    *string `json:"severity,omitempty" graphql:"severity"`
+}
+
+func (t *GetVulnerabilityDetails_Vulnerability_Findings_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Findings_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Findings_Edges_Node) GetDisplayName() *string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Findings_Edges_Node{}
+	}
+	return t.DisplayName
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Findings_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Findings_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Findings_Edges_Node) GetSeverity() *string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Findings_Edges_Node{}
+	}
+	return t.Severity
+}
+
+type GetVulnerabilityDetails_Vulnerability_Findings_Edges struct {
+	Node *GetVulnerabilityDetails_Vulnerability_Findings_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetVulnerabilityDetails_Vulnerability_Findings_Edges) GetNode() *GetVulnerabilityDetails_Vulnerability_Findings_Edges_Node {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Findings_Edges{}
+	}
+	return t.Node
+}
+
+type GetVulnerabilityDetails_Vulnerability_Findings struct {
+	Edges      []*GetVulnerabilityDetails_Vulnerability_Findings_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                                   `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetVulnerabilityDetails_Vulnerability_Findings) GetEdges() []*GetVulnerabilityDetails_Vulnerability_Findings_Edges {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Findings{}
+	}
+	return t.Edges
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Findings) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Findings{}
+	}
+	return t.TotalCount
+}
+
+type GetVulnerabilityDetails_Vulnerability_Remediations_Edges_Node struct {
+	DisplayID string  `json:"displayID" graphql:"displayID"`
+	ID        string  `json:"id" graphql:"id"`
+	State     *string `json:"state,omitempty" graphql:"state"`
+	Title     *string `json:"title,omitempty" graphql:"title"`
+}
+
+func (t *GetVulnerabilityDetails_Vulnerability_Remediations_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Remediations_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Remediations_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Remediations_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Remediations_Edges_Node) GetState() *string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Remediations_Edges_Node{}
+	}
+	return t.State
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Remediations_Edges_Node) GetTitle() *string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Remediations_Edges_Node{}
+	}
+	return t.Title
+}
+
+type GetVulnerabilityDetails_Vulnerability_Remediations_Edges struct {
+	Node *GetVulnerabilityDetails_Vulnerability_Remediations_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetVulnerabilityDetails_Vulnerability_Remediations_Edges) GetNode() *GetVulnerabilityDetails_Vulnerability_Remediations_Edges_Node {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Remediations_Edges{}
+	}
+	return t.Node
+}
+
+type GetVulnerabilityDetails_Vulnerability_Remediations struct {
+	Edges      []*GetVulnerabilityDetails_Vulnerability_Remediations_Edges `json:"edges,omitempty" graphql:"edges"`
+	TotalCount int64                                                       `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetVulnerabilityDetails_Vulnerability_Remediations) GetEdges() []*GetVulnerabilityDetails_Vulnerability_Remediations_Edges {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Remediations{}
+	}
+	return t.Edges
+}
+func (t *GetVulnerabilityDetails_Vulnerability_Remediations) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability_Remediations{}
+	}
+	return t.TotalCount
+}
+
+type GetVulnerabilityDetails_Vulnerability struct {
+	Assets              GetVulnerabilityDetails_Vulnerability_Assets       `json:"assets" graphql:"assets"`
+	Controls            GetVulnerabilityDetails_Vulnerability_Controls     `json:"controls" graphql:"controls"`
+	CveID               *string                                            `json:"cveID,omitempty" graphql:"cveID"`
+	Description         *string                                            `json:"description,omitempty" graphql:"description"`
+	DiscoveredAt        *models.DateTime                                   `json:"discoveredAt,omitempty" graphql:"discoveredAt"`
+	DisplayID           string                                             `json:"displayID" graphql:"displayID"`
+	DisplayName         *string                                            `json:"displayName,omitempty" graphql:"displayName"`
+	Entities            GetVulnerabilityDetails_Vulnerability_Entities     `json:"entities" graphql:"entities"`
+	ExternalURI         *string                                            `json:"externalURI,omitempty" graphql:"externalURI"`
+	Findings            GetVulnerabilityDetails_Vulnerability_Findings     `json:"findings" graphql:"findings"`
+	FirstPatchedVersion *string                                            `json:"firstPatchedVersion,omitempty" graphql:"firstPatchedVersion"`
+	FixAvailable        *bool                                              `json:"fixAvailable,omitempty" graphql:"fixAvailable"`
+	ID                  string                                             `json:"id" graphql:"id"`
+	Open                *bool                                              `json:"open,omitempty" graphql:"open"`
+	PackageName         *string                                            `json:"packageName,omitempty" graphql:"packageName"`
+	RemediationSLA      *int64                                             `json:"remediationSLA,omitempty" graphql:"remediationSLA"`
+	Remediations        GetVulnerabilityDetails_Vulnerability_Remediations `json:"remediations" graphql:"remediations"`
+	Risks               GetVulnerabilityDetails_Vulnerability_Risks        `json:"risks" graphql:"risks"`
+	Score               *float64                                           `json:"score,omitempty" graphql:"score"`
+	SecurityLevel       *enums.SecurityLevel                               `json:"securityLevel,omitempty" graphql:"securityLevel"`
+	Severity            *string                                            `json:"severity,omitempty" graphql:"severity"`
+	Summary             *string                                            `json:"summary,omitempty" graphql:"summary"`
+}
+
+func (t *GetVulnerabilityDetails_Vulnerability) GetAssets() *GetVulnerabilityDetails_Vulnerability_Assets {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return &t.Assets
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetControls() *GetVulnerabilityDetails_Vulnerability_Controls {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return &t.Controls
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetCveID() *string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return t.CveID
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetDescription() *string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return t.Description
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetDiscoveredAt() *models.DateTime {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return t.DiscoveredAt
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetDisplayID() string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return t.DisplayID
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetDisplayName() *string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return t.DisplayName
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetEntities() *GetVulnerabilityDetails_Vulnerability_Entities {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return &t.Entities
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetExternalURI() *string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return t.ExternalURI
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetFindings() *GetVulnerabilityDetails_Vulnerability_Findings {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return &t.Findings
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetFirstPatchedVersion() *string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return t.FirstPatchedVersion
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetFixAvailable() *bool {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return t.FixAvailable
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetID() string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return t.ID
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetOpen() *bool {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return t.Open
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetPackageName() *string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return t.PackageName
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetRemediationSLA() *int64 {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return t.RemediationSLA
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetRemediations() *GetVulnerabilityDetails_Vulnerability_Remediations {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return &t.Remediations
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetRisks() *GetVulnerabilityDetails_Vulnerability_Risks {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return &t.Risks
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetScore() *float64 {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return t.Score
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetSecurityLevel() *enums.SecurityLevel {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return t.SecurityLevel
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetSeverity() *string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return t.Severity
+}
+func (t *GetVulnerabilityDetails_Vulnerability) GetSummary() *string {
+	if t == nil {
+		t = &GetVulnerabilityDetails_Vulnerability{}
+	}
+	return t.Summary
+}
+
+type GetVulnerabilitiesWithRelations_Vulnerabilities_PageInfo struct {
+	EndCursor       *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage     bool    `json:"hasNextPage" graphql:"hasNextPage"`
+	HasPreviousPage bool    `json:"hasPreviousPage" graphql:"hasPreviousPage"`
+	StartCursor     *string `json:"startCursor,omitempty" graphql:"startCursor"`
+}
+
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_PageInfo) GetEndCursor() *string {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_PageInfo{}
+	}
+	return t.HasNextPage
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_PageInfo) GetHasPreviousPage() bool {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_PageInfo{}
+	}
+	return t.HasPreviousPage
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_PageInfo) GetStartCursor() *string {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_PageInfo{}
+	}
+	return t.StartCursor
+}
+
+type GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets_Edges_Node struct {
+	AssetType   enums.AssetType `json:"assetType" graphql:"assetType"`
+	DisplayName *string         `json:"displayName,omitempty" graphql:"displayName"`
+	ID          string          `json:"id" graphql:"id"`
+	Name        string          `json:"name" graphql:"name"`
+}
+
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets_Edges_Node) GetAssetType() *enums.AssetType {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets_Edges_Node{}
+	}
+	return &t.AssetType
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets_Edges_Node) GetDisplayName() *string {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets_Edges_Node{}
+	}
+	return t.DisplayName
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets_Edges_Node) GetName() string {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets_Edges_Node{}
+	}
+	return t.Name
+}
+
+type GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets_Edges struct {
+	Node *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets_Edges) GetNode() *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets_Edges_Node {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets_Edges{}
+	}
+	return t.Node
+}
+
+type GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets struct {
+	Edges []*GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets_Edges `json:"edges,omitempty" graphql:"edges"`
+}
+
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets) GetEdges() []*GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets_Edges {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets{}
+	}
+	return t.Edges
+}
+
+type GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Entities_Edges_Node struct {
+	DisplayName *string `json:"displayName,omitempty" graphql:"displayName"`
+	ID          string  `json:"id" graphql:"id"`
+	Name        *string `json:"name,omitempty" graphql:"name"`
+}
+
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Entities_Edges_Node) GetDisplayName() *string {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Entities_Edges_Node{}
+	}
+	return t.DisplayName
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Entities_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Entities_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Entities_Edges_Node) GetName() *string {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Entities_Edges_Node{}
+	}
+	return t.Name
+}
+
+type GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Entities_Edges struct {
+	Node *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Entities_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Entities_Edges) GetNode() *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Entities_Edges_Node {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Entities_Edges{}
+	}
+	return t.Node
+}
+
+type GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Entities struct {
+	Edges []*GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Entities_Edges `json:"edges,omitempty" graphql:"edges"`
+}
+
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Entities) GetEdges() []*GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Entities_Edges {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Entities{}
+	}
+	return t.Edges
+}
+
+type GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node struct {
+	Assets         GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets   `json:"assets" graphql:"assets"`
+	CveID          *string                                                             `json:"cveID,omitempty" graphql:"cveID"`
+	DiscoveredAt   *models.DateTime                                                    `json:"discoveredAt,omitempty" graphql:"discoveredAt"`
+	DisplayID      string                                                              `json:"displayID" graphql:"displayID"`
+	DisplayName    *string                                                             `json:"displayName,omitempty" graphql:"displayName"`
+	Entities       GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Entities `json:"entities" graphql:"entities"`
+	ExternalURI    *string                                                             `json:"externalURI,omitempty" graphql:"externalURI"`
+	ID             string                                                              `json:"id" graphql:"id"`
+	RemediationSLA *int64                                                              `json:"remediationSLA,omitempty" graphql:"remediationSLA"`
+	SecurityLevel  *enums.SecurityLevel                                                `json:"securityLevel,omitempty" graphql:"securityLevel"`
+	Severity       *string                                                             `json:"severity,omitempty" graphql:"severity"`
+}
+
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node) GetAssets() *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Assets {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node{}
+	}
+	return &t.Assets
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node) GetCveID() *string {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node{}
+	}
+	return t.CveID
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node) GetDiscoveredAt() *models.DateTime {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node{}
+	}
+	return t.DiscoveredAt
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node) GetDisplayName() *string {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node{}
+	}
+	return t.DisplayName
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node) GetEntities() *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node_Entities {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node{}
+	}
+	return &t.Entities
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node) GetExternalURI() *string {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node{}
+	}
+	return t.ExternalURI
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node) GetRemediationSLA() *int64 {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node{}
+	}
+	return t.RemediationSLA
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node) GetSecurityLevel() *enums.SecurityLevel {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node{}
+	}
+	return t.SecurityLevel
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node) GetSeverity() *string {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node{}
+	}
+	return t.Severity
+}
+
+type GetVulnerabilitiesWithRelations_Vulnerabilities_Edges struct {
+	Node *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges) GetNode() *GetVulnerabilitiesWithRelations_Vulnerabilities_Edges_Node {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities_Edges{}
+	}
+	return t.Node
+}
+
+type GetVulnerabilitiesWithRelations_Vulnerabilities struct {
+	Edges      []*GetVulnerabilitiesWithRelations_Vulnerabilities_Edges `json:"edges,omitempty" graphql:"edges"`
+	PageInfo   GetVulnerabilitiesWithRelations_Vulnerabilities_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                                                    `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities) GetEdges() []*GetVulnerabilitiesWithRelations_Vulnerabilities_Edges {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities{}
+	}
+	return t.Edges
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities) GetPageInfo() *GetVulnerabilitiesWithRelations_Vulnerabilities_PageInfo {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities{}
+	}
+	return &t.PageInfo
+}
+func (t *GetVulnerabilitiesWithRelations_Vulnerabilities) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations_Vulnerabilities{}
+	}
+	return t.TotalCount
+}
+
 type DeleteWebauthn_DeleteWebauthn struct {
 	DeletedID string `json:"deletedID" graphql:"deletedID"`
 }
@@ -132621,6 +139125,28 @@ func (t *GetControlSubcategoriesWithFramework) GetControlSubcategoriesByFramewor
 	return t.ControlSubcategoriesByFramework
 }
 
+type GetControlDetails struct {
+	Control GetControlDetails_Control `json:"control" graphql:"control"`
+}
+
+func (t *GetControlDetails) GetControl() *GetControlDetails_Control {
+	if t == nil {
+		t = &GetControlDetails{}
+	}
+	return &t.Control
+}
+
+type GetControlReports struct {
+	ControlReports GetControlReports_ControlReports `json:"controlReports" graphql:"controlReports"`
+}
+
+func (t *GetControlReports) GetControlReports() *GetControlReports_ControlReports {
+	if t == nil {
+		t = &GetControlReports{}
+	}
+	return &t.ControlReports
+}
+
 type CreateBulkControlImplementation struct {
 	CreateBulkControlImplementation CreateBulkControlImplementation_CreateBulkControlImplementation `json:"createBulkControlImplementation" graphql:"createBulkControlImplementation"`
 }
@@ -133677,6 +140203,57 @@ func (t *UpdateEntity) GetUpdateEntity() *UpdateEntity_UpdateEntity {
 	return &t.UpdateEntity
 }
 
+type GetEntitiesCatalog struct {
+	EntitiesCatalog GetEntitiesCatalog_EntitiesCatalog `json:"entitiesCatalog" graphql:"entitiesCatalog"`
+}
+
+func (t *GetEntitiesCatalog) GetEntitiesCatalog() *GetEntitiesCatalog_EntitiesCatalog {
+	if t == nil {
+		t = &GetEntitiesCatalog{}
+	}
+	return &t.EntitiesCatalog
+}
+
+type GetEntityDetails struct {
+	Entity GetEntityDetails_Entity `json:"entity" graphql:"entity"`
+}
+
+func (t *GetEntityDetails) GetEntity() *GetEntityDetails_Entity {
+	if t == nil {
+		t = &GetEntityDetails{}
+	}
+	return &t.Entity
+}
+
+type GetVendorScoringContext struct {
+	Entity               GetVendorScoringContext_Entity               `json:"entity" graphql:"entity"`
+	VendorScoringConfigs GetVendorScoringContext_VendorScoringConfigs `json:"vendorScoringConfigs" graphql:"vendorScoringConfigs"`
+}
+
+func (t *GetVendorScoringContext) GetEntity() *GetVendorScoringContext_Entity {
+	if t == nil {
+		t = &GetVendorScoringContext{}
+	}
+	return &t.Entity
+}
+func (t *GetVendorScoringContext) GetVendorScoringConfigs() *GetVendorScoringContext_VendorScoringConfigs {
+	if t == nil {
+		t = &GetVendorScoringContext{}
+	}
+	return &t.VendorScoringConfigs
+}
+
+type AdoptEntity struct {
+	AdoptEntity AdoptEntity_AdoptEntity `json:"adoptEntity" graphql:"adoptEntity"`
+}
+
+func (t *AdoptEntity) GetAdoptEntity() *AdoptEntity_AdoptEntity {
+	if t == nil {
+		t = &AdoptEntity{}
+	}
+	return &t.AdoptEntity
+}
+
 type CreateBulkCSVEntityType struct {
 	CreateBulkCSVEntityType CreateBulkCSVEntityType_CreateBulkCSVEntityType `json:"createBulkCSVEntityType" graphql:"createBulkCSVEntityType"`
 }
@@ -133917,6 +140494,28 @@ func (t *UpdateEvidence) GetUpdateEvidence() *UpdateEvidence_UpdateEvidence {
 		t = &UpdateEvidence{}
 	}
 	return &t.UpdateEvidence
+}
+
+type GetEvidenceDetails struct {
+	Evidence GetEvidenceDetails_Evidence `json:"evidence" graphql:"evidence"`
+}
+
+func (t *GetEvidenceDetails) GetEvidence() *GetEvidenceDetails_Evidence {
+	if t == nil {
+		t = &GetEvidenceDetails{}
+	}
+	return &t.Evidence
+}
+
+type GetEvidencesWithControls struct {
+	Evidences GetEvidencesWithControls_Evidences `json:"evidences" graphql:"evidences"`
+}
+
+func (t *GetEvidencesWithControls) GetEvidences() *GetEvidencesWithControls_Evidences {
+	if t == nil {
+		t = &GetEvidencesWithControls{}
+	}
+	return &t.Evidences
 }
 
 type CreateExport struct {
@@ -134799,6 +141398,17 @@ func (t *UpdateInternalPolicyWithFile) GetUpdateInternalPolicy() *UpdateInternal
 	return &t.UpdateInternalPolicy
 }
 
+type GetInternalPolicyDetails struct {
+	InternalPolicy GetInternalPolicyDetails_InternalPolicy `json:"internalPolicy" graphql:"internalPolicy"`
+}
+
+func (t *GetInternalPolicyDetails) GetInternalPolicy() *GetInternalPolicyDetails_InternalPolicy {
+	if t == nil {
+		t = &GetInternalPolicyDetails{}
+	}
+	return &t.InternalPolicy
+}
+
 type CreateBulkCSVInvite struct {
 	CreateBulkCSVInvite CreateBulkCSVInvite_CreateBulkCSVInvite `json:"createBulkCSVInvite" graphql:"createBulkCSVInvite"`
 }
@@ -135558,6 +142168,66 @@ func (t *UpdateOrganizationBrandingSetting) GetUpdateOrganizationBrandingSetting
 	return &t.UpdateOrganizationBrandingSetting
 }
 
+type GetOrganizationProfile struct {
+	Organizations    GetOrganizationProfile_Organizations    `json:"organizations" graphql:"organizations"`
+	Programs         GetOrganizationProfile_Programs         `json:"programs" graphql:"programs"`
+	Controls         GetOrganizationProfile_Controls         `json:"controls" graphql:"controls"`
+	Evidences        GetOrganizationProfile_Evidences        `json:"evidences" graphql:"evidences"`
+	Risks            GetOrganizationProfile_Risks            `json:"risks" graphql:"risks"`
+	InternalPolicies GetOrganizationProfile_InternalPolicies `json:"internalPolicies" graphql:"internalPolicies"`
+	Entities         GetOrganizationProfile_Entities         `json:"entities" graphql:"entities"`
+	OrgMemberships   GetOrganizationProfile_OrgMemberships   `json:"orgMemberships" graphql:"orgMemberships"`
+}
+
+func (t *GetOrganizationProfile) GetOrganizations() *GetOrganizationProfile_Organizations {
+	if t == nil {
+		t = &GetOrganizationProfile{}
+	}
+	return &t.Organizations
+}
+func (t *GetOrganizationProfile) GetPrograms() *GetOrganizationProfile_Programs {
+	if t == nil {
+		t = &GetOrganizationProfile{}
+	}
+	return &t.Programs
+}
+func (t *GetOrganizationProfile) GetControls() *GetOrganizationProfile_Controls {
+	if t == nil {
+		t = &GetOrganizationProfile{}
+	}
+	return &t.Controls
+}
+func (t *GetOrganizationProfile) GetEvidences() *GetOrganizationProfile_Evidences {
+	if t == nil {
+		t = &GetOrganizationProfile{}
+	}
+	return &t.Evidences
+}
+func (t *GetOrganizationProfile) GetRisks() *GetOrganizationProfile_Risks {
+	if t == nil {
+		t = &GetOrganizationProfile{}
+	}
+	return &t.Risks
+}
+func (t *GetOrganizationProfile) GetInternalPolicies() *GetOrganizationProfile_InternalPolicies {
+	if t == nil {
+		t = &GetOrganizationProfile{}
+	}
+	return &t.InternalPolicies
+}
+func (t *GetOrganizationProfile) GetEntities() *GetOrganizationProfile_Entities {
+	if t == nil {
+		t = &GetOrganizationProfile{}
+	}
+	return &t.Entities
+}
+func (t *GetOrganizationProfile) GetOrgMemberships() *GetOrganizationProfile_OrgMemberships {
+	if t == nil {
+		t = &GetOrganizationProfile{}
+	}
+	return &t.OrgMemberships
+}
+
 type CreateOrganizationSetting struct {
 	CreateOrganizationSetting CreateOrganizationSetting_CreateOrganizationSetting `json:"createOrganizationSetting" graphql:"createOrganizationSetting"`
 }
@@ -135721,6 +142391,17 @@ func (t *UpdateOrgMembership) GetUpdateOrgMembership() *UpdateOrgMembership_Upda
 		t = &UpdateOrgMembership{}
 	}
 	return &t.UpdateOrgMembership
+}
+
+type GetOrgMembershipsWithUser struct {
+	OrgMemberships GetOrgMembershipsWithUser_OrgMemberships `json:"orgMemberships" graphql:"orgMemberships"`
+}
+
+func (t *GetOrgMembershipsWithUser) GetOrgMemberships() *GetOrgMembershipsWithUser_OrgMemberships {
+	if t == nil {
+		t = &GetOrgMembershipsWithUser{}
+	}
+	return &t.OrgMemberships
 }
 
 type GetAllOrgSubscriptions struct {
@@ -136174,6 +142855,17 @@ func (t *UpdateUserRoleInProgram) GetUpdateProgramMembership() *UpdateUserRoleIn
 	return &t.UpdateProgramMembership
 }
 
+type GetProgramDetails struct {
+	Program GetProgramDetails_Program `json:"program" graphql:"program"`
+}
+
+func (t *GetProgramDetails) GetProgram() *GetProgramDetails_Program {
+	if t == nil {
+		t = &GetProgramDetails{}
+	}
+	return &t.Program
+}
+
 type CreateBulkCSVProgramMembership struct {
 	CreateBulkCSVProgramMembership CreateBulkCSVProgramMembership_CreateBulkCSVProgramMembership `json:"createBulkCSVProgramMembership" graphql:"createBulkCSVProgramMembership"`
 }
@@ -136592,6 +143284,17 @@ func (t *UpdateRisk) GetUpdateRisk() *UpdateRisk_UpdateRisk {
 	return &t.UpdateRisk
 }
 
+type GetRiskDetails struct {
+	Risk GetRiskDetails_Risk `json:"risk" graphql:"risk"`
+}
+
+func (t *GetRiskDetails) GetRisk() *GetRiskDetails_Risk {
+	if t == nil {
+		t = &GetRiskDetails{}
+	}
+	return &t.Risk
+}
+
 type CreateBulkCSVScan struct {
 	CreateBulkCSVScan CreateBulkCSVScan_CreateBulkCSVScan `json:"createBulkCSVScan" graphql:"createBulkCSVScan"`
 }
@@ -136689,6 +143392,94 @@ func (t *GlobalSearch) GetSearch() *GlobalSearch_Search {
 		t = &GlobalSearch{}
 	}
 	return t.Search
+}
+
+type FindRecords struct {
+	Controls         FindRecords_Controls         `json:"controls" graphql:"controls"`
+	Subcontrols      FindRecords_Subcontrols      `json:"subcontrols" graphql:"subcontrols"`
+	Programs         FindRecords_Programs         `json:"programs" graphql:"programs"`
+	Evidences        FindRecords_Evidences        `json:"evidences" graphql:"evidences"`
+	InternalPolicies FindRecords_InternalPolicies `json:"internalPolicies" graphql:"internalPolicies"`
+	Procedures       FindRecords_Procedures       `json:"procedures" graphql:"procedures"`
+	Risks            FindRecords_Risks            `json:"risks" graphql:"risks"`
+	Tasks            FindRecords_Tasks            `json:"tasks" graphql:"tasks"`
+	Entities         FindRecords_Entities         `json:"entities" graphql:"entities"`
+	Assets           FindRecords_Assets           `json:"assets" graphql:"assets"`
+	Vulnerabilities  FindRecords_Vulnerabilities  `json:"vulnerabilities" graphql:"vulnerabilities"`
+	Findings         FindRecords_Findings         `json:"findings" graphql:"findings"`
+}
+
+func (t *FindRecords) GetControls() *FindRecords_Controls {
+	if t == nil {
+		t = &FindRecords{}
+	}
+	return &t.Controls
+}
+func (t *FindRecords) GetSubcontrols() *FindRecords_Subcontrols {
+	if t == nil {
+		t = &FindRecords{}
+	}
+	return &t.Subcontrols
+}
+func (t *FindRecords) GetPrograms() *FindRecords_Programs {
+	if t == nil {
+		t = &FindRecords{}
+	}
+	return &t.Programs
+}
+func (t *FindRecords) GetEvidences() *FindRecords_Evidences {
+	if t == nil {
+		t = &FindRecords{}
+	}
+	return &t.Evidences
+}
+func (t *FindRecords) GetInternalPolicies() *FindRecords_InternalPolicies {
+	if t == nil {
+		t = &FindRecords{}
+	}
+	return &t.InternalPolicies
+}
+func (t *FindRecords) GetProcedures() *FindRecords_Procedures {
+	if t == nil {
+		t = &FindRecords{}
+	}
+	return &t.Procedures
+}
+func (t *FindRecords) GetRisks() *FindRecords_Risks {
+	if t == nil {
+		t = &FindRecords{}
+	}
+	return &t.Risks
+}
+func (t *FindRecords) GetTasks() *FindRecords_Tasks {
+	if t == nil {
+		t = &FindRecords{}
+	}
+	return &t.Tasks
+}
+func (t *FindRecords) GetEntities() *FindRecords_Entities {
+	if t == nil {
+		t = &FindRecords{}
+	}
+	return &t.Entities
+}
+func (t *FindRecords) GetAssets() *FindRecords_Assets {
+	if t == nil {
+		t = &FindRecords{}
+	}
+	return &t.Assets
+}
+func (t *FindRecords) GetVulnerabilities() *FindRecords_Vulnerabilities {
+	if t == nil {
+		t = &FindRecords{}
+	}
+	return &t.Vulnerabilities
+}
+func (t *FindRecords) GetFindings() *FindRecords_Findings {
+	if t == nil {
+		t = &FindRecords{}
+	}
+	return &t.Findings
 }
 
 type CreateShareLink struct {
@@ -137525,6 +144316,17 @@ func (t *UpdateTask) GetUpdateTask() *UpdateTask_UpdateTask {
 		t = &UpdateTask{}
 	}
 	return &t.UpdateTask
+}
+
+type GetTaskDetails struct {
+	Task GetTaskDetails_Task `json:"task" graphql:"task"`
+}
+
+func (t *GetTaskDetails) GetTask() *GetTaskDetails_Task {
+	if t == nil {
+		t = &GetTaskDetails{}
+	}
+	return &t.Task
 }
 
 type CreateBulkCSVTemplate struct {
@@ -138944,6 +145746,28 @@ func (t *UpdateVulnerability) GetUpdateVulnerability() *UpdateVulnerability_Upda
 		t = &UpdateVulnerability{}
 	}
 	return &t.UpdateVulnerability
+}
+
+type GetVulnerabilityDetails struct {
+	Vulnerability GetVulnerabilityDetails_Vulnerability `json:"vulnerability" graphql:"vulnerability"`
+}
+
+func (t *GetVulnerabilityDetails) GetVulnerability() *GetVulnerabilityDetails_Vulnerability {
+	if t == nil {
+		t = &GetVulnerabilityDetails{}
+	}
+	return &t.Vulnerability
+}
+
+type GetVulnerabilitiesWithRelations struct {
+	Vulnerabilities GetVulnerabilitiesWithRelations_Vulnerabilities `json:"vulnerabilities" graphql:"vulnerabilities"`
+}
+
+func (t *GetVulnerabilitiesWithRelations) GetVulnerabilities() *GetVulnerabilitiesWithRelations_Vulnerabilities {
+	if t == nil {
+		t = &GetVulnerabilitiesWithRelations{}
+	}
+	return &t.Vulnerabilities
 }
 
 type DeleteWebauthn struct {
@@ -144303,6 +151127,222 @@ func (c *Client) GetControlSubcategoriesWithFramework(ctx context.Context, where
 	return &res, nil
 }
 
+const GetControlDetailsDocument = `query GetControlDetails ($controlId: ID!, $first: Int) {
+	control(id: $controlId) {
+		id
+		displayID
+		refCode
+		title
+		status
+		referenceFramework
+		category
+		subcategory
+		source
+		description
+		implementationGuidance
+		controlOwner {
+			id
+			displayName
+		}
+		delegate {
+			id
+			displayName
+		}
+		evidence(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					name
+					status
+					renewalDate
+				}
+			}
+		}
+		internalPolicies(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					name
+					status
+				}
+			}
+		}
+		procedures(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					name
+					status
+				}
+			}
+		}
+		risks(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					name
+					status
+					score
+				}
+			}
+		}
+		tasks(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					title
+					status
+					due
+				}
+			}
+		}
+		programs(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					name
+					status
+				}
+			}
+		}
+		subcontrols(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					refCode
+					title
+					status
+				}
+			}
+		}
+		controlImplementations(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					status
+					verified
+					implementationDate
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) GetControlDetails(ctx context.Context, controlID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetControlDetails, error) {
+	vars := map[string]any{
+		"controlId": controlID,
+		"first":     first,
+	}
+
+	var res GetControlDetails
+	if err := c.Client.Post(ctx, "GetControlDetails", GetControlDetailsDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const GetControlReportsDocument = `query GetControlReports ($first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: ControlWhereInput, $orderBy: [ControlReportOrder!]) {
+	controlReports(first: $first, last: $last, after: $after, before: $before, where: $where, orderBy: $orderBy) {
+		totalCount
+		pageInfo {
+			startCursor
+			endCursor
+			hasPreviousPage
+			hasNextPage
+		}
+		edges {
+			node {
+				id
+				parentControlID
+				refCode
+				description
+				title
+				status
+				referenceFramework
+				category
+				subcategory
+				controlOwner {
+					id
+					displayName
+				}
+				evidenceStatus {
+					totalCount
+					inheritedCount
+					approvedCount
+					worstStatus
+					countByStatus {
+						status
+						totalCount
+					}
+				}
+				linkedPolicies {
+					totalCount
+					internalPolicies {
+						id
+						name
+						status
+						inheritedFromIDs
+					}
+				}
+				relatedControls {
+					id
+					refCode
+					title
+					status
+					referenceFramework
+					category
+					subcategory
+					isSubcontrol
+					parentControlID
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) GetControlReports(ctx context.Context, first *int64, last *int64, after *string, before *string, where *ControlWhereInput, orderBy []*ControlReportOrder, interceptors ...clientv2.RequestInterceptor) (*GetControlReports, error) {
+	vars := map[string]any{
+		"first":   first,
+		"last":    last,
+		"after":   after,
+		"before":  before,
+		"where":   where,
+		"orderBy": orderBy,
+	}
+
+	var res GetControlReports
+	if err := c.Client.Post(ctx, "GetControlReports", GetControlReportsDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
 const CreateBulkControlImplementationDocument = `mutation CreateBulkControlImplementation ($input: [CreateControlImplementationInput!]) {
 	createBulkControlImplementation(input: $input) {
 		controlImplementations {
@@ -149238,6 +156278,220 @@ func (c *Client) UpdateEntity(ctx context.Context, updateEntityID string, input 
 	return &res, nil
 }
 
+const GetEntitiesCatalogDocument = `query GetEntitiesCatalog ($first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: EntityWhereInput, $orderBy: [EntityOrder!]) {
+	entitiesCatalog(first: $first, last: $last, after: $after, before: $before, where: $where, orderBy: $orderBy) {
+		totalCount
+		pageInfo {
+			startCursor
+			endCursor
+			hasPreviousPage
+			hasNextPage
+		}
+		edges {
+			node {
+				catalogKey
+				description
+				displayName
+				domains
+				hasSoc2
+				id
+				logoRemoteURL
+				name
+				providedServices
+				statusPageURL
+				tags
+			}
+		}
+	}
+}
+`
+
+func (c *Client) GetEntitiesCatalog(ctx context.Context, first *int64, last *int64, after *string, before *string, where *EntityWhereInput, orderBy []*EntityOrder, interceptors ...clientv2.RequestInterceptor) (*GetEntitiesCatalog, error) {
+	vars := map[string]any{
+		"first":   first,
+		"last":    last,
+		"after":   after,
+		"before":  before,
+		"where":   where,
+		"orderBy": orderBy,
+	}
+
+	var res GetEntitiesCatalog
+	if err := c.Client.Post(ctx, "GetEntitiesCatalog", GetEntitiesCatalogDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const GetEntityDetailsDocument = `query GetEntityDetails ($entityId: ID!, $first: Int) {
+	entity(id: $entityId) {
+		id
+		name
+		displayName
+		status
+		description
+		domains
+		hasSoc2
+		soc2PeriodEnd
+		tier
+		riskRating
+		riskScore
+		approvedForUse
+		providedServices
+		nextReviewAt
+		contractRenewalAt
+		assets(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					name
+					displayName
+					assetType
+				}
+			}
+		}
+		reviews(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					title
+					state
+					reviewedAt
+				}
+			}
+		}
+		contacts(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					fullName
+					email
+					title
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) GetEntityDetails(ctx context.Context, entityID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetEntityDetails, error) {
+	vars := map[string]any{
+		"entityId": entityID,
+		"first":    first,
+	}
+
+	var res GetEntityDetails
+	if err := c.Client.Post(ctx, "GetEntityDetails", GetEntityDetailsDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const GetVendorScoringContextDocument = `query GetVendorScoringContext ($entityId: ID!, $scoresFirst: Int) {
+	entity(id: $entityId) {
+		id
+		name
+		displayName
+		hasSoc2
+		soc2PeriodEnd
+		riskRating
+		riskScore
+		riskScoreCoverage
+		tier
+		reviewFrequency
+		nextReviewAt
+		lastReviewedAt
+		vendorRiskScores(first: $scoresFirst) {
+			edges {
+				node {
+					id
+					questionKey
+					answer
+					score
+				}
+			}
+		}
+	}
+	vendorScoringConfigs(first: 1) {
+		edges {
+			node {
+				id
+				scoringMode
+				questions
+				riskThresholds
+			}
+		}
+	}
+}
+`
+
+func (c *Client) GetVendorScoringContext(ctx context.Context, entityID string, scoresFirst *int64, interceptors ...clientv2.RequestInterceptor) (*GetVendorScoringContext, error) {
+	vars := map[string]any{
+		"entityId":    entityID,
+		"scoresFirst": scoresFirst,
+	}
+
+	var res GetVendorScoringContext
+	if err := c.Client.Post(ctx, "GetVendorScoringContext", GetVendorScoringContextDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const AdoptEntityDocument = `mutation AdoptEntity ($catalogID: ID!, $input: CreateEntityInput) {
+	adoptEntity(catalogID: $catalogID, input: $input) {
+		entity {
+			catalogID
+			catalogKey
+			description
+			displayName
+			domains
+			hasSoc2
+			id
+			name
+			providedServices
+			status
+		}
+	}
+}
+`
+
+func (c *Client) AdoptEntity(ctx context.Context, catalogID string, input *CreateEntityInput, interceptors ...clientv2.RequestInterceptor) (*AdoptEntity, error) {
+	vars := map[string]any{
+		"catalogID": catalogID,
+		"input":     input,
+	}
+
+	var res AdoptEntity
+	if err := c.Client.Post(ctx, "AdoptEntity", AdoptEntityDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
 const CreateBulkCSVEntityTypeDocument = `mutation CreateBulkCSVEntityType ($input: Upload!) {
 	createBulkCSVEntityType(input: $input) {
 		entityTypes {
@@ -150164,6 +157418,151 @@ func (c *Client) UpdateEvidence(ctx context.Context, updateEvidenceID string, in
 
 	var res UpdateEvidence
 	if err := c.Client.Post(ctx, "UpdateEvidence", UpdateEvidenceDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const GetEvidenceDetailsDocument = `query GetEvidenceDetails ($evidenceId: ID!, $first: Int) {
+	evidence(id: $evidenceId) {
+		id
+		displayID
+		name
+		status
+		description
+		collectionProcedure
+		url
+		source
+		isAutomated
+		creationDate
+		renewalDate
+		controls(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					refCode
+					title
+					referenceFramework
+				}
+			}
+		}
+		subcontrols(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					refCode
+					title
+					referenceFramework
+				}
+			}
+		}
+		programs(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					name
+					status
+				}
+			}
+		}
+		tasks(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					title
+					status
+					due
+				}
+			}
+		}
+		files(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					providedFileName
+					providedFileExtension
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) GetEvidenceDetails(ctx context.Context, evidenceID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetEvidenceDetails, error) {
+	vars := map[string]any{
+		"evidenceId": evidenceID,
+		"first":      first,
+	}
+
+	var res GetEvidenceDetails
+	if err := c.Client.Post(ctx, "GetEvidenceDetails", GetEvidenceDetailsDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const GetEvidencesWithControlsDocument = `query GetEvidencesWithControls ($first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: EvidenceWhereInput, $orderBy: [EvidenceOrder!]) {
+	evidences(first: $first, last: $last, after: $after, before: $before, where: $where, orderBy: $orderBy) {
+		totalCount
+		pageInfo {
+			startCursor
+			endCursor
+			hasPreviousPage
+			hasNextPage
+		}
+		edges {
+			node {
+				id
+				displayID
+				name
+				status
+				renewalDate
+				isAutomated
+				source
+				controls {
+					edges {
+						node {
+							id
+							refCode
+							referenceFramework
+						}
+					}
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) GetEvidencesWithControls(ctx context.Context, first *int64, last *int64, after *string, before *string, where *EvidenceWhereInput, orderBy []*EvidenceOrder, interceptors ...clientv2.RequestInterceptor) (*GetEvidencesWithControls, error) {
+	vars := map[string]any{
+		"first":   first,
+		"last":    last,
+		"after":   after,
+		"before":  before,
+		"where":   where,
+		"orderBy": orderBy,
+	}
+
+	var res GetEvidencesWithControls
+	if err := c.Client.Post(ctx, "GetEvidencesWithControls", GetEvidencesWithControlsDocument, &res, vars, interceptors...); err != nil {
 		if c.Client.ParseDataWhenErrors {
 			return &res, err
 		}
@@ -154441,6 +161840,103 @@ func (c *Client) UpdateInternalPolicyWithFile(ctx context.Context, updateInterna
 	return &res, nil
 }
 
+const GetInternalPolicyDetailsDocument = `query GetInternalPolicyDetails ($internalPolicyId: ID!, $first: Int) {
+	internalPolicy(id: $internalPolicyId) {
+		id
+		displayID
+		name
+		status
+		summary
+		details
+		reviewDue
+		approvalRequired
+		approver {
+			id
+			displayName
+		}
+		delegate {
+			id
+			displayName
+		}
+		controls(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					refCode
+					title
+					referenceFramework
+				}
+			}
+		}
+		procedures(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					name
+					status
+				}
+			}
+		}
+		risks(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					name
+					status
+					score
+				}
+			}
+		}
+		programs(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					name
+					status
+				}
+			}
+		}
+		tasks(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					title
+					status
+					due
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) GetInternalPolicyDetails(ctx context.Context, internalPolicyID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetInternalPolicyDetails, error) {
+	vars := map[string]any{
+		"internalPolicyId": internalPolicyID,
+		"first":            first,
+	}
+
+	var res GetInternalPolicyDetails
+	if err := c.Client.Post(ctx, "GetInternalPolicyDetails", GetInternalPolicyDetailsDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
 const CreateBulkCSVInviteDocument = `mutation CreateBulkCSVInvite ($input: Upload!) {
 	createBulkCSVInvite(input: $input) {
 		invites {
@@ -157659,6 +165155,79 @@ func (c *Client) UpdateOrganizationBrandingSetting(ctx context.Context, updateOr
 	return &res, nil
 }
 
+const GetOrganizationProfileDocument = `query GetOrganizationProfile ($programsFirst: Int) {
+	organizations(first: 2) {
+		edges {
+			node {
+				id
+				name
+				displayName
+				description
+				createdAt
+				tags
+				setting {
+					domains
+					allowedEmailDomains
+					geoLocation
+					identityProvider
+					identityProviderLoginEnforced
+					multifactorAuthEnforced
+					allowSupportAccess
+				}
+			}
+		}
+	}
+	programs(first: $programsFirst) {
+		totalCount
+		edges {
+			node {
+				id
+				name
+				status
+				frameworkName
+				startDate
+				endDate
+			}
+		}
+	}
+	controls {
+		totalCount
+	}
+	evidences {
+		totalCount
+	}
+	risks {
+		totalCount
+	}
+	internalPolicies {
+		totalCount
+	}
+	entities {
+		totalCount
+	}
+	orgMemberships {
+		totalCount
+	}
+}
+`
+
+func (c *Client) GetOrganizationProfile(ctx context.Context, programsFirst *int64, interceptors ...clientv2.RequestInterceptor) (*GetOrganizationProfile, error) {
+	vars := map[string]any{
+		"programsFirst": programsFirst,
+	}
+
+	var res GetOrganizationProfile
+	if err := c.Client.Post(ctx, "GetOrganizationProfile", GetOrganizationProfileDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
 const CreateOrganizationSettingDocument = `mutation CreateOrganizationSetting ($input: CreateOrganizationSettingInput!) {
 	createOrganizationSetting(input: $input) {
 		organizationSetting {
@@ -158294,6 +165863,54 @@ func (c *Client) UpdateOrgMembership(ctx context.Context, updateOrgMembershipID 
 
 	var res UpdateOrgMembership
 	if err := c.Client.Post(ctx, "UpdateOrgMembership", UpdateOrgMembershipDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const GetOrgMembershipsWithUserDocument = `query GetOrgMembershipsWithUser ($first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: OrgMembershipWhereInput, $orderBy: [OrgMembershipOrder!]) {
+	orgMemberships(first: $first, last: $last, after: $after, before: $before, where: $where, orderBy: $orderBy) {
+		totalCount
+		pageInfo {
+			startCursor
+			endCursor
+			hasPreviousPage
+			hasNextPage
+		}
+		edges {
+			node {
+				id
+				role
+				user {
+					id
+					displayName
+					firstName
+					lastName
+					email
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) GetOrgMembershipsWithUser(ctx context.Context, first *int64, last *int64, after *string, before *string, where *OrgMembershipWhereInput, orderBy []*OrgMembershipOrder, interceptors ...clientv2.RequestInterceptor) (*GetOrgMembershipsWithUser, error) {
+	vars := map[string]any{
+		"first":   first,
+		"last":    last,
+		"after":   after,
+		"before":  before,
+		"where":   where,
+		"orderBy": orderBy,
+	}
+
+	var res GetOrgMembershipsWithUser
+	if err := c.Client.Post(ctx, "GetOrgMembershipsWithUser", GetOrgMembershipsWithUserDocument, &res, vars, interceptors...); err != nil {
 		if c.Client.ParseDataWhenErrors {
 			return &res, err
 		}
@@ -160670,6 +168287,110 @@ func (c *Client) UpdateUserRoleInProgram(ctx context.Context, updateProgramMembe
 	return &res, nil
 }
 
+const GetProgramDetailsDocument = `query GetProgramDetails ($programId: ID!, $first: Int) {
+	program(id: $programId) {
+		id
+		displayID
+		name
+		status
+		description
+		frameworkName
+		startDate
+		endDate
+		auditFirm
+		auditor
+		auditorReady
+		controls(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					refCode
+					title
+					status
+				}
+			}
+		}
+		evidence(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					name
+					status
+					renewalDate
+				}
+			}
+		}
+		risks(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					name
+					status
+					score
+				}
+			}
+		}
+		tasks(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					title
+					status
+					due
+				}
+			}
+		}
+		internalPolicies(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					name
+					status
+				}
+			}
+		}
+		procedures(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					name
+					status
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) GetProgramDetails(ctx context.Context, programID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetProgramDetails, error) {
+	vars := map[string]any{
+		"programId": programID,
+		"first":     first,
+	}
+
+	var res GetProgramDetails
+	if err := c.Client.Post(ctx, "GetProgramDetails", GetProgramDetailsDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
 const CreateBulkCSVProgramMembershipDocument = `mutation CreateBulkCSVProgramMembership ($input: Upload!) {
 	createBulkCSVProgramMembership(input: $input) {
 		programMemberships {
@@ -162842,6 +170563,94 @@ func (c *Client) UpdateRisk(ctx context.Context, updateRiskID string, input Upda
 	return &res, nil
 }
 
+const GetRiskDetailsDocument = `query GetRiskDetails ($riskId: ID!, $first: Int) {
+	risk(id: $riskId) {
+		id
+		displayID
+		name
+		status
+		details
+		mitigation
+		businessCosts
+		impact
+		likelihood
+		score
+		residualScore
+		riskDecision
+		stakeholder {
+			id
+			displayName
+		}
+		delegate {
+			id
+			displayName
+		}
+		controls(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					refCode
+					title
+					referenceFramework
+				}
+			}
+		}
+		programs(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					name
+					status
+				}
+			}
+		}
+		tasks(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					title
+					status
+					due
+				}
+			}
+		}
+		entities(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					name
+					displayName
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) GetRiskDetails(ctx context.Context, riskID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetRiskDetails, error) {
+	vars := map[string]any{
+		"riskId": riskID,
+		"first":  first,
+	}
+
+	var res GetRiskDetails
+	if err := c.Client.Post(ctx, "GetRiskDetails", GetRiskDetailsDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
 const CreateBulkCSVScanDocument = `mutation CreateBulkCSVScan ($input: Upload!) {
 	createBulkCSVScan(input: $input) {
 		scans {
@@ -163818,6 +171627,227 @@ func (c *Client) GlobalSearch(ctx context.Context, query string, interceptors ..
 
 	var res GlobalSearch
 	if err := c.Client.Post(ctx, "GlobalSearch", GlobalSearchDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const FindRecordsDocument = `query FindRecords ($q: String!, $first: Int!, $after: Cursor, $controls: Boolean!, $subcontrols: Boolean!, $programs: Boolean!, $evidence: Boolean!, $policies: Boolean!, $procedures: Boolean!, $risks: Boolean!, $tasks: Boolean!, $vendors: Boolean!, $assets: Boolean!, $vulnerabilities: Boolean!, $findings: Boolean!) {
+	controls(first: $first, after: $after, where: {ownerIDNotNil:true,or:[{refCodeContainsFold:$q},{titleContainsFold:$q},{displayIDContainsFold:$q}]}) @include(if: $controls) {
+		totalCount
+		pageInfo {
+			hasNextPage
+			endCursor
+		}
+		edges {
+			node {
+				id
+				displayID
+				refCode
+				title
+				status
+				referenceFramework
+			}
+		}
+	}
+	subcontrols(first: $first, after: $after, where: {ownerIDNotNil:true,or:[{refCodeContainsFold:$q},{titleContainsFold:$q},{displayIDContainsFold:$q}]}) @include(if: $subcontrols) {
+		totalCount
+		pageInfo {
+			hasNextPage
+			endCursor
+		}
+		edges {
+			node {
+				id
+				displayID
+				refCode
+				title
+				status
+				referenceFramework
+			}
+		}
+	}
+	programs(first: $first, after: $after, where: {or:[{nameContainsFold:$q},{displayIDContainsFold:$q}]}) @include(if: $programs) {
+		totalCount
+		pageInfo {
+			hasNextPage
+			endCursor
+		}
+		edges {
+			node {
+				id
+				displayID
+				name
+				status
+			}
+		}
+	}
+	evidences(first: $first, after: $after, where: {or:[{nameContainsFold:$q},{displayIDContainsFold:$q}]}) @include(if: $evidence) {
+		totalCount
+		pageInfo {
+			hasNextPage
+			endCursor
+		}
+		edges {
+			node {
+				id
+				displayID
+				name
+				status
+			}
+		}
+	}
+	internalPolicies(first: $first, after: $after, where: {or:[{nameContainsFold:$q},{displayIDContainsFold:$q}]}) @include(if: $policies) {
+		totalCount
+		pageInfo {
+			hasNextPage
+			endCursor
+		}
+		edges {
+			node {
+				id
+				displayID
+				name
+				status
+			}
+		}
+	}
+	procedures(first: $first, after: $after, where: {or:[{nameContainsFold:$q},{displayIDContainsFold:$q}]}) @include(if: $procedures) {
+		totalCount
+		pageInfo {
+			hasNextPage
+			endCursor
+		}
+		edges {
+			node {
+				id
+				displayID
+				name
+				status
+			}
+		}
+	}
+	risks(first: $first, after: $after, where: {or:[{nameContainsFold:$q},{displayIDContainsFold:$q}]}) @include(if: $risks) {
+		totalCount
+		pageInfo {
+			hasNextPage
+			endCursor
+		}
+		edges {
+			node {
+				id
+				displayID
+				name
+				status
+				score
+			}
+		}
+	}
+	tasks(first: $first, after: $after, where: {or:[{titleContainsFold:$q},{displayIDContainsFold:$q}]}) @include(if: $tasks) {
+		totalCount
+		pageInfo {
+			hasNextPage
+			endCursor
+		}
+		edges {
+			node {
+				id
+				displayID
+				title
+				status
+			}
+		}
+	}
+	entities(first: $first, after: $after, where: {ownerIDNotNil:true,or:[{nameContainsFold:$q},{displayNameContainsFold:$q}]}) @include(if: $vendors) {
+		totalCount
+		pageInfo {
+			hasNextPage
+			endCursor
+		}
+		edges {
+			node {
+				id
+				name
+				displayName
+				status
+			}
+		}
+	}
+	assets(first: $first, after: $after, where: {or:[{nameContainsFold:$q},{displayNameContainsFold:$q}]}) @include(if: $assets) {
+		totalCount
+		pageInfo {
+			hasNextPage
+			endCursor
+		}
+		edges {
+			node {
+				id
+				name
+				displayName
+				assetType
+			}
+		}
+	}
+	vulnerabilities(first: $first, after: $after, where: {or:[{displayNameContainsFold:$q},{displayIDContainsFold:$q},{cveIDContainsFold:$q}]}) @include(if: $vulnerabilities) {
+		totalCount
+		pageInfo {
+			hasNextPage
+			endCursor
+		}
+		edges {
+			node {
+				id
+				displayID
+				displayName
+				severity
+				cveID
+			}
+		}
+	}
+	findings(first: $first, after: $after, where: {or:[{displayNameContainsFold:$q},{displayIDContainsFold:$q}]}) @include(if: $findings) {
+		totalCount
+		pageInfo {
+			hasNextPage
+			endCursor
+		}
+		edges {
+			node {
+				id
+				displayID
+				displayName
+				severity
+			}
+		}
+	}
+}
+`
+
+func (c *Client) FindRecords(ctx context.Context, q string, first int64, after *string, controls bool, subcontrols bool, programs bool, evidence bool, policies bool, procedures bool, risks bool, tasks bool, vendors bool, assets bool, vulnerabilities bool, findings bool, interceptors ...clientv2.RequestInterceptor) (*FindRecords, error) {
+	vars := map[string]any{
+		"q":               q,
+		"first":           first,
+		"after":           after,
+		"controls":        controls,
+		"subcontrols":     subcontrols,
+		"programs":        programs,
+		"evidence":        evidence,
+		"policies":        policies,
+		"procedures":      procedures,
+		"risks":           risks,
+		"tasks":           tasks,
+		"vendors":         vendors,
+		"assets":          assets,
+		"vulnerabilities": vulnerabilities,
+		"findings":        findings,
+	}
+
+	var res FindRecords
+	if err := c.Client.Post(ctx, "FindRecords", FindRecordsDocument, &res, vars, interceptors...); err != nil {
 		if c.Client.ParseDataWhenErrors {
 			return &res, err
 		}
@@ -167445,6 +175475,103 @@ func (c *Client) UpdateTask(ctx context.Context, updateTaskID string, input Upda
 
 	var res UpdateTask
 	if err := c.Client.Post(ctx, "UpdateTask", UpdateTaskDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const GetTaskDetailsDocument = `query GetTaskDetails ($taskId: ID!, $first: Int) {
+	task(id: $taskId) {
+		id
+		displayID
+		title
+		status
+		details
+		due
+		completed
+		priority
+		assignee {
+			id
+			displayName
+			email
+		}
+		assigner {
+			id
+			displayName
+			email
+		}
+		controls(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					refCode
+					title
+					referenceFramework
+				}
+			}
+		}
+		risks(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					name
+					status
+				}
+			}
+		}
+		evidence(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					name
+					status
+				}
+			}
+		}
+		programs(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					name
+					status
+				}
+			}
+		}
+		internalPolicies(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					name
+					status
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) GetTaskDetails(ctx context.Context, taskID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetTaskDetails, error) {
+	vars := map[string]any{
+		"taskId": taskID,
+		"first":  first,
+	}
+
+	var res GetTaskDetails
+	if err := c.Client.Post(ctx, "GetTaskDetails", GetTaskDetailsDocument, &res, vars, interceptors...); err != nil {
 		if c.Client.ParseDataWhenErrors {
 			return &res, err
 		}
@@ -173606,6 +181733,178 @@ func (c *Client) UpdateVulnerability(ctx context.Context, updateVulnerabilityID 
 	return &res, nil
 }
 
+const GetVulnerabilityDetailsDocument = `query GetVulnerabilityDetails ($vulnerabilityId: ID!, $first: Int) {
+	vulnerability(id: $vulnerabilityId) {
+		id
+		displayID
+		displayName
+		cveID
+		severity
+		securityLevel
+		score
+		summary
+		description
+		discoveredAt
+		remediationSLA
+		open
+		fixAvailable
+		firstPatchedVersion
+		packageName
+		externalURI
+		assets(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					name
+					displayName
+					assetType
+				}
+			}
+		}
+		entities(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					name
+					displayName
+				}
+			}
+		}
+		controls(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					refCode
+					title
+					referenceFramework
+				}
+			}
+		}
+		risks(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					name
+					status
+				}
+			}
+		}
+		findings(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					displayName
+					severity
+				}
+			}
+		}
+		remediations(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					displayID
+					title
+					state
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) GetVulnerabilityDetails(ctx context.Context, vulnerabilityID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetVulnerabilityDetails, error) {
+	vars := map[string]any{
+		"vulnerabilityId": vulnerabilityID,
+		"first":           first,
+	}
+
+	var res GetVulnerabilityDetails
+	if err := c.Client.Post(ctx, "GetVulnerabilityDetails", GetVulnerabilityDetailsDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const GetVulnerabilitiesWithRelationsDocument = `query GetVulnerabilitiesWithRelations ($first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: VulnerabilityWhereInput, $orderBy: [VulnerabilityOrder!]) {
+	vulnerabilities(first: $first, last: $last, after: $after, before: $before, where: $where, orderBy: $orderBy) {
+		totalCount
+		pageInfo {
+			startCursor
+			endCursor
+			hasPreviousPage
+			hasNextPage
+		}
+		edges {
+			node {
+				id
+				displayID
+				displayName
+				cveID
+				severity
+				securityLevel
+				discoveredAt
+				remediationSLA
+				externalURI
+				assets {
+					edges {
+						node {
+							id
+							name
+							displayName
+							assetType
+						}
+					}
+				}
+				entities {
+					edges {
+						node {
+							id
+							name
+							displayName
+						}
+					}
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) GetVulnerabilitiesWithRelations(ctx context.Context, first *int64, last *int64, after *string, before *string, where *VulnerabilityWhereInput, orderBy []*VulnerabilityOrder, interceptors ...clientv2.RequestInterceptor) (*GetVulnerabilitiesWithRelations, error) {
+	vars := map[string]any{
+		"first":   first,
+		"last":    last,
+		"after":   after,
+		"before":  before,
+		"where":   where,
+		"orderBy": orderBy,
+	}
+
+	var res GetVulnerabilitiesWithRelations
+	if err := c.Client.Post(ctx, "GetVulnerabilitiesWithRelations", GetVulnerabilitiesWithRelationsDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
 const DeleteWebauthnDocument = `mutation DeleteWebauthn ($deleteWebauthnId: ID!) {
 	deleteWebauthn(id: $deleteWebauthnId) {
 		deletedID
@@ -175154,6 +183453,8 @@ var DocumentOperationNames = map[string]string{
 	GetControlsGroupByCategoryDocument:           "GetControlsGroupByCategory",
 	GetControlSubcategoriesDocument:              "GetControlSubcategories",
 	GetControlSubcategoriesWithFrameworkDocument: "GetControlSubcategoriesWithFramework",
+	GetControlDetailsDocument:                    "GetControlDetails",
+	GetControlReportsDocument:                    "GetControlReports",
 	CreateBulkControlImplementationDocument:      "CreateBulkControlImplementation",
 	CreateBulkCSVControlImplementationDocument:   "CreateBulkCSVControlImplementation",
 	CreateControlImplementationDocument:          "CreateControlImplementation",
@@ -175250,6 +183551,10 @@ var DocumentOperationNames = map[string]string{
 	GetEntitiesDocument:                          "GetEntities",
 	GetEntityByIDDocument:                        "GetEntityByID",
 	UpdateEntityDocument:                         "UpdateEntity",
+	GetEntitiesCatalogDocument:                   "GetEntitiesCatalog",
+	GetEntityDetailsDocument:                     "GetEntityDetails",
+	GetVendorScoringContextDocument:              "GetVendorScoringContext",
+	AdoptEntityDocument:                          "AdoptEntity",
 	CreateBulkCSVEntityTypeDocument:              "CreateBulkCSVEntityType",
 	CreateBulkEntityTypeDocument:                 "CreateBulkEntityType",
 	CreateEntityTypeDocument:                     "CreateEntityType",
@@ -175272,6 +183577,8 @@ var DocumentOperationNames = map[string]string{
 	GetEvidenceByIDDocument:                      "GetEvidenceByID",
 	GetEvidencesDocument:                         "GetEvidences",
 	UpdateEvidenceDocument:                       "UpdateEvidence",
+	GetEvidenceDetailsDocument:                   "GetEvidenceDetails",
+	GetEvidencesWithControlsDocument:             "GetEvidencesWithControls",
 	CreateExportDocument:                         "CreateExport",
 	DeleteBulkExportDocument:                     "DeleteBulkExport",
 	DeleteExportDocument:                         "DeleteExport",
@@ -175352,6 +183659,7 @@ var DocumentOperationNames = map[string]string{
 	GetInternalPolicyByIDDocument:                "GetInternalPolicyByID",
 	UpdateInternalPolicyDocument:                 "UpdateInternalPolicy",
 	UpdateInternalPolicyWithFileDocument:         "UpdateInternalPolicyWithFile",
+	GetInternalPolicyDetailsDocument:             "GetInternalPolicyDetails",
 	CreateBulkCSVInviteDocument:                  "CreateBulkCSVInvite",
 	CreateBulkInviteDocument:                     "CreateBulkInvite",
 	CreateInviteDocument:                         "CreateInvite",
@@ -175421,6 +183729,7 @@ var DocumentOperationNames = map[string]string{
 	GetOrganizationBrandingSettingByIDDocument:   "GetOrganizationBrandingSettingByID",
 	GetOrganizationBrandingSettingsDocument:      "GetOrganizationBrandingSettings",
 	UpdateOrganizationBrandingSettingDocument:    "UpdateOrganizationBrandingSetting",
+	GetOrganizationProfileDocument:               "GetOrganizationProfile",
 	CreateOrganizationSettingDocument:            "CreateOrganizationSetting",
 	DeleteOrganizationSettingDocument:            "DeleteOrganizationSetting",
 	GetAllOrganizationSettingsDocument:           "GetAllOrganizationSettings",
@@ -175436,6 +183745,7 @@ var DocumentOperationNames = map[string]string{
 	GetOrgMembershipByIDDocument:                 "GetOrgMembershipByID",
 	GetOrgMembershipsDocument:                    "GetOrgMemberships",
 	UpdateOrgMembershipDocument:                  "UpdateOrgMembership",
+	GetOrgMembershipsWithUserDocument:            "GetOrgMembershipsWithUser",
 	GetAllOrgSubscriptionsDocument:               "GetAllOrgSubscriptions",
 	GetOrgSubscriptionByIDDocument:               "GetOrgSubscriptionByID",
 	GetOrgSubscriptionsDocument:                  "GetOrgSubscriptions",
@@ -175477,6 +183787,7 @@ var DocumentOperationNames = map[string]string{
 	GetProgramMembersByProgramIDDocument:         "GetProgramMembersByProgramID",
 	RemoveUserFromProgramDocument:                "RemoveUserFromProgram",
 	UpdateUserRoleInProgramDocument:              "UpdateUserRoleInProgram",
+	GetProgramDetailsDocument:                    "GetProgramDetails",
 	CreateBulkCSVProgramMembershipDocument:       "CreateBulkCSVProgramMembership",
 	CreateBulkProgramMembershipDocument:          "CreateBulkProgramMembership",
 	CreateProgramMembershipDocument:              "CreateProgramMembership",
@@ -175515,6 +183826,7 @@ var DocumentOperationNames = map[string]string{
 	GetRiskByIDDocument:                          "GetRiskByID",
 	GetRisksDocument:                             "GetRisks",
 	UpdateRiskDocument:                           "UpdateRisk",
+	GetRiskDetailsDocument:                       "GetRiskDetails",
 	CreateBulkCSVScanDocument:                    "CreateBulkCSVScan",
 	CreateBulkScanDocument:                       "CreateBulkScan",
 	CreateScanDocument:                           "CreateScan",
@@ -175524,6 +183836,7 @@ var DocumentOperationNames = map[string]string{
 	GetScansDocument:                             "GetScans",
 	UpdateScanDocument:                           "UpdateScan",
 	GlobalSearchDocument:                         "GlobalSearch",
+	FindRecordsDocument:                          "FindRecords",
 	CreateShareLinkDocument:                      "CreateShareLink",
 	DeleteShareLinkDocument:                      "DeleteShareLink",
 	GetAllShareLinksDocument:                     "GetAllShareLinks",
@@ -175600,6 +183913,7 @@ var DocumentOperationNames = map[string]string{
 	GetTaskByIDDocument:                          "GetTaskByID",
 	GetTasksDocument:                             "GetTasks",
 	UpdateTaskDocument:                           "UpdateTask",
+	GetTaskDetailsDocument:                       "GetTaskDetails",
 	CreateBulkCSVTemplateDocument:                "CreateBulkCSVTemplate",
 	CreateBulkTemplateDocument:                   "CreateBulkTemplate",
 	CreateTemplateDocument:                       "CreateTemplate",
@@ -175729,6 +184043,8 @@ var DocumentOperationNames = map[string]string{
 	GetVulnerabilitiesDocument:                   "GetVulnerabilities",
 	GetVulnerabilityByIDDocument:                 "GetVulnerabilityByID",
 	UpdateVulnerabilityDocument:                  "UpdateVulnerability",
+	GetVulnerabilityDetailsDocument:              "GetVulnerabilityDetails",
+	GetVulnerabilitiesWithRelationsDocument:      "GetVulnerabilitiesWithRelations",
 	DeleteWebauthnDocument:                       "DeleteWebauthn",
 	GetAllWebauthnsDocument:                      "GetAllWebauthns",
 	ApproveWorkflowAssignmentDocument:            "ApproveWorkflowAssignment",

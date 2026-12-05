@@ -1,0 +1,77 @@
+query GetInternalPolicyDetails($internalPolicyId: ID!, $first: Int) {
+  internalPolicy(id: $internalPolicyId) {
+    id
+    displayID
+    name
+    status
+    summary
+    details
+    reviewDue
+    approvalRequired
+    approver {
+      id
+      displayName
+    }
+    delegate {
+      id
+      displayName
+    }
+    controls(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          refCode
+          title
+          referenceFramework
+        }
+      }
+    }
+    procedures(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          name
+          status
+        }
+      }
+    }
+    risks(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          name
+          status
+          score
+        }
+      }
+    }
+    programs(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          name
+          status
+        }
+      }
+    }
+    tasks(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          title
+          status
+          due
+        }
+      }
+    }
+  }
+}

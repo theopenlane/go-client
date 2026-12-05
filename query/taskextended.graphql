@@ -1,0 +1,77 @@
+query GetTaskDetails($taskId: ID!, $first: Int) {
+  task(id: $taskId) {
+    id
+    displayID
+    title
+    status
+    details
+    due
+    completed
+    priority
+    assignee {
+      id
+      displayName
+      email
+    }
+    assigner {
+      id
+      displayName
+      email
+    }
+    controls(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          refCode
+          title
+          referenceFramework
+        }
+      }
+    }
+    risks(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          name
+          status
+        }
+      }
+    }
+    evidence(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          name
+          status
+        }
+      }
+    }
+    programs(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          name
+          status
+        }
+      }
+    }
+    internalPolicies(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          name
+          status
+        }
+      }
+    }
+  }
+}

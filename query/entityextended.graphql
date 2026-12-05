@@ -1,0 +1,130 @@
+query GetEntitiesCatalog ($first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: EntityWhereInput, $orderBy: [EntityOrder!]) {
+	entitiesCatalog(first: $first, last: $last, after: $after, before: $before, where: $where, orderBy: $orderBy) {
+		totalCount
+		pageInfo {
+			startCursor
+			endCursor
+			hasPreviousPage
+			hasNextPage
+		}
+		edges {
+			node {
+				catalogKey
+				description
+				displayName
+				domains
+				hasSoc2
+				id
+				logoRemoteURL
+				name
+				providedServices
+				statusPageURL
+				tags
+			}
+		}
+	}
+}
+query GetEntityDetails ($entityId: ID!, $first: Int) {
+	entity(id: $entityId) {
+		id
+		name
+		displayName
+		status
+		description
+		domains
+		hasSoc2
+		soc2PeriodEnd
+		tier
+		riskRating
+		riskScore
+		approvedForUse
+		providedServices
+		nextReviewAt
+		contractRenewalAt
+		assets(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					name
+					displayName
+					assetType
+				}
+			}
+		}
+		reviews(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					title
+					state
+					reviewedAt
+				}
+			}
+		}
+		contacts(first: $first) {
+			totalCount
+			edges {
+				node {
+					id
+					fullName
+					email
+					title
+				}
+			}
+		}
+	}
+}
+query GetVendorScoringContext ($entityId: ID!, $scoresFirst: Int) {
+	entity(id: $entityId) {
+		id
+		name
+		displayName
+		hasSoc2
+		soc2PeriodEnd
+		riskRating
+		riskScore
+		riskScoreCoverage
+		tier
+		reviewFrequency
+		nextReviewAt
+		lastReviewedAt
+		vendorRiskScores(first: $scoresFirst) {
+			edges {
+				node {
+					id
+					questionKey
+					answer
+					score
+				}
+			}
+		}
+	}
+	vendorScoringConfigs(first: 1) {
+		edges {
+			node {
+				id
+				scoringMode
+				questions
+				riskThresholds
+			}
+		}
+	}
+}
+mutation AdoptEntity ($catalogID: ID!, $input: CreateEntityInput) {
+	adoptEntity(catalogID: $catalogID, input: $input) {
+		entity {
+			catalogID
+			catalogKey
+			description
+			displayName
+			domains
+			hasSoc2
+			id
+			name
+			providedServices
+			status
+		}
+	}
+}
