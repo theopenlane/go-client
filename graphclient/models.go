@@ -10928,13 +10928,13 @@ type CreateVendorScoringConfigInput struct {
 	// tags associated with the object
 	Tags []string `json:"tags,omitempty"`
 	// org-custom question overrides and additions; system defaults from models.DefaultVendorScoringQuestions are merged at read time via VendorScoringQuestionsConfig.All()
-	Questions *string `json:"questions,omitempty"`
+	Questions *models.VendorScoringQuestionsConfig `json:"questions,omitempty"`
 	// controls how unanswered questions affect the aggregate score: ANSWERED_ONLY sums only answered questions; FULL_QUESTIONNAIRE treats unanswered as maximum risk; MANUAL disables automatic aggregation
 	ScoringMode *enums.VendorScoringMode `json:"scoringMode,omitempty"`
 	// org-custom risk rating threshold overrides; system defaults from models.DefaultRiskThresholds are merged at read time via RiskThresholdsConfig.All()
-	RiskThresholds     *string  `json:"riskThresholds,omitempty"`
-	OwnerID            *string  `json:"ownerID,omitempty"`
-	VendorRiskScoreIDs []string `json:"vendorRiskScoreIDs,omitempty"`
+	RiskThresholds     *models.RiskThresholdsConfig `json:"riskThresholds,omitempty"`
+	OwnerID            *string                      `json:"ownerID,omitempty"`
+	VendorRiskScoreIDs []string                     `json:"vendorRiskScoreIDs,omitempty"`
 }
 
 // CreateVulnerabilityInput is used for create Vulnerability object.
@@ -46842,16 +46842,16 @@ type UpdateVendorScoringConfigInput struct {
 	AppendTags []string `json:"appendTags,omitempty"`
 	ClearTags  *bool    `json:"clearTags,omitempty"`
 	// org-custom question overrides and additions; system defaults from models.DefaultVendorScoringQuestions are merged at read time via VendorScoringQuestionsConfig.All()
-	Questions *string `json:"questions,omitempty"`
+	Questions *models.VendorScoringQuestionsConfig `json:"questions,omitempty"`
 	// controls how unanswered questions affect the aggregate score: ANSWERED_ONLY sums only answered questions; FULL_QUESTIONNAIRE treats unanswered as maximum risk; MANUAL disables automatic aggregation
 	ScoringMode *enums.VendorScoringMode `json:"scoringMode,omitempty"`
 	// org-custom risk rating threshold overrides; system defaults from models.DefaultRiskThresholds are merged at read time via RiskThresholdsConfig.All()
-	RiskThresholds           *string  `json:"riskThresholds,omitempty"`
-	OwnerID                  *string  `json:"ownerID,omitempty"`
-	ClearOwner               *bool    `json:"clearOwner,omitempty"`
-	AddVendorRiskScoreIDs    []string `json:"addVendorRiskScoreIDs,omitempty"`
-	RemoveVendorRiskScoreIDs []string `json:"removeVendorRiskScoreIDs,omitempty"`
-	ClearVendorRiskScores    *bool    `json:"clearVendorRiskScores,omitempty"`
+	RiskThresholds           *models.RiskThresholdsConfig `json:"riskThresholds,omitempty"`
+	OwnerID                  *string                      `json:"ownerID,omitempty"`
+	ClearOwner               *bool                        `json:"clearOwner,omitempty"`
+	AddVendorRiskScoreIDs    []string                     `json:"addVendorRiskScoreIDs,omitempty"`
+	RemoveVendorRiskScoreIDs []string                     `json:"removeVendorRiskScoreIDs,omitempty"`
+	ClearVendorRiskScores    *bool                        `json:"clearVendorRiskScores,omitempty"`
 }
 
 // UpdateVulnerabilityInput is used for update Vulnerability object.
@@ -48272,13 +48272,13 @@ type VendorScoringConfig struct {
 	// the organization id that owns the object
 	OwnerID *string `json:"ownerID,omitempty"`
 	// org-custom question overrides and additions; system defaults from models.DefaultVendorScoringQuestions are merged at read time via VendorScoringQuestionsConfig.All()
-	Questions string `json:"questions"`
+	Questions models.VendorScoringQuestionsConfig `json:"questions"`
 	// controls how unanswered questions affect the aggregate score: ANSWERED_ONLY sums only answered questions; FULL_QUESTIONNAIRE treats unanswered as maximum risk; MANUAL disables automatic aggregation
 	ScoringMode enums.VendorScoringMode `json:"scoringMode"`
 	// org-custom risk rating threshold overrides; system defaults from models.DefaultRiskThresholds are merged at read time via RiskThresholdsConfig.All()
-	RiskThresholds   string                     `json:"riskThresholds"`
-	Owner            *Organization              `json:"owner,omitempty"`
-	VendorRiskScores *VendorRiskScoreConnection `json:"vendorRiskScores"`
+	RiskThresholds   models.RiskThresholdsConfig `json:"riskThresholds"`
+	Owner            *Organization               `json:"owner,omitempty"`
+	VendorRiskScores *VendorRiskScoreConnection  `json:"vendorRiskScores"`
 }
 
 func (VendorScoringConfig) IsNode() {}

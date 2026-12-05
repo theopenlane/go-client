@@ -55,7 +55,7 @@ mutation DeleteGroupMembership($deleteGroupMembershipId: ID!) {
   }
 }
 
-query GetAllGroupMemberships($first: Int, $last: Int, $after: Cursor, $before: Cursor, $orderBy: [GroupMembershipOrder!]){
+query GetAllGroupMemberships($first: Int, $last: Int, $after: Cursor, $before: Cursor, $orderBy: [GroupMembershipOrder!]) {
   groupMemberships(
     first: $first
     last: $last
@@ -111,7 +111,7 @@ query GetGroupMembershipByID($groupMembershipId: ID!) {
 }
 
 query GetGroupMemberships($first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: GroupMembershipWhereInput, $orderBy: [GroupMembershipOrder!]) {
-groupMemberships(
+  groupMemberships(
     first: $first
     last: $last
     after: $after

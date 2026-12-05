@@ -1,0 +1,54 @@
+query GetOrganizationProfile($programsFirst: Int) {
+  organizations(first: 2) {
+    edges {
+      node {
+        id
+        name
+        displayName
+        description
+        createdAt
+        tags
+        setting {
+          domains
+          allowedEmailDomains
+          geoLocation
+          identityProvider
+          identityProviderLoginEnforced
+          multifactorAuthEnforced
+          allowSupportAccess
+        }
+      }
+    }
+  }
+  programs(first: $programsFirst) {
+    totalCount
+    edges {
+      node {
+        id
+        name
+        status
+        frameworkName
+        startDate
+        endDate
+      }
+    }
+  }
+  controls {
+    totalCount
+  }
+  evidences {
+    totalCount
+  }
+  risks {
+    totalCount
+  }
+  internalPolicies {
+    totalCount
+  }
+  entities {
+    totalCount
+  }
+  orgMemberships {
+    totalCount
+  }
+}

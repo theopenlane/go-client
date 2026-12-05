@@ -1,0 +1,68 @@
+query GetRiskDetails($riskId: ID!, $first: Int) {
+  risk(id: $riskId) {
+    id
+    displayID
+    name
+    status
+    details
+    mitigation
+    businessCosts
+    impact
+    likelihood
+    score
+    residualScore
+    riskDecision
+    stakeholder {
+      id
+      displayName
+    }
+    delegate {
+      id
+      displayName
+    }
+    controls(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          refCode
+          title
+          referenceFramework
+        }
+      }
+    }
+    programs(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          name
+          status
+        }
+      }
+    }
+    tasks(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          title
+          status
+          due
+        }
+      }
+    }
+    entities(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          name
+          displayName
+        }
+      }
+    }
+  }
+}

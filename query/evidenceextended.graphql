@@ -1,0 +1,102 @@
+query GetEvidenceDetails($evidenceId: ID!, $first: Int) {
+  evidence(id: $evidenceId) {
+    id
+    displayID
+    name
+    status
+    description
+    collectionProcedure
+    url
+    source
+    isAutomated
+    creationDate
+    renewalDate
+    controls(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          refCode
+          title
+          referenceFramework
+        }
+      }
+    }
+    subcontrols(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          refCode
+          title
+          referenceFramework
+        }
+      }
+    }
+    programs(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          name
+          status
+        }
+      }
+    }
+    tasks(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          title
+          status
+          due
+        }
+      }
+    }
+    files(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          providedFileName
+          providedFileExtension
+        }
+      }
+    }
+  }
+}
+
+query GetEvidencesWithControls($first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: EvidenceWhereInput, $orderBy: [EvidenceOrder!]) {
+  evidences(first: $first, last: $last, after: $after, before: $before, where: $where, orderBy: $orderBy) {
+    totalCount
+    pageInfo {
+      startCursor
+      endCursor
+      hasPreviousPage
+      hasNextPage
+    }
+    edges {
+      node {
+        id
+        displayID
+        name
+        status
+        renewalDate
+        isAutomated
+        source
+        controls {
+          edges {
+            node {
+              id
+              refCode
+              referenceFramework
+            }
+          }
+        }
+      }
+    }
+  }
+}

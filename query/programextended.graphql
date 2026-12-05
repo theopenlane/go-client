@@ -1,0 +1,84 @@
+query GetProgramDetails($programId: ID!, $first: Int) {
+  program(id: $programId) {
+    id
+    displayID
+    name
+    status
+    description
+    frameworkName
+    startDate
+    endDate
+    auditFirm
+    auditor
+    auditorReady
+    controls(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          refCode
+          title
+          status
+        }
+      }
+    }
+    evidence(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          name
+          status
+          renewalDate
+        }
+      }
+    }
+    risks(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          name
+          status
+          score
+        }
+      }
+    }
+    tasks(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          title
+          status
+          due
+        }
+      }
+    }
+    internalPolicies(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          name
+          status
+        }
+      }
+    }
+    procedures(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          name
+          status
+        }
+      }
+    }
+  }
+}

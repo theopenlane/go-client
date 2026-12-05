@@ -157,3 +157,177 @@ query GetControlSubcategoriesWithFramework($where: ControlWhereInput) {
     }
   }
 }
+
+query GetControlDetails($controlId: ID!, $first: Int) {
+  control(id: $controlId) {
+    id
+    displayID
+    refCode
+    title
+    status
+    referenceFramework
+    category
+    subcategory
+    source
+    description
+    implementationGuidance
+    controlOwner {
+      id
+      displayName
+    }
+    delegate {
+      id
+      displayName
+    }
+    evidence(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          name
+          status
+          renewalDate
+        }
+      }
+    }
+    internalPolicies(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          name
+          status
+        }
+      }
+    }
+    procedures(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          name
+          status
+        }
+      }
+    }
+    risks(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          name
+          status
+          score
+        }
+      }
+    }
+    tasks(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          title
+          status
+          due
+        }
+      }
+    }
+    programs(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          displayID
+          name
+          status
+        }
+      }
+    }
+    subcontrols(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          refCode
+          title
+          status
+        }
+      }
+    }
+    controlImplementations(first: $first) {
+      totalCount
+      edges {
+        node {
+          id
+          status
+          verified
+          implementationDate
+        }
+      }
+    }
+  }
+}
+
+query GetControlReports($first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: ControlWhereInput, $orderBy: [ControlReportOrder!]) {
+  controlReports(first: $first, last: $last, after: $after, before: $before, where: $where, orderBy: $orderBy) {
+    totalCount
+    pageInfo {
+      startCursor
+      endCursor
+      hasPreviousPage
+      hasNextPage
+    }
+    edges {
+      node {
+        id
+        parentControlID
+        refCode
+        description
+        title
+        status
+        referenceFramework
+        category
+        subcategory
+        controlOwner {
+          id
+          displayName
+        }
+        evidenceStatus {
+          totalCount
+          inheritedCount
+          approvedCount
+          worstStatus
+          countByStatus {
+            status
+            totalCount
+          }
+        }
+        linkedPolicies {
+          totalCount
+          internalPolicies {
+            id
+            name
+            status
+            inheritedFromIDs
+          }
+        }
+        relatedControls {
+          id
+          refCode
+          title
+          status
+          referenceFramework
+          category
+          subcategory
+          isSubcontrol
+          parentControlID
+        }
+      }
+    }
+  }
+}
