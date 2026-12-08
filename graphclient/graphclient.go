@@ -143395,91 +143395,91 @@ func (t *GlobalSearch) GetSearch() *GlobalSearch_Search {
 }
 
 type FindRecords struct {
-	Controls         FindRecords_Controls         `json:"controls" graphql:"controls"`
-	Subcontrols      FindRecords_Subcontrols      `json:"subcontrols" graphql:"subcontrols"`
-	Programs         FindRecords_Programs         `json:"programs" graphql:"programs"`
-	Evidences        FindRecords_Evidences        `json:"evidences" graphql:"evidences"`
-	InternalPolicies FindRecords_InternalPolicies `json:"internalPolicies" graphql:"internalPolicies"`
-	Procedures       FindRecords_Procedures       `json:"procedures" graphql:"procedures"`
-	Risks            FindRecords_Risks            `json:"risks" graphql:"risks"`
-	Tasks            FindRecords_Tasks            `json:"tasks" graphql:"tasks"`
-	Entities         FindRecords_Entities         `json:"entities" graphql:"entities"`
-	Assets           FindRecords_Assets           `json:"assets" graphql:"assets"`
-	Vulnerabilities  FindRecords_Vulnerabilities  `json:"vulnerabilities" graphql:"vulnerabilities"`
-	Findings         FindRecords_Findings         `json:"findings" graphql:"findings"`
+	Controls         *FindRecords_Controls         `json:"controls,omitempty" graphql:"controls"`
+	Subcontrols      *FindRecords_Subcontrols      `json:"subcontrols,omitempty" graphql:"subcontrols"`
+	Programs         *FindRecords_Programs         `json:"programs,omitempty" graphql:"programs"`
+	Evidences        *FindRecords_Evidences        `json:"evidences,omitempty" graphql:"evidences"`
+	InternalPolicies *FindRecords_InternalPolicies `json:"internalPolicies,omitempty" graphql:"internalPolicies"`
+	Procedures       *FindRecords_Procedures       `json:"procedures,omitempty" graphql:"procedures"`
+	Risks            *FindRecords_Risks            `json:"risks,omitempty" graphql:"risks"`
+	Tasks            *FindRecords_Tasks            `json:"tasks,omitempty" graphql:"tasks"`
+	Entities         *FindRecords_Entities         `json:"entities,omitempty" graphql:"entities"`
+	Assets           *FindRecords_Assets           `json:"assets,omitempty" graphql:"assets"`
+	Vulnerabilities  *FindRecords_Vulnerabilities  `json:"vulnerabilities,omitempty" graphql:"vulnerabilities"`
+	Findings         *FindRecords_Findings         `json:"findings,omitempty" graphql:"findings"`
 }
 
 func (t *FindRecords) GetControls() *FindRecords_Controls {
 	if t == nil {
 		t = &FindRecords{}
 	}
-	return &t.Controls
+	return t.Controls
 }
 func (t *FindRecords) GetSubcontrols() *FindRecords_Subcontrols {
 	if t == nil {
 		t = &FindRecords{}
 	}
-	return &t.Subcontrols
+	return t.Subcontrols
 }
 func (t *FindRecords) GetPrograms() *FindRecords_Programs {
 	if t == nil {
 		t = &FindRecords{}
 	}
-	return &t.Programs
+	return t.Programs
 }
 func (t *FindRecords) GetEvidences() *FindRecords_Evidences {
 	if t == nil {
 		t = &FindRecords{}
 	}
-	return &t.Evidences
+	return t.Evidences
 }
 func (t *FindRecords) GetInternalPolicies() *FindRecords_InternalPolicies {
 	if t == nil {
 		t = &FindRecords{}
 	}
-	return &t.InternalPolicies
+	return t.InternalPolicies
 }
 func (t *FindRecords) GetProcedures() *FindRecords_Procedures {
 	if t == nil {
 		t = &FindRecords{}
 	}
-	return &t.Procedures
+	return t.Procedures
 }
 func (t *FindRecords) GetRisks() *FindRecords_Risks {
 	if t == nil {
 		t = &FindRecords{}
 	}
-	return &t.Risks
+	return t.Risks
 }
 func (t *FindRecords) GetTasks() *FindRecords_Tasks {
 	if t == nil {
 		t = &FindRecords{}
 	}
-	return &t.Tasks
+	return t.Tasks
 }
 func (t *FindRecords) GetEntities() *FindRecords_Entities {
 	if t == nil {
 		t = &FindRecords{}
 	}
-	return &t.Entities
+	return t.Entities
 }
 func (t *FindRecords) GetAssets() *FindRecords_Assets {
 	if t == nil {
 		t = &FindRecords{}
 	}
-	return &t.Assets
+	return t.Assets
 }
 func (t *FindRecords) GetVulnerabilities() *FindRecords_Vulnerabilities {
 	if t == nil {
 		t = &FindRecords{}
 	}
-	return &t.Vulnerabilities
+	return t.Vulnerabilities
 }
 func (t *FindRecords) GetFindings() *FindRecords_Findings {
 	if t == nil {
 		t = &FindRecords{}
 	}
-	return &t.Findings
+	return t.Findings
 }
 
 type CreateShareLink struct {
