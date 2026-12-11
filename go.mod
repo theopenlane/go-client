@@ -4,7 +4,7 @@ go 1.27.3
 
 require (
 	github.com/99designs/gqlgen v0.17.98
-	github.com/gqlgo/gqlgenc v0.48.0
+	github.com/gqlgo/gqlgenc v0.50.0
 	github.com/pkg/errors v0.9.1
 	github.com/rs/zerolog v1.35.1
 	github.com/theopenlane/core/common v1.2.5
