@@ -11,7 +11,7 @@ require (
 	github.com/theopenlane/entx v0.38.8
 	github.com/theopenlane/httpsling v0.3.0
 	github.com/theopenlane/iam v0.43.0
-	github.com/theopenlane/utils v0.7.4
+	github.com/theopenlane/utils v0.7.6
 	github.com/vektah/gqlparser/v2 v2.5.64
 	golang.org/x/oauth2 v0.38.0
 )
@@ -57,7 +57,7 @@ require (
 	github.com/openfga/go-sdk v0.8.4 // indirect
 	github.com/openfga/language/pkg/go v0.3.2 // indirect
 	github.com/philhofer/fwd v1.2.1 // indirect
-	github.com/redis/go-redis/v9 v9.23.0 // indirect
+	github.com/redis/go-redis/v9 v9.24.0 // indirect
 	github.com/robfig/cron/v3 v3.0.1 // indirect
 	github.com/samber/lo v1.53.0 // indirect
 	github.com/sosodev/duration v1.4.0 // indirect
