@@ -1,0 +1,20 @@
+query GetExportWithFiles($exportId: ID!, $first: Int) {
+  export(id: $exportId) {
+    id
+    exportType
+    format
+    status
+    errorMessage
+    files(first: $first) {
+      edges {
+        node {
+          id
+          providedFileName
+          providedFileSize
+          detectedContentType
+          downloadURL
+        }
+      }
+    }
+  }
+}

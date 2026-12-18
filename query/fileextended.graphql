@@ -1,0 +1,14 @@
+query GetFilesWithDownloadURL($first: Int, $where: FileWhereInput) {
+  files(first: $first, where: $where) {
+    edges {
+      node {
+        id
+        providedFileName
+        providedFileSize
+        md5Hash
+        detectedContentType
+        downloadURL
+      }
+    }
+  }
+}

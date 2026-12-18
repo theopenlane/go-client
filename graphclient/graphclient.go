@@ -230,6 +230,7 @@ type GraphClient interface {
 	UpdateEvidence(ctx context.Context, updateEvidenceID string, input UpdateEvidenceInput, evidenceFiles []*graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*UpdateEvidence, error)
 	GetEvidenceDetails(ctx context.Context, evidenceID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetEvidenceDetails, error)
 	GetEvidencesWithControls(ctx context.Context, first *int64, last *int64, after *string, before *string, where *EvidenceWhereInput, orderBy []*EvidenceOrder, interceptors ...clientv2.RequestInterceptor) (*GetEvidencesWithControls, error)
+	GetEvidencesWithLinks(ctx context.Context, first *int64, where *EvidenceWhereInput, linksFirst *int64, filesFirst *int64, fileWhere *FileWhereInput, interceptors ...clientv2.RequestInterceptor) (*GetEvidencesWithLinks, error)
 	CreateExport(ctx context.Context, input CreateExportInput, interceptors ...clientv2.RequestInterceptor) (*CreateExport, error)
 	DeleteBulkExport(ctx context.Context, ids []string, interceptors ...clientv2.RequestInterceptor) (*DeleteBulkExport, error)
 	DeleteExport(ctx context.Context, deleteExportID string, interceptors ...clientv2.RequestInterceptor) (*DeleteExport, error)
@@ -237,10 +238,12 @@ type GraphClient interface {
 	GetExportByID(ctx context.Context, exportID string, interceptors ...clientv2.RequestInterceptor) (*GetExportByID, error)
 	GetExports(ctx context.Context, first *int64, last *int64, after *string, before *string, where *ExportWhereInput, orderBy []*ExportOrder, interceptors ...clientv2.RequestInterceptor) (*GetExports, error)
 	UpdateExport(ctx context.Context, id string, input UpdateExportInput, exportFiles []*graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*UpdateExport, error)
+	GetExportWithFiles(ctx context.Context, exportID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetExportWithFiles, error)
 	DeleteFile(ctx context.Context, deleteFileID string, interceptors ...clientv2.RequestInterceptor) (*DeleteFile, error)
 	GetAllFiles(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*FileOrder, interceptors ...clientv2.RequestInterceptor) (*GetAllFiles, error)
 	GetFileByID(ctx context.Context, fileID string, interceptors ...clientv2.RequestInterceptor) (*GetFileByID, error)
 	GetFiles(ctx context.Context, first *int64, last *int64, after *string, before *string, where *FileWhereInput, orderBy []*FileOrder, interceptors ...clientv2.RequestInterceptor) (*GetFiles, error)
+	GetFilesWithDownloadURL(ctx context.Context, first *int64, where *FileWhereInput, interceptors ...clientv2.RequestInterceptor) (*GetFilesWithDownloadURL, error)
 	CreateBulkCSVFinding(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*CreateBulkCSVFinding, error)
 	CreateBulkFinding(ctx context.Context, input []*CreateFindingInput, interceptors ...clientv2.RequestInterceptor) (*CreateBulkFinding, error)
 	CreateFinding(ctx context.Context, input CreateFindingInput, interceptors ...clientv2.RequestInterceptor) (*CreateFinding, error)
@@ -296,6 +299,7 @@ type GraphClient interface {
 	GetIdentityHolderDirectoryAccounts(ctx context.Context, identityHolderID string, first *int64, last *int64, after *string, before *string, orderBy []*DirectoryAccountOrder, where *DirectoryAccountWhereInput, interceptors ...clientv2.RequestInterceptor) (*GetIdentityHolderDirectoryAccounts, error)
 	GetIdentityHolders(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*IdentityHolderOrder, where *IdentityHolderWhereInput, interceptors ...clientv2.RequestInterceptor) (*GetIdentityHolders, error)
 	UpdateIdentityHolder(ctx context.Context, updateIdentityHolderID string, input UpdateIdentityHolderInput, interceptors ...clientv2.RequestInterceptor) (*UpdateIdentityHolder, error)
+	GetIdentityHolderNames(ctx context.Context, first *int64, where *IdentityHolderWhereInput, interceptors ...clientv2.RequestInterceptor) (*GetIdentityHolderNames, error)
 	DeleteIntegration(ctx context.Context, deleteIntegrationID string, interceptors ...clientv2.RequestInterceptor) (*DeleteIntegration, error)
 	GetAllIntegrations(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*IntegrationOrder, interceptors ...clientv2.RequestInterceptor) (*GetAllIntegrations, error)
 	GetIntegrationByID(ctx context.Context, integrationID string, interceptors ...clientv2.RequestInterceptor) (*GetIntegrationByID, error)
@@ -41808,21 +41812,21 @@ func (t *UpdateEvent_UpdateEvent) GetEvent() *UpdateEvent_UpdateEvent_Event {
 }
 
 type CreateEvidence_CreateEvidence_Evidence_Files_Edges_Node struct {
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
+func (t *CreateEvidence_CreateEvidence_Evidence_Files_Edges_Node) GetDownloadURL() *string {
+	if t == nil {
+		t = &CreateEvidence_CreateEvidence_Evidence_Files_Edges_Node{}
+	}
+	return t.DownloadURL
+}
 func (t *CreateEvidence_CreateEvidence_Evidence_Files_Edges_Node) GetID() string {
 	if t == nil {
 		t = &CreateEvidence_CreateEvidence_Evidence_Files_Edges_Node{}
 	}
 	return t.ID
-}
-func (t *CreateEvidence_CreateEvidence_Evidence_Files_Edges_Node) GetPresignedURL() *string {
-	if t == nil {
-		t = &CreateEvidence_CreateEvidence_Evidence_Files_Edges_Node{}
-	}
-	return t.PresignedURL
 }
 
 type CreateEvidence_CreateEvidence_Evidence_Files_Edges struct {
@@ -42086,21 +42090,21 @@ func (t *GetAllEvidences_Evidences_PageInfo) GetStartCursor() *string {
 }
 
 type GetAllEvidences_Evidences_Edges_Node_Files_Edges_Node struct {
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
+func (t *GetAllEvidences_Evidences_Edges_Node_Files_Edges_Node) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetAllEvidences_Evidences_Edges_Node_Files_Edges_Node{}
+	}
+	return t.DownloadURL
+}
 func (t *GetAllEvidences_Evidences_Edges_Node_Files_Edges_Node) GetID() string {
 	if t == nil {
 		t = &GetAllEvidences_Evidences_Edges_Node_Files_Edges_Node{}
 	}
 	return t.ID
-}
-func (t *GetAllEvidences_Evidences_Edges_Node_Files_Edges_Node) GetPresignedURL() *string {
-	if t == nil {
-		t = &GetAllEvidences_Evidences_Edges_Node_Files_Edges_Node{}
-	}
-	return t.PresignedURL
 }
 
 type GetAllEvidences_Evidences_Edges_Node_Files_Edges struct {
@@ -42346,21 +42350,21 @@ func (t *GetAllEvidences_Evidences) GetTotalCount() int64 {
 }
 
 type GetEvidenceByID_Evidence_Files_Edges_Node struct {
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
+func (t *GetEvidenceByID_Evidence_Files_Edges_Node) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetEvidenceByID_Evidence_Files_Edges_Node{}
+	}
+	return t.DownloadURL
+}
 func (t *GetEvidenceByID_Evidence_Files_Edges_Node) GetID() string {
 	if t == nil {
 		t = &GetEvidenceByID_Evidence_Files_Edges_Node{}
 	}
 	return t.ID
-}
-func (t *GetEvidenceByID_Evidence_Files_Edges_Node) GetPresignedURL() *string {
-	if t == nil {
-		t = &GetEvidenceByID_Evidence_Files_Edges_Node{}
-	}
-	return t.PresignedURL
 }
 
 type GetEvidenceByID_Evidence_Files_Edges struct {
@@ -42693,21 +42697,21 @@ func (t *GetEvidences_Evidences_PageInfo) GetStartCursor() *string {
 }
 
 type GetEvidences_Evidences_Edges_Node_Files_Edges_Node struct {
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
+func (t *GetEvidences_Evidences_Edges_Node_Files_Edges_Node) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetEvidences_Evidences_Edges_Node_Files_Edges_Node{}
+	}
+	return t.DownloadURL
+}
 func (t *GetEvidences_Evidences_Edges_Node_Files_Edges_Node) GetID() string {
 	if t == nil {
 		t = &GetEvidences_Evidences_Edges_Node_Files_Edges_Node{}
 	}
 	return t.ID
-}
-func (t *GetEvidences_Evidences_Edges_Node_Files_Edges_Node) GetPresignedURL() *string {
-	if t == nil {
-		t = &GetEvidences_Evidences_Edges_Node_Files_Edges_Node{}
-	}
-	return t.PresignedURL
 }
 
 type GetEvidences_Evidences_Edges_Node_Files_Edges struct {
@@ -42953,21 +42957,21 @@ func (t *GetEvidences_Evidences) GetTotalCount() int64 {
 }
 
 type UpdateEvidence_UpdateEvidence_Evidence_Files_Edges_Node struct {
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
+func (t *UpdateEvidence_UpdateEvidence_Evidence_Files_Edges_Node) GetDownloadURL() *string {
+	if t == nil {
+		t = &UpdateEvidence_UpdateEvidence_Evidence_Files_Edges_Node{}
+	}
+	return t.DownloadURL
+}
 func (t *UpdateEvidence_UpdateEvidence_Evidence_Files_Edges_Node) GetID() string {
 	if t == nil {
 		t = &UpdateEvidence_UpdateEvidence_Evidence_Files_Edges_Node{}
 	}
 	return t.ID
-}
-func (t *UpdateEvidence_UpdateEvidence_Evidence_Files_Edges_Node) GetPresignedURL() *string {
-	if t == nil {
-		t = &UpdateEvidence_UpdateEvidence_Evidence_Files_Edges_Node{}
-	}
-	return t.PresignedURL
 }
 
 type UpdateEvidence_UpdateEvidence_Evidence_Files_Edges struct {
@@ -43783,6 +43787,274 @@ func (t *GetEvidencesWithControls_Evidences) GetTotalCount() int64 {
 	return t.TotalCount
 }
 
+type GetEvidencesWithLinks_Evidences_Edges_Node_Controls_Edges_Node struct {
+	ID string `json:"id" graphql:"id"`
+}
+
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node_Controls_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node_Controls_Edges_Node{}
+	}
+	return t.ID
+}
+
+type GetEvidencesWithLinks_Evidences_Edges_Node_Controls_Edges struct {
+	Node *GetEvidencesWithLinks_Evidences_Edges_Node_Controls_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node_Controls_Edges) GetNode() *GetEvidencesWithLinks_Evidences_Edges_Node_Controls_Edges_Node {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node_Controls_Edges{}
+	}
+	return t.Node
+}
+
+type GetEvidencesWithLinks_Evidences_Edges_Node_Controls struct {
+	Edges []*GetEvidencesWithLinks_Evidences_Edges_Node_Controls_Edges `json:"edges,omitempty" graphql:"edges"`
+}
+
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node_Controls) GetEdges() []*GetEvidencesWithLinks_Evidences_Edges_Node_Controls_Edges {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node_Controls{}
+	}
+	return t.Edges
+}
+
+type GetEvidencesWithLinks_Evidences_Edges_Node_Subcontrols_Edges_Node struct {
+	ID string `json:"id" graphql:"id"`
+}
+
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node_Subcontrols_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node_Subcontrols_Edges_Node{}
+	}
+	return t.ID
+}
+
+type GetEvidencesWithLinks_Evidences_Edges_Node_Subcontrols_Edges struct {
+	Node *GetEvidencesWithLinks_Evidences_Edges_Node_Subcontrols_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node_Subcontrols_Edges) GetNode() *GetEvidencesWithLinks_Evidences_Edges_Node_Subcontrols_Edges_Node {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node_Subcontrols_Edges{}
+	}
+	return t.Node
+}
+
+type GetEvidencesWithLinks_Evidences_Edges_Node_Subcontrols struct {
+	Edges []*GetEvidencesWithLinks_Evidences_Edges_Node_Subcontrols_Edges `json:"edges,omitempty" graphql:"edges"`
+}
+
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node_Subcontrols) GetEdges() []*GetEvidencesWithLinks_Evidences_Edges_Node_Subcontrols_Edges {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node_Subcontrols{}
+	}
+	return t.Edges
+}
+
+type GetEvidencesWithLinks_Evidences_Edges_Node_InternalPolicies_Edges_Node struct {
+	ID string `json:"id" graphql:"id"`
+}
+
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node_InternalPolicies_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node_InternalPolicies_Edges_Node{}
+	}
+	return t.ID
+}
+
+type GetEvidencesWithLinks_Evidences_Edges_Node_InternalPolicies_Edges struct {
+	Node *GetEvidencesWithLinks_Evidences_Edges_Node_InternalPolicies_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node_InternalPolicies_Edges) GetNode() *GetEvidencesWithLinks_Evidences_Edges_Node_InternalPolicies_Edges_Node {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node_InternalPolicies_Edges{}
+	}
+	return t.Node
+}
+
+type GetEvidencesWithLinks_Evidences_Edges_Node_InternalPolicies struct {
+	Edges []*GetEvidencesWithLinks_Evidences_Edges_Node_InternalPolicies_Edges `json:"edges,omitempty" graphql:"edges"`
+}
+
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node_InternalPolicies) GetEdges() []*GetEvidencesWithLinks_Evidences_Edges_Node_InternalPolicies_Edges {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node_InternalPolicies{}
+	}
+	return t.Edges
+}
+
+type GetEvidencesWithLinks_Evidences_Edges_Node_Procedures_Edges_Node struct {
+	ID string `json:"id" graphql:"id"`
+}
+
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node_Procedures_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node_Procedures_Edges_Node{}
+	}
+	return t.ID
+}
+
+type GetEvidencesWithLinks_Evidences_Edges_Node_Procedures_Edges struct {
+	Node *GetEvidencesWithLinks_Evidences_Edges_Node_Procedures_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node_Procedures_Edges) GetNode() *GetEvidencesWithLinks_Evidences_Edges_Node_Procedures_Edges_Node {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node_Procedures_Edges{}
+	}
+	return t.Node
+}
+
+type GetEvidencesWithLinks_Evidences_Edges_Node_Procedures struct {
+	Edges []*GetEvidencesWithLinks_Evidences_Edges_Node_Procedures_Edges `json:"edges,omitempty" graphql:"edges"`
+}
+
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node_Procedures) GetEdges() []*GetEvidencesWithLinks_Evidences_Edges_Node_Procedures_Edges {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node_Procedures{}
+	}
+	return t.Edges
+}
+
+type GetEvidencesWithLinks_Evidences_Edges_Node_Files_Edges_Node struct {
+	ID               string  `json:"id" graphql:"id"`
+	Md5Hash          *string `json:"md5Hash,omitempty" graphql:"md5Hash"`
+	ProvidedFileName string  `json:"providedFileName" graphql:"providedFileName"`
+	ProvidedFileSize *int64  `json:"providedFileSize,omitempty" graphql:"providedFileSize"`
+}
+
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node_Files_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node_Files_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node_Files_Edges_Node) GetMd5Hash() *string {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node_Files_Edges_Node{}
+	}
+	return t.Md5Hash
+}
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node_Files_Edges_Node) GetProvidedFileName() string {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node_Files_Edges_Node{}
+	}
+	return t.ProvidedFileName
+}
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node_Files_Edges_Node) GetProvidedFileSize() *int64 {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node_Files_Edges_Node{}
+	}
+	return t.ProvidedFileSize
+}
+
+type GetEvidencesWithLinks_Evidences_Edges_Node_Files_Edges struct {
+	Node *GetEvidencesWithLinks_Evidences_Edges_Node_Files_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node_Files_Edges) GetNode() *GetEvidencesWithLinks_Evidences_Edges_Node_Files_Edges_Node {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node_Files_Edges{}
+	}
+	return t.Node
+}
+
+type GetEvidencesWithLinks_Evidences_Edges_Node_Files struct {
+	Edges []*GetEvidencesWithLinks_Evidences_Edges_Node_Files_Edges `json:"edges,omitempty" graphql:"edges"`
+}
+
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node_Files) GetEdges() []*GetEvidencesWithLinks_Evidences_Edges_Node_Files_Edges {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node_Files{}
+	}
+	return t.Edges
+}
+
+type GetEvidencesWithLinks_Evidences_Edges_Node struct {
+	Controls         GetEvidencesWithLinks_Evidences_Edges_Node_Controls         `json:"controls" graphql:"controls"`
+	DisplayID        string                                                      `json:"displayID" graphql:"displayID"`
+	Files            GetEvidencesWithLinks_Evidences_Edges_Node_Files            `json:"files" graphql:"files"`
+	ID               string                                                      `json:"id" graphql:"id"`
+	InternalPolicies GetEvidencesWithLinks_Evidences_Edges_Node_InternalPolicies `json:"internalPolicies" graphql:"internalPolicies"`
+	Procedures       GetEvidencesWithLinks_Evidences_Edges_Node_Procedures       `json:"procedures" graphql:"procedures"`
+	RenewalDate      *models.DateTime                                            `json:"renewalDate,omitempty" graphql:"renewalDate"`
+	Subcontrols      GetEvidencesWithLinks_Evidences_Edges_Node_Subcontrols      `json:"subcontrols" graphql:"subcontrols"`
+}
+
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node) GetControls() *GetEvidencesWithLinks_Evidences_Edges_Node_Controls {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node{}
+	}
+	return &t.Controls
+}
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node) GetDisplayID() string {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node{}
+	}
+	return t.DisplayID
+}
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node) GetFiles() *GetEvidencesWithLinks_Evidences_Edges_Node_Files {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node{}
+	}
+	return &t.Files
+}
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node) GetInternalPolicies() *GetEvidencesWithLinks_Evidences_Edges_Node_InternalPolicies {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node{}
+	}
+	return &t.InternalPolicies
+}
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node) GetProcedures() *GetEvidencesWithLinks_Evidences_Edges_Node_Procedures {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node{}
+	}
+	return &t.Procedures
+}
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node) GetRenewalDate() *models.DateTime {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node{}
+	}
+	return t.RenewalDate
+}
+func (t *GetEvidencesWithLinks_Evidences_Edges_Node) GetSubcontrols() *GetEvidencesWithLinks_Evidences_Edges_Node_Subcontrols {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges_Node{}
+	}
+	return &t.Subcontrols
+}
+
+type GetEvidencesWithLinks_Evidences_Edges struct {
+	Node *GetEvidencesWithLinks_Evidences_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetEvidencesWithLinks_Evidences_Edges) GetNode() *GetEvidencesWithLinks_Evidences_Edges_Node {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences_Edges{}
+	}
+	return t.Node
+}
+
+type GetEvidencesWithLinks_Evidences struct {
+	Edges []*GetEvidencesWithLinks_Evidences_Edges `json:"edges,omitempty" graphql:"edges"`
+}
+
+func (t *GetEvidencesWithLinks_Evidences) GetEdges() []*GetEvidencesWithLinks_Evidences_Edges {
+	if t == nil {
+		t = &GetEvidencesWithLinks_Evidences{}
+	}
+	return t.Edges
+}
+
 type CreateExport_CreateExport_Export struct {
 	CreatedAt      *time.Time         `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy      *string            `json:"createdBy,omitempty" graphql:"createdBy"`
@@ -44464,6 +44736,113 @@ func (t *UpdateExport_UpdateExport) GetExport() *UpdateExport_UpdateExport_Expor
 		t = &UpdateExport_UpdateExport{}
 	}
 	return &t.Export
+}
+
+type GetExportWithFiles_Export_Files_Edges_Node struct {
+	DetectedContentType string  `json:"detectedContentType" graphql:"detectedContentType"`
+	DownloadURL         *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID                  string  `json:"id" graphql:"id"`
+	ProvidedFileName    string  `json:"providedFileName" graphql:"providedFileName"`
+	ProvidedFileSize    *int64  `json:"providedFileSize,omitempty" graphql:"providedFileSize"`
+}
+
+func (t *GetExportWithFiles_Export_Files_Edges_Node) GetDetectedContentType() string {
+	if t == nil {
+		t = &GetExportWithFiles_Export_Files_Edges_Node{}
+	}
+	return t.DetectedContentType
+}
+func (t *GetExportWithFiles_Export_Files_Edges_Node) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetExportWithFiles_Export_Files_Edges_Node{}
+	}
+	return t.DownloadURL
+}
+func (t *GetExportWithFiles_Export_Files_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetExportWithFiles_Export_Files_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetExportWithFiles_Export_Files_Edges_Node) GetProvidedFileName() string {
+	if t == nil {
+		t = &GetExportWithFiles_Export_Files_Edges_Node{}
+	}
+	return t.ProvidedFileName
+}
+func (t *GetExportWithFiles_Export_Files_Edges_Node) GetProvidedFileSize() *int64 {
+	if t == nil {
+		t = &GetExportWithFiles_Export_Files_Edges_Node{}
+	}
+	return t.ProvidedFileSize
+}
+
+type GetExportWithFiles_Export_Files_Edges struct {
+	Node *GetExportWithFiles_Export_Files_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetExportWithFiles_Export_Files_Edges) GetNode() *GetExportWithFiles_Export_Files_Edges_Node {
+	if t == nil {
+		t = &GetExportWithFiles_Export_Files_Edges{}
+	}
+	return t.Node
+}
+
+type GetExportWithFiles_Export_Files struct {
+	Edges []*GetExportWithFiles_Export_Files_Edges `json:"edges,omitempty" graphql:"edges"`
+}
+
+func (t *GetExportWithFiles_Export_Files) GetEdges() []*GetExportWithFiles_Export_Files_Edges {
+	if t == nil {
+		t = &GetExportWithFiles_Export_Files{}
+	}
+	return t.Edges
+}
+
+type GetExportWithFiles_Export struct {
+	ErrorMessage *string                         `json:"errorMessage,omitempty" graphql:"errorMessage"`
+	ExportType   enums.ExportType                `json:"exportType" graphql:"exportType"`
+	Files        GetExportWithFiles_Export_Files `json:"files" graphql:"files"`
+	Format       enums.ExportFormat              `json:"format" graphql:"format"`
+	ID           string                          `json:"id" graphql:"id"`
+	Status       enums.ExportStatus              `json:"status" graphql:"status"`
+}
+
+func (t *GetExportWithFiles_Export) GetErrorMessage() *string {
+	if t == nil {
+		t = &GetExportWithFiles_Export{}
+	}
+	return t.ErrorMessage
+}
+func (t *GetExportWithFiles_Export) GetExportType() *enums.ExportType {
+	if t == nil {
+		t = &GetExportWithFiles_Export{}
+	}
+	return &t.ExportType
+}
+func (t *GetExportWithFiles_Export) GetFiles() *GetExportWithFiles_Export_Files {
+	if t == nil {
+		t = &GetExportWithFiles_Export{}
+	}
+	return &t.Files
+}
+func (t *GetExportWithFiles_Export) GetFormat() *enums.ExportFormat {
+	if t == nil {
+		t = &GetExportWithFiles_Export{}
+	}
+	return &t.Format
+}
+func (t *GetExportWithFiles_Export) GetID() string {
+	if t == nil {
+		t = &GetExportWithFiles_Export{}
+	}
+	return t.ID
+}
+func (t *GetExportWithFiles_Export) GetStatus() *enums.ExportStatus {
+	if t == nil {
+		t = &GetExportWithFiles_Export{}
+	}
+	return &t.Status
 }
 
 type DeleteFile_DeleteFile struct {
@@ -45162,6 +45541,74 @@ func (t *GetFiles_Files) GetTotalCount() int64 {
 		t = &GetFiles_Files{}
 	}
 	return t.TotalCount
+}
+
+type GetFilesWithDownloadURL_Files_Edges_Node struct {
+	DetectedContentType string  `json:"detectedContentType" graphql:"detectedContentType"`
+	DownloadURL         *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID                  string  `json:"id" graphql:"id"`
+	Md5Hash             *string `json:"md5Hash,omitempty" graphql:"md5Hash"`
+	ProvidedFileName    string  `json:"providedFileName" graphql:"providedFileName"`
+	ProvidedFileSize    *int64  `json:"providedFileSize,omitempty" graphql:"providedFileSize"`
+}
+
+func (t *GetFilesWithDownloadURL_Files_Edges_Node) GetDetectedContentType() string {
+	if t == nil {
+		t = &GetFilesWithDownloadURL_Files_Edges_Node{}
+	}
+	return t.DetectedContentType
+}
+func (t *GetFilesWithDownloadURL_Files_Edges_Node) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetFilesWithDownloadURL_Files_Edges_Node{}
+	}
+	return t.DownloadURL
+}
+func (t *GetFilesWithDownloadURL_Files_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetFilesWithDownloadURL_Files_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetFilesWithDownloadURL_Files_Edges_Node) GetMd5Hash() *string {
+	if t == nil {
+		t = &GetFilesWithDownloadURL_Files_Edges_Node{}
+	}
+	return t.Md5Hash
+}
+func (t *GetFilesWithDownloadURL_Files_Edges_Node) GetProvidedFileName() string {
+	if t == nil {
+		t = &GetFilesWithDownloadURL_Files_Edges_Node{}
+	}
+	return t.ProvidedFileName
+}
+func (t *GetFilesWithDownloadURL_Files_Edges_Node) GetProvidedFileSize() *int64 {
+	if t == nil {
+		t = &GetFilesWithDownloadURL_Files_Edges_Node{}
+	}
+	return t.ProvidedFileSize
+}
+
+type GetFilesWithDownloadURL_Files_Edges struct {
+	Node *GetFilesWithDownloadURL_Files_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetFilesWithDownloadURL_Files_Edges) GetNode() *GetFilesWithDownloadURL_Files_Edges_Node {
+	if t == nil {
+		t = &GetFilesWithDownloadURL_Files_Edges{}
+	}
+	return t.Node
+}
+
+type GetFilesWithDownloadURL_Files struct {
+	Edges []*GetFilesWithDownloadURL_Files_Edges `json:"edges,omitempty" graphql:"edges"`
+}
+
+func (t *GetFilesWithDownloadURL_Files) GetEdges() []*GetFilesWithDownloadURL_Files_Edges {
+	if t == nil {
+		t = &GetFilesWithDownloadURL_Files{}
+	}
+	return t.Edges
 }
 
 type CreateBulkCSVFinding_CreateBulkCSVFinding_Findings struct {
@@ -56404,6 +56851,53 @@ func (t *UpdateIdentityHolder_UpdateIdentityHolder) GetIdentityHolder() *UpdateI
 		t = &UpdateIdentityHolder_UpdateIdentityHolder{}
 	}
 	return &t.IdentityHolder
+}
+
+type GetIdentityHolderNames_IdentityHolders_Edges_Node struct {
+	Email    string `json:"email" graphql:"email"`
+	FullName string `json:"fullName" graphql:"fullName"`
+	ID       string `json:"id" graphql:"id"`
+}
+
+func (t *GetIdentityHolderNames_IdentityHolders_Edges_Node) GetEmail() string {
+	if t == nil {
+		t = &GetIdentityHolderNames_IdentityHolders_Edges_Node{}
+	}
+	return t.Email
+}
+func (t *GetIdentityHolderNames_IdentityHolders_Edges_Node) GetFullName() string {
+	if t == nil {
+		t = &GetIdentityHolderNames_IdentityHolders_Edges_Node{}
+	}
+	return t.FullName
+}
+func (t *GetIdentityHolderNames_IdentityHolders_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetIdentityHolderNames_IdentityHolders_Edges_Node{}
+	}
+	return t.ID
+}
+
+type GetIdentityHolderNames_IdentityHolders_Edges struct {
+	Node *GetIdentityHolderNames_IdentityHolders_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetIdentityHolderNames_IdentityHolders_Edges) GetNode() *GetIdentityHolderNames_IdentityHolders_Edges_Node {
+	if t == nil {
+		t = &GetIdentityHolderNames_IdentityHolders_Edges{}
+	}
+	return t.Node
+}
+
+type GetIdentityHolderNames_IdentityHolders struct {
+	Edges []*GetIdentityHolderNames_IdentityHolders_Edges `json:"edges,omitempty" graphql:"edges"`
+}
+
+func (t *GetIdentityHolderNames_IdentityHolders) GetEdges() []*GetIdentityHolderNames_IdentityHolders_Edges {
+	if t == nil {
+		t = &GetIdentityHolderNames_IdentityHolders{}
+	}
+	return t.Edges
 }
 
 type DeleteIntegration_DeleteIntegration struct {
@@ -111061,21 +111555,21 @@ func (t *CreateBulkTemplate_CreateBulkTemplate) GetTemplates() []*CreateBulkTemp
 }
 
 type CreateTemplate_CreateTemplate_Template_Files_Edges_Node struct {
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
+func (t *CreateTemplate_CreateTemplate_Template_Files_Edges_Node) GetDownloadURL() *string {
+	if t == nil {
+		t = &CreateTemplate_CreateTemplate_Template_Files_Edges_Node{}
+	}
+	return t.DownloadURL
+}
 func (t *CreateTemplate_CreateTemplate_Template_Files_Edges_Node) GetID() string {
 	if t == nil {
 		t = &CreateTemplate_CreateTemplate_Template_Files_Edges_Node{}
 	}
 	return t.ID
-}
-func (t *CreateTemplate_CreateTemplate_Template_Files_Edges_Node) GetPresignedURL() *string {
-	if t == nil {
-		t = &CreateTemplate_CreateTemplate_Template_Files_Edges_Node{}
-	}
-	return t.PresignedURL
 }
 
 type CreateTemplate_CreateTemplate_Template_Files_Edges struct {
@@ -111257,21 +111751,21 @@ func (t *GetAllTemplates_Templates_PageInfo) GetStartCursor() *string {
 }
 
 type GetAllTemplates_Templates_Edges_Node_Files_Edges_Node struct {
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
+func (t *GetAllTemplates_Templates_Edges_Node_Files_Edges_Node) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetAllTemplates_Templates_Edges_Node_Files_Edges_Node{}
+	}
+	return t.DownloadURL
+}
 func (t *GetAllTemplates_Templates_Edges_Node_Files_Edges_Node) GetID() string {
 	if t == nil {
 		t = &GetAllTemplates_Templates_Edges_Node_Files_Edges_Node{}
 	}
 	return t.ID
-}
-func (t *GetAllTemplates_Templates_Edges_Node_Files_Edges_Node) GetPresignedURL() *string {
-	if t == nil {
-		t = &GetAllTemplates_Templates_Edges_Node_Files_Edges_Node{}
-	}
-	return t.PresignedURL
 }
 
 type GetAllTemplates_Templates_Edges_Node_Files_Edges struct {
@@ -111435,21 +111929,21 @@ func (t *GetAllTemplates_Templates) GetTotalCount() int64 {
 }
 
 type GetTemplateByID_Template_Files_Edges_Node struct {
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
+func (t *GetTemplateByID_Template_Files_Edges_Node) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetTemplateByID_Template_Files_Edges_Node{}
+	}
+	return t.DownloadURL
+}
 func (t *GetTemplateByID_Template_Files_Edges_Node) GetID() string {
 	if t == nil {
 		t = &GetTemplateByID_Template_Files_Edges_Node{}
 	}
 	return t.ID
-}
-func (t *GetTemplateByID_Template_Files_Edges_Node) GetPresignedURL() *string {
-	if t == nil {
-		t = &GetTemplateByID_Template_Files_Edges_Node{}
-	}
-	return t.PresignedURL
 }
 
 type GetTemplateByID_Template_Files_Edges struct {
@@ -111609,21 +112103,21 @@ func (t *GetTemplates_Templates_PageInfo) GetStartCursor() *string {
 }
 
 type GetTemplates_Templates_Edges_Node_Files_Edges_Node struct {
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
+func (t *GetTemplates_Templates_Edges_Node_Files_Edges_Node) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetTemplates_Templates_Edges_Node_Files_Edges_Node{}
+	}
+	return t.DownloadURL
+}
 func (t *GetTemplates_Templates_Edges_Node_Files_Edges_Node) GetID() string {
 	if t == nil {
 		t = &GetTemplates_Templates_Edges_Node_Files_Edges_Node{}
 	}
 	return t.ID
-}
-func (t *GetTemplates_Templates_Edges_Node_Files_Edges_Node) GetPresignedURL() *string {
-	if t == nil {
-		t = &GetTemplates_Templates_Edges_Node_Files_Edges_Node{}
-	}
-	return t.PresignedURL
 }
 
 type GetTemplates_Templates_Edges_Node_Files_Edges struct {
@@ -111787,21 +112281,21 @@ func (t *GetTemplates_Templates) GetTotalCount() int64 {
 }
 
 type UpdateTemplate_UpdateTemplate_Template_Files_Edges_Node struct {
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
+func (t *UpdateTemplate_UpdateTemplate_Template_Files_Edges_Node) GetDownloadURL() *string {
+	if t == nil {
+		t = &UpdateTemplate_UpdateTemplate_Template_Files_Edges_Node{}
+	}
+	return t.DownloadURL
+}
 func (t *UpdateTemplate_UpdateTemplate_Template_Files_Edges_Node) GetID() string {
 	if t == nil {
 		t = &UpdateTemplate_UpdateTemplate_Template_Files_Edges_Node{}
 	}
 	return t.ID
-}
-func (t *UpdateTemplate_UpdateTemplate_Template_Files_Edges_Node) GetPresignedURL() *string {
-	if t == nil {
-		t = &UpdateTemplate_UpdateTemplate_Template_Files_Edges_Node{}
-	}
-	return t.PresignedURL
 }
 
 type UpdateTemplate_UpdateTemplate_Template_Files_Edges struct {
@@ -112381,25 +112875,25 @@ func (t *CreateTrustCenter_CreateTrustCenter_TrustCenter_CustomDomain) GetDNSVer
 }
 
 type CreateTrustCenter_CreateTrustCenter_TrustCenter_Setting_LogoFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *CreateTrustCenter_CreateTrustCenter_TrustCenter_Setting_LogoFile) GetPresignedURL() *string {
+func (t *CreateTrustCenter_CreateTrustCenter_TrustCenter_Setting_LogoFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &CreateTrustCenter_CreateTrustCenter_TrustCenter_Setting_LogoFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type CreateTrustCenter_CreateTrustCenter_TrustCenter_Setting_FaviconFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *CreateTrustCenter_CreateTrustCenter_TrustCenter_Setting_FaviconFile) GetPresignedURL() *string {
+func (t *CreateTrustCenter_CreateTrustCenter_TrustCenter_Setting_FaviconFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &CreateTrustCenter_CreateTrustCenter_TrustCenter_Setting_FaviconFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type CreateTrustCenter_CreateTrustCenter_TrustCenter_Setting struct {
@@ -112707,25 +113201,25 @@ func (t *GetAllTrustCenters_TrustCenters_Edges_Node_CustomDomain) GetDNSVerifica
 }
 
 type GetAllTrustCenters_TrustCenters_Edges_Node_Setting_LogoFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *GetAllTrustCenters_TrustCenters_Edges_Node_Setting_LogoFile) GetPresignedURL() *string {
+func (t *GetAllTrustCenters_TrustCenters_Edges_Node_Setting_LogoFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &GetAllTrustCenters_TrustCenters_Edges_Node_Setting_LogoFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type GetAllTrustCenters_TrustCenters_Edges_Node_Setting_FaviconFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *GetAllTrustCenters_TrustCenters_Edges_Node_Setting_FaviconFile) GetPresignedURL() *string {
+func (t *GetAllTrustCenters_TrustCenters_Edges_Node_Setting_FaviconFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &GetAllTrustCenters_TrustCenters_Edges_Node_Setting_FaviconFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type GetAllTrustCenters_TrustCenters_Edges_Node_Setting struct {
@@ -112852,25 +113346,25 @@ func (t *GetAllTrustCenters_TrustCenters_Edges_Node_Setting) GetTitle() *string 
 }
 
 type GetAllTrustCenters_TrustCenters_Edges_Node_PreviewSetting_LogoFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *GetAllTrustCenters_TrustCenters_Edges_Node_PreviewSetting_LogoFile) GetPresignedURL() *string {
+func (t *GetAllTrustCenters_TrustCenters_Edges_Node_PreviewSetting_LogoFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &GetAllTrustCenters_TrustCenters_Edges_Node_PreviewSetting_LogoFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type GetAllTrustCenters_TrustCenters_Edges_Node_PreviewSetting_FaviconFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *GetAllTrustCenters_TrustCenters_Edges_Node_PreviewSetting_FaviconFile) GetPresignedURL() *string {
+func (t *GetAllTrustCenters_TrustCenters_Edges_Node_PreviewSetting_FaviconFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &GetAllTrustCenters_TrustCenters_Edges_Node_PreviewSetting_FaviconFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type GetAllTrustCenters_TrustCenters_Edges_Node_PreviewSetting struct {
@@ -113235,25 +113729,25 @@ func (t *GetTrustCenterByID_TrustCenter_PreviewDomain) GetDNSVerification() *Get
 }
 
 type GetTrustCenterByID_TrustCenter_Setting_LogoFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *GetTrustCenterByID_TrustCenter_Setting_LogoFile) GetPresignedURL() *string {
+func (t *GetTrustCenterByID_TrustCenter_Setting_LogoFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &GetTrustCenterByID_TrustCenter_Setting_LogoFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type GetTrustCenterByID_TrustCenter_Setting_FaviconFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *GetTrustCenterByID_TrustCenter_Setting_FaviconFile) GetPresignedURL() *string {
+func (t *GetTrustCenterByID_TrustCenter_Setting_FaviconFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &GetTrustCenterByID_TrustCenter_Setting_FaviconFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type GetTrustCenterByID_TrustCenter_Setting struct {
@@ -113387,25 +113881,25 @@ func (t *GetTrustCenterByID_TrustCenter_Setting) GetTitle() *string {
 }
 
 type GetTrustCenterByID_TrustCenter_PreviewSetting_LogoFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *GetTrustCenterByID_TrustCenter_PreviewSetting_LogoFile) GetPresignedURL() *string {
+func (t *GetTrustCenterByID_TrustCenter_PreviewSetting_LogoFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &GetTrustCenterByID_TrustCenter_PreviewSetting_LogoFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type GetTrustCenterByID_TrustCenter_PreviewSetting_FaviconFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *GetTrustCenterByID_TrustCenter_PreviewSetting_FaviconFile) GetPresignedURL() *string {
+func (t *GetTrustCenterByID_TrustCenter_PreviewSetting_FaviconFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &GetTrustCenterByID_TrustCenter_PreviewSetting_FaviconFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type GetTrustCenterByID_TrustCenter_PreviewSetting struct {
@@ -113733,25 +114227,25 @@ func (t *GetTrustCenters_TrustCenters_Edges_Node_CustomDomain) GetDNSVerificatio
 }
 
 type GetTrustCenters_TrustCenters_Edges_Node_Setting_LogoFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *GetTrustCenters_TrustCenters_Edges_Node_Setting_LogoFile) GetPresignedURL() *string {
+func (t *GetTrustCenters_TrustCenters_Edges_Node_Setting_LogoFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &GetTrustCenters_TrustCenters_Edges_Node_Setting_LogoFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type GetTrustCenters_TrustCenters_Edges_Node_Setting_FaviconFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *GetTrustCenters_TrustCenters_Edges_Node_Setting_FaviconFile) GetPresignedURL() *string {
+func (t *GetTrustCenters_TrustCenters_Edges_Node_Setting_FaviconFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &GetTrustCenters_TrustCenters_Edges_Node_Setting_FaviconFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type GetTrustCenters_TrustCenters_Edges_Node_Setting struct {
@@ -113878,25 +114372,25 @@ func (t *GetTrustCenters_TrustCenters_Edges_Node_Setting) GetTitle() *string {
 }
 
 type GetTrustCenters_TrustCenters_Edges_Node_PreviewSetting_LogoFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *GetTrustCenters_TrustCenters_Edges_Node_PreviewSetting_LogoFile) GetPresignedURL() *string {
+func (t *GetTrustCenters_TrustCenters_Edges_Node_PreviewSetting_LogoFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &GetTrustCenters_TrustCenters_Edges_Node_PreviewSetting_LogoFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type GetTrustCenters_TrustCenters_Edges_Node_PreviewSetting_FaviconFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *GetTrustCenters_TrustCenters_Edges_Node_PreviewSetting_FaviconFile) GetPresignedURL() *string {
+func (t *GetTrustCenters_TrustCenters_Edges_Node_PreviewSetting_FaviconFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &GetTrustCenters_TrustCenters_Edges_Node_PreviewSetting_FaviconFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type GetTrustCenters_TrustCenters_Edges_Node_PreviewSetting struct {
@@ -114158,25 +114652,25 @@ func (t *UpdateTrustCenter_UpdateTrustCenter_TrustCenter_CustomDomain) GetDNSVer
 }
 
 type UpdateTrustCenter_UpdateTrustCenter_TrustCenter_Setting_LogoFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *UpdateTrustCenter_UpdateTrustCenter_TrustCenter_Setting_LogoFile) GetPresignedURL() *string {
+func (t *UpdateTrustCenter_UpdateTrustCenter_TrustCenter_Setting_LogoFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &UpdateTrustCenter_UpdateTrustCenter_TrustCenter_Setting_LogoFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type UpdateTrustCenter_UpdateTrustCenter_TrustCenter_Setting_FaviconFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *UpdateTrustCenter_UpdateTrustCenter_TrustCenter_Setting_FaviconFile) GetPresignedURL() *string {
+func (t *UpdateTrustCenter_UpdateTrustCenter_TrustCenter_Setting_FaviconFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &UpdateTrustCenter_UpdateTrustCenter_TrustCenter_Setting_FaviconFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type UpdateTrustCenter_UpdateTrustCenter_TrustCenter_Setting struct {
@@ -115549,11 +116043,17 @@ func (t *CreateTrustCenterDoc_CreateTrustCenterDoc_TrustCenterDoc_Standard) GetS
 }
 
 type CreateTrustCenterDoc_CreateTrustCenterDoc_TrustCenterDoc_File struct {
-	ID           string  `json:"id" graphql:"id"`
-	Md5Hash      *string `json:"md5Hash,omitempty" graphql:"md5Hash"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
+	Md5Hash     *string `json:"md5Hash,omitempty" graphql:"md5Hash"`
 }
 
+func (t *CreateTrustCenterDoc_CreateTrustCenterDoc_TrustCenterDoc_File) GetDownloadURL() *string {
+	if t == nil {
+		t = &CreateTrustCenterDoc_CreateTrustCenterDoc_TrustCenterDoc_File{}
+	}
+	return t.DownloadURL
+}
 func (t *CreateTrustCenterDoc_CreateTrustCenterDoc_TrustCenterDoc_File) GetID() string {
 	if t == nil {
 		t = &CreateTrustCenterDoc_CreateTrustCenterDoc_TrustCenterDoc_File{}
@@ -115566,20 +116066,20 @@ func (t *CreateTrustCenterDoc_CreateTrustCenterDoc_TrustCenterDoc_File) GetMd5Ha
 	}
 	return t.Md5Hash
 }
-func (t *CreateTrustCenterDoc_CreateTrustCenterDoc_TrustCenterDoc_File) GetPresignedURL() *string {
-	if t == nil {
-		t = &CreateTrustCenterDoc_CreateTrustCenterDoc_TrustCenterDoc_File{}
-	}
-	return t.PresignedURL
-}
 
 type CreateTrustCenterDoc_CreateTrustCenterDoc_TrustCenterDoc_OriginalFile struct {
+	DownloadURL      *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 	ID               string  `json:"id" graphql:"id"`
 	Md5Hash          *string `json:"md5Hash,omitempty" graphql:"md5Hash"`
-	PresignedURL     *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
 	ProvidedFileName string  `json:"providedFileName" graphql:"providedFileName"`
 }
 
+func (t *CreateTrustCenterDoc_CreateTrustCenterDoc_TrustCenterDoc_OriginalFile) GetDownloadURL() *string {
+	if t == nil {
+		t = &CreateTrustCenterDoc_CreateTrustCenterDoc_TrustCenterDoc_OriginalFile{}
+	}
+	return t.DownloadURL
+}
 func (t *CreateTrustCenterDoc_CreateTrustCenterDoc_TrustCenterDoc_OriginalFile) GetID() string {
 	if t == nil {
 		t = &CreateTrustCenterDoc_CreateTrustCenterDoc_TrustCenterDoc_OriginalFile{}
@@ -115591,12 +116091,6 @@ func (t *CreateTrustCenterDoc_CreateTrustCenterDoc_TrustCenterDoc_OriginalFile) 
 		t = &CreateTrustCenterDoc_CreateTrustCenterDoc_TrustCenterDoc_OriginalFile{}
 	}
 	return t.Md5Hash
-}
-func (t *CreateTrustCenterDoc_CreateTrustCenterDoc_TrustCenterDoc_OriginalFile) GetPresignedURL() *string {
-	if t == nil {
-		t = &CreateTrustCenterDoc_CreateTrustCenterDoc_TrustCenterDoc_OriginalFile{}
-	}
-	return t.PresignedURL
 }
 func (t *CreateTrustCenterDoc_CreateTrustCenterDoc_TrustCenterDoc_OriginalFile) GetProvidedFileName() string {
 	if t == nil {
@@ -115776,11 +116270,17 @@ func (t *GetAllTrustCenterDocs_TrustCenterDocs_PageInfo) GetStartCursor() *strin
 }
 
 type GetAllTrustCenterDocs_TrustCenterDocs_Edges_Node_File struct {
-	ID           string  `json:"id" graphql:"id"`
-	Md5Hash      *string `json:"md5Hash,omitempty" graphql:"md5Hash"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
+	Md5Hash     *string `json:"md5Hash,omitempty" graphql:"md5Hash"`
 }
 
+func (t *GetAllTrustCenterDocs_TrustCenterDocs_Edges_Node_File) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetAllTrustCenterDocs_TrustCenterDocs_Edges_Node_File{}
+	}
+	return t.DownloadURL
+}
 func (t *GetAllTrustCenterDocs_TrustCenterDocs_Edges_Node_File) GetID() string {
 	if t == nil {
 		t = &GetAllTrustCenterDocs_TrustCenterDocs_Edges_Node_File{}
@@ -115793,20 +116293,20 @@ func (t *GetAllTrustCenterDocs_TrustCenterDocs_Edges_Node_File) GetMd5Hash() *st
 	}
 	return t.Md5Hash
 }
-func (t *GetAllTrustCenterDocs_TrustCenterDocs_Edges_Node_File) GetPresignedURL() *string {
-	if t == nil {
-		t = &GetAllTrustCenterDocs_TrustCenterDocs_Edges_Node_File{}
-	}
-	return t.PresignedURL
-}
 
 type GetAllTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile struct {
+	DownloadURL      *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 	ID               string  `json:"id" graphql:"id"`
 	Md5Hash          *string `json:"md5Hash,omitempty" graphql:"md5Hash"`
-	PresignedURL     *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
 	ProvidedFileName string  `json:"providedFileName" graphql:"providedFileName"`
 }
 
+func (t *GetAllTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetAllTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile{}
+	}
+	return t.DownloadURL
+}
 func (t *GetAllTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile) GetID() string {
 	if t == nil {
 		t = &GetAllTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile{}
@@ -115818,12 +116318,6 @@ func (t *GetAllTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile) GetMd5Ha
 		t = &GetAllTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile{}
 	}
 	return t.Md5Hash
-}
-func (t *GetAllTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile) GetPresignedURL() *string {
-	if t == nil {
-		t = &GetAllTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile{}
-	}
-	return t.PresignedURL
 }
 func (t *GetAllTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile) GetProvidedFileName() string {
 	if t == nil {
@@ -115996,11 +116490,17 @@ func (t *GetTrustCenterDocByID_TrustCenterDoc_Standard) GetShortName() *string {
 }
 
 type GetTrustCenterDocByID_TrustCenterDoc_File struct {
-	ID           string  `json:"id" graphql:"id"`
-	Md5Hash      *string `json:"md5Hash,omitempty" graphql:"md5Hash"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
+	Md5Hash     *string `json:"md5Hash,omitempty" graphql:"md5Hash"`
 }
 
+func (t *GetTrustCenterDocByID_TrustCenterDoc_File) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetTrustCenterDocByID_TrustCenterDoc_File{}
+	}
+	return t.DownloadURL
+}
 func (t *GetTrustCenterDocByID_TrustCenterDoc_File) GetID() string {
 	if t == nil {
 		t = &GetTrustCenterDocByID_TrustCenterDoc_File{}
@@ -116013,20 +116513,20 @@ func (t *GetTrustCenterDocByID_TrustCenterDoc_File) GetMd5Hash() *string {
 	}
 	return t.Md5Hash
 }
-func (t *GetTrustCenterDocByID_TrustCenterDoc_File) GetPresignedURL() *string {
-	if t == nil {
-		t = &GetTrustCenterDocByID_TrustCenterDoc_File{}
-	}
-	return t.PresignedURL
-}
 
 type GetTrustCenterDocByID_TrustCenterDoc_OriginalFile struct {
+	DownloadURL      *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 	ID               string  `json:"id" graphql:"id"`
 	Md5Hash          *string `json:"md5Hash,omitempty" graphql:"md5Hash"`
-	PresignedURL     *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
 	ProvidedFileName string  `json:"providedFileName" graphql:"providedFileName"`
 }
 
+func (t *GetTrustCenterDocByID_TrustCenterDoc_OriginalFile) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetTrustCenterDocByID_TrustCenterDoc_OriginalFile{}
+	}
+	return t.DownloadURL
+}
 func (t *GetTrustCenterDocByID_TrustCenterDoc_OriginalFile) GetID() string {
 	if t == nil {
 		t = &GetTrustCenterDocByID_TrustCenterDoc_OriginalFile{}
@@ -116038,12 +116538,6 @@ func (t *GetTrustCenterDocByID_TrustCenterDoc_OriginalFile) GetMd5Hash() *string
 		t = &GetTrustCenterDocByID_TrustCenterDoc_OriginalFile{}
 	}
 	return t.Md5Hash
-}
-func (t *GetTrustCenterDocByID_TrustCenterDoc_OriginalFile) GetPresignedURL() *string {
-	if t == nil {
-		t = &GetTrustCenterDocByID_TrustCenterDoc_OriginalFile{}
-	}
-	return t.PresignedURL
 }
 func (t *GetTrustCenterDocByID_TrustCenterDoc_OriginalFile) GetProvidedFileName() string {
 	if t == nil {
@@ -116222,11 +116716,17 @@ func (t *GetTrustCenterDocs_TrustCenterDocs_PageInfo) GetStartCursor() *string {
 }
 
 type GetTrustCenterDocs_TrustCenterDocs_Edges_Node_File struct {
-	ID           string  `json:"id" graphql:"id"`
-	Md5Hash      *string `json:"md5Hash,omitempty" graphql:"md5Hash"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
+	Md5Hash     *string `json:"md5Hash,omitempty" graphql:"md5Hash"`
 }
 
+func (t *GetTrustCenterDocs_TrustCenterDocs_Edges_Node_File) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetTrustCenterDocs_TrustCenterDocs_Edges_Node_File{}
+	}
+	return t.DownloadURL
+}
 func (t *GetTrustCenterDocs_TrustCenterDocs_Edges_Node_File) GetID() string {
 	if t == nil {
 		t = &GetTrustCenterDocs_TrustCenterDocs_Edges_Node_File{}
@@ -116239,20 +116739,20 @@ func (t *GetTrustCenterDocs_TrustCenterDocs_Edges_Node_File) GetMd5Hash() *strin
 	}
 	return t.Md5Hash
 }
-func (t *GetTrustCenterDocs_TrustCenterDocs_Edges_Node_File) GetPresignedURL() *string {
-	if t == nil {
-		t = &GetTrustCenterDocs_TrustCenterDocs_Edges_Node_File{}
-	}
-	return t.PresignedURL
-}
 
 type GetTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile struct {
+	DownloadURL      *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 	ID               string  `json:"id" graphql:"id"`
 	Md5Hash          *string `json:"md5Hash,omitempty" graphql:"md5Hash"`
-	PresignedURL     *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
 	ProvidedFileName string  `json:"providedFileName" graphql:"providedFileName"`
 }
 
+func (t *GetTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile{}
+	}
+	return t.DownloadURL
+}
 func (t *GetTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile) GetID() string {
 	if t == nil {
 		t = &GetTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile{}
@@ -116264,12 +116764,6 @@ func (t *GetTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile) GetMd5Hash(
 		t = &GetTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile{}
 	}
 	return t.Md5Hash
-}
-func (t *GetTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile) GetPresignedURL() *string {
-	if t == nil {
-		t = &GetTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile{}
-	}
-	return t.PresignedURL
 }
 func (t *GetTrustCenterDocs_TrustCenterDocs_Edges_Node_OriginalFile) GetProvidedFileName() string {
 	if t == nil {
@@ -116442,11 +116936,17 @@ func (t *UpdateTrustCenterDoc_UpdateTrustCenterDoc_TrustCenterDoc_Standard) GetS
 }
 
 type UpdateTrustCenterDoc_UpdateTrustCenterDoc_TrustCenterDoc_File struct {
-	ID           string  `json:"id" graphql:"id"`
-	Md5Hash      *string `json:"md5Hash,omitempty" graphql:"md5Hash"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
+	Md5Hash     *string `json:"md5Hash,omitempty" graphql:"md5Hash"`
 }
 
+func (t *UpdateTrustCenterDoc_UpdateTrustCenterDoc_TrustCenterDoc_File) GetDownloadURL() *string {
+	if t == nil {
+		t = &UpdateTrustCenterDoc_UpdateTrustCenterDoc_TrustCenterDoc_File{}
+	}
+	return t.DownloadURL
+}
 func (t *UpdateTrustCenterDoc_UpdateTrustCenterDoc_TrustCenterDoc_File) GetID() string {
 	if t == nil {
 		t = &UpdateTrustCenterDoc_UpdateTrustCenterDoc_TrustCenterDoc_File{}
@@ -116459,20 +116959,20 @@ func (t *UpdateTrustCenterDoc_UpdateTrustCenterDoc_TrustCenterDoc_File) GetMd5Ha
 	}
 	return t.Md5Hash
 }
-func (t *UpdateTrustCenterDoc_UpdateTrustCenterDoc_TrustCenterDoc_File) GetPresignedURL() *string {
-	if t == nil {
-		t = &UpdateTrustCenterDoc_UpdateTrustCenterDoc_TrustCenterDoc_File{}
-	}
-	return t.PresignedURL
-}
 
 type UpdateTrustCenterDoc_UpdateTrustCenterDoc_TrustCenterDoc_OriginalFile struct {
+	DownloadURL      *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 	ID               string  `json:"id" graphql:"id"`
 	Md5Hash          *string `json:"md5Hash,omitempty" graphql:"md5Hash"`
-	PresignedURL     *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
 	ProvidedFileName string  `json:"providedFileName" graphql:"providedFileName"`
 }
 
+func (t *UpdateTrustCenterDoc_UpdateTrustCenterDoc_TrustCenterDoc_OriginalFile) GetDownloadURL() *string {
+	if t == nil {
+		t = &UpdateTrustCenterDoc_UpdateTrustCenterDoc_TrustCenterDoc_OriginalFile{}
+	}
+	return t.DownloadURL
+}
 func (t *UpdateTrustCenterDoc_UpdateTrustCenterDoc_TrustCenterDoc_OriginalFile) GetID() string {
 	if t == nil {
 		t = &UpdateTrustCenterDoc_UpdateTrustCenterDoc_TrustCenterDoc_OriginalFile{}
@@ -116484,12 +116984,6 @@ func (t *UpdateTrustCenterDoc_UpdateTrustCenterDoc_TrustCenterDoc_OriginalFile) 
 		t = &UpdateTrustCenterDoc_UpdateTrustCenterDoc_TrustCenterDoc_OriginalFile{}
 	}
 	return t.Md5Hash
-}
-func (t *UpdateTrustCenterDoc_UpdateTrustCenterDoc_TrustCenterDoc_OriginalFile) GetPresignedURL() *string {
-	if t == nil {
-		t = &UpdateTrustCenterDoc_UpdateTrustCenterDoc_TrustCenterDoc_OriginalFile{}
-	}
-	return t.PresignedURL
 }
 func (t *UpdateTrustCenterDoc_UpdateTrustCenterDoc_TrustCenterDoc_OriginalFile) GetProvidedFileName() string {
 	if t == nil {
@@ -116948,13 +117442,19 @@ func (t *CreateBulkTrustCenterEntity_CreateBulkTrustCenterEntity) GetTrustCenter
 }
 
 type CreateTrustCenterEntity_CreateTrustCenterEntity_TrustCenterEntity_LogoFile struct {
-	ID           string         `json:"id" graphql:"id"`
-	Md5Hash      *string        `json:"md5Hash,omitempty" graphql:"md5Hash"`
-	Metadata     map[string]any `json:"metadata,omitempty" graphql:"metadata"`
-	Name         *string        `json:"name,omitempty" graphql:"name"`
-	PresignedURL *string        `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string        `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string         `json:"id" graphql:"id"`
+	Md5Hash     *string        `json:"md5Hash,omitempty" graphql:"md5Hash"`
+	Metadata    map[string]any `json:"metadata,omitempty" graphql:"metadata"`
+	Name        *string        `json:"name,omitempty" graphql:"name"`
 }
 
+func (t *CreateTrustCenterEntity_CreateTrustCenterEntity_TrustCenterEntity_LogoFile) GetDownloadURL() *string {
+	if t == nil {
+		t = &CreateTrustCenterEntity_CreateTrustCenterEntity_TrustCenterEntity_LogoFile{}
+	}
+	return t.DownloadURL
+}
 func (t *CreateTrustCenterEntity_CreateTrustCenterEntity_TrustCenterEntity_LogoFile) GetID() string {
 	if t == nil {
 		t = &CreateTrustCenterEntity_CreateTrustCenterEntity_TrustCenterEntity_LogoFile{}
@@ -116978,12 +117478,6 @@ func (t *CreateTrustCenterEntity_CreateTrustCenterEntity_TrustCenterEntity_LogoF
 		t = &CreateTrustCenterEntity_CreateTrustCenterEntity_TrustCenterEntity_LogoFile{}
 	}
 	return t.Name
-}
-func (t *CreateTrustCenterEntity_CreateTrustCenterEntity_TrustCenterEntity_LogoFile) GetPresignedURL() *string {
-	if t == nil {
-		t = &CreateTrustCenterEntity_CreateTrustCenterEntity_TrustCenterEntity_LogoFile{}
-	}
-	return t.PresignedURL
 }
 
 type CreateTrustCenterEntity_CreateTrustCenterEntity_TrustCenterEntity struct {
@@ -117115,9 +117609,9 @@ func (t *GetAlltrustCenterEntities_TrustCenterEntities_PageInfo) GetStartCursor(
 }
 
 type GetAlltrustCenterEntities_TrustCenterEntities_Edges_Node_LogoFile struct {
-	Base64       *string `json:"base64,omitempty" graphql:"base64"`
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	Base64      *string `json:"base64,omitempty" graphql:"base64"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
 func (t *GetAlltrustCenterEntities_TrustCenterEntities_Edges_Node_LogoFile) GetBase64() *string {
@@ -117126,17 +117620,17 @@ func (t *GetAlltrustCenterEntities_TrustCenterEntities_Edges_Node_LogoFile) GetB
 	}
 	return t.Base64
 }
+func (t *GetAlltrustCenterEntities_TrustCenterEntities_Edges_Node_LogoFile) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetAlltrustCenterEntities_TrustCenterEntities_Edges_Node_LogoFile{}
+	}
+	return t.DownloadURL
+}
 func (t *GetAlltrustCenterEntities_TrustCenterEntities_Edges_Node_LogoFile) GetID() string {
 	if t == nil {
 		t = &GetAlltrustCenterEntities_TrustCenterEntities_Edges_Node_LogoFile{}
 	}
 	return t.ID
-}
-func (t *GetAlltrustCenterEntities_TrustCenterEntities_Edges_Node_LogoFile) GetPresignedURL() *string {
-	if t == nil {
-		t = &GetAlltrustCenterEntities_TrustCenterEntities_Edges_Node_LogoFile{}
-	}
-	return t.PresignedURL
 }
 
 type GetAlltrustCenterEntities_TrustCenterEntities_Edges_Node struct {
@@ -117282,9 +117776,9 @@ func (t *GetTrustCenterEntities_TrustCenterEntities_PageInfo) GetStartCursor() *
 }
 
 type GetTrustCenterEntities_TrustCenterEntities_Edges_Node_LogoFile struct {
-	Base64       *string `json:"base64,omitempty" graphql:"base64"`
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	Base64      *string `json:"base64,omitempty" graphql:"base64"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
 func (t *GetTrustCenterEntities_TrustCenterEntities_Edges_Node_LogoFile) GetBase64() *string {
@@ -117293,17 +117787,17 @@ func (t *GetTrustCenterEntities_TrustCenterEntities_Edges_Node_LogoFile) GetBase
 	}
 	return t.Base64
 }
+func (t *GetTrustCenterEntities_TrustCenterEntities_Edges_Node_LogoFile) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetTrustCenterEntities_TrustCenterEntities_Edges_Node_LogoFile{}
+	}
+	return t.DownloadURL
+}
 func (t *GetTrustCenterEntities_TrustCenterEntities_Edges_Node_LogoFile) GetID() string {
 	if t == nil {
 		t = &GetTrustCenterEntities_TrustCenterEntities_Edges_Node_LogoFile{}
 	}
 	return t.ID
-}
-func (t *GetTrustCenterEntities_TrustCenterEntities_Edges_Node_LogoFile) GetPresignedURL() *string {
-	if t == nil {
-		t = &GetTrustCenterEntities_TrustCenterEntities_Edges_Node_LogoFile{}
-	}
-	return t.PresignedURL
 }
 
 type GetTrustCenterEntities_TrustCenterEntities_Edges_Node struct {
@@ -117417,9 +117911,9 @@ func (t *GetTrustCenterEntities_TrustCenterEntities) GetTotalCount() int64 {
 }
 
 type GetTrustCenterEntityByID_TrustCenterEntity_LogoFile struct {
-	Base64       *string `json:"base64,omitempty" graphql:"base64"`
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	Base64      *string `json:"base64,omitempty" graphql:"base64"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
 func (t *GetTrustCenterEntityByID_TrustCenterEntity_LogoFile) GetBase64() *string {
@@ -117428,17 +117922,17 @@ func (t *GetTrustCenterEntityByID_TrustCenterEntity_LogoFile) GetBase64() *strin
 	}
 	return t.Base64
 }
+func (t *GetTrustCenterEntityByID_TrustCenterEntity_LogoFile) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetTrustCenterEntityByID_TrustCenterEntity_LogoFile{}
+	}
+	return t.DownloadURL
+}
 func (t *GetTrustCenterEntityByID_TrustCenterEntity_LogoFile) GetID() string {
 	if t == nil {
 		t = &GetTrustCenterEntityByID_TrustCenterEntity_LogoFile{}
 	}
 	return t.ID
-}
-func (t *GetTrustCenterEntityByID_TrustCenterEntity_LogoFile) GetPresignedURL() *string {
-	if t == nil {
-		t = &GetTrustCenterEntityByID_TrustCenterEntity_LogoFile{}
-	}
-	return t.PresignedURL
 }
 
 type GetTrustCenterEntityByID_TrustCenterEntity struct {
@@ -117530,13 +118024,19 @@ func (t *GetTrustCenterEntityByID_TrustCenterEntity) GetURL() *string {
 }
 
 type UpdateTrustCenterEntity_UpdateTrustCenterEntity_TrustCenterEntity_LogoFile struct {
-	ID           string         `json:"id" graphql:"id"`
-	Md5Hash      *string        `json:"md5Hash,omitempty" graphql:"md5Hash"`
-	Metadata     map[string]any `json:"metadata,omitempty" graphql:"metadata"`
-	Name         *string        `json:"name,omitempty" graphql:"name"`
-	PresignedURL *string        `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string        `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string         `json:"id" graphql:"id"`
+	Md5Hash     *string        `json:"md5Hash,omitempty" graphql:"md5Hash"`
+	Metadata    map[string]any `json:"metadata,omitempty" graphql:"metadata"`
+	Name        *string        `json:"name,omitempty" graphql:"name"`
 }
 
+func (t *UpdateTrustCenterEntity_UpdateTrustCenterEntity_TrustCenterEntity_LogoFile) GetDownloadURL() *string {
+	if t == nil {
+		t = &UpdateTrustCenterEntity_UpdateTrustCenterEntity_TrustCenterEntity_LogoFile{}
+	}
+	return t.DownloadURL
+}
 func (t *UpdateTrustCenterEntity_UpdateTrustCenterEntity_TrustCenterEntity_LogoFile) GetID() string {
 	if t == nil {
 		t = &UpdateTrustCenterEntity_UpdateTrustCenterEntity_TrustCenterEntity_LogoFile{}
@@ -117560,12 +118060,6 @@ func (t *UpdateTrustCenterEntity_UpdateTrustCenterEntity_TrustCenterEntity_LogoF
 		t = &UpdateTrustCenterEntity_UpdateTrustCenterEntity_TrustCenterEntity_LogoFile{}
 	}
 	return t.Name
-}
-func (t *UpdateTrustCenterEntity_UpdateTrustCenterEntity_TrustCenterEntity_LogoFile) GetPresignedURL() *string {
-	if t == nil {
-		t = &UpdateTrustCenterEntity_UpdateTrustCenterEntity_TrustCenterEntity_LogoFile{}
-	}
-	return t.PresignedURL
 }
 
 type UpdateTrustCenterEntity_UpdateTrustCenterEntity_TrustCenterEntity struct {
@@ -118730,21 +119224,21 @@ func (t *UpdateTrustCenterFAQ_UpdateTrustCenterFaq) GetTrustCenterFaq() *UpdateT
 }
 
 type CreateTrustCenterNda_CreateTrustCenterNda_Template_Files_Edges_Node struct {
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
+func (t *CreateTrustCenterNda_CreateTrustCenterNda_Template_Files_Edges_Node) GetDownloadURL() *string {
+	if t == nil {
+		t = &CreateTrustCenterNda_CreateTrustCenterNda_Template_Files_Edges_Node{}
+	}
+	return t.DownloadURL
+}
 func (t *CreateTrustCenterNda_CreateTrustCenterNda_Template_Files_Edges_Node) GetID() string {
 	if t == nil {
 		t = &CreateTrustCenterNda_CreateTrustCenterNda_Template_Files_Edges_Node{}
 	}
 	return t.ID
-}
-func (t *CreateTrustCenterNda_CreateTrustCenterNda_Template_Files_Edges_Node) GetPresignedURL() *string {
-	if t == nil {
-		t = &CreateTrustCenterNda_CreateTrustCenterNda_Template_Files_Edges_Node{}
-	}
-	return t.PresignedURL
 }
 
 type CreateTrustCenterNda_CreateTrustCenterNda_Template_Files_Edges struct {
@@ -118849,21 +119343,21 @@ func (t *SubmitTrustCenterNDAResponse_SubmitTrustCenterNDAResponse) GetDocumentD
 }
 
 type UpdateTrustCenterNda_UpdateTrustCenterNda_Template_Files_Edges_Node struct {
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
+func (t *UpdateTrustCenterNda_UpdateTrustCenterNda_Template_Files_Edges_Node) GetDownloadURL() *string {
+	if t == nil {
+		t = &UpdateTrustCenterNda_UpdateTrustCenterNda_Template_Files_Edges_Node{}
+	}
+	return t.DownloadURL
+}
 func (t *UpdateTrustCenterNda_UpdateTrustCenterNda_Template_Files_Edges_Node) GetID() string {
 	if t == nil {
 		t = &UpdateTrustCenterNda_UpdateTrustCenterNda_Template_Files_Edges_Node{}
 	}
 	return t.ID
-}
-func (t *UpdateTrustCenterNda_UpdateTrustCenterNda_Template_Files_Edges_Node) GetPresignedURL() *string {
-	if t == nil {
-		t = &UpdateTrustCenterNda_UpdateTrustCenterNda_Template_Files_Edges_Node{}
-	}
-	return t.PresignedURL
 }
 
 type UpdateTrustCenterNda_UpdateTrustCenterNda_Template_Files_Edges struct {
@@ -121680,14 +122174,14 @@ func (t *GetAllTrustCenterSubprocessors_TrustCenterSubprocessors_PageInfo) GetSt
 }
 
 type GetAllTrustCenterSubprocessors_TrustCenterSubprocessors_Edges_Node_Subprocessor_LogoFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *GetAllTrustCenterSubprocessors_TrustCenterSubprocessors_Edges_Node_Subprocessor_LogoFile) GetPresignedURL() *string {
+func (t *GetAllTrustCenterSubprocessors_TrustCenterSubprocessors_Edges_Node_Subprocessor_LogoFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &GetAllTrustCenterSubprocessors_TrustCenterSubprocessors_Edges_Node_Subprocessor_LogoFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type GetAllTrustCenterSubprocessors_TrustCenterSubprocessors_Edges_Node_Subprocessor struct {
@@ -121826,14 +122320,14 @@ func (t *GetAllTrustCenterSubprocessors_TrustCenterSubprocessors) GetTotalCount(
 }
 
 type GetTrustCenterSubprocessorByID_TrustCenterSubprocessor_Subprocessor_LogoFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *GetTrustCenterSubprocessorByID_TrustCenterSubprocessor_Subprocessor_LogoFile) GetPresignedURL() *string {
+func (t *GetTrustCenterSubprocessorByID_TrustCenterSubprocessor_Subprocessor_LogoFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &GetTrustCenterSubprocessorByID_TrustCenterSubprocessor_Subprocessor_LogoFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type GetTrustCenterSubprocessorByID_TrustCenterSubprocessor_Subprocessor struct {
@@ -121982,14 +122476,14 @@ func (t *GetTrustCenterSubprocessors_TrustCenterSubprocessors_PageInfo) GetStart
 }
 
 type GetTrustCenterSubprocessors_TrustCenterSubprocessors_Edges_Node_Subprocessor_LogoFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *GetTrustCenterSubprocessors_TrustCenterSubprocessors_Edges_Node_Subprocessor_LogoFile) GetPresignedURL() *string {
+func (t *GetTrustCenterSubprocessors_TrustCenterSubprocessors_Edges_Node_Subprocessor_LogoFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &GetTrustCenterSubprocessors_TrustCenterSubprocessors_Edges_Node_Subprocessor_LogoFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type GetTrustCenterSubprocessors_TrustCenterSubprocessors_Edges_Node_Subprocessor struct {
@@ -122128,14 +122622,14 @@ func (t *GetTrustCenterSubprocessors_TrustCenterSubprocessors) GetTotalCount() i
 }
 
 type UpdateBulkTrustCenterSubprocessor_UpdateBulkTrustCenterSubprocessor_TrustCenterSubprocessors_Subprocessor_LogoFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *UpdateBulkTrustCenterSubprocessor_UpdateBulkTrustCenterSubprocessor_TrustCenterSubprocessors_Subprocessor_LogoFile) GetPresignedURL() *string {
+func (t *UpdateBulkTrustCenterSubprocessor_UpdateBulkTrustCenterSubprocessor_TrustCenterSubprocessors_Subprocessor_LogoFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &UpdateBulkTrustCenterSubprocessor_UpdateBulkTrustCenterSubprocessor_TrustCenterSubprocessors_Subprocessor_LogoFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type UpdateBulkTrustCenterSubprocessor_UpdateBulkTrustCenterSubprocessor_TrustCenterSubprocessors_Subprocessor struct {
@@ -122263,14 +122757,14 @@ func (t *UpdateBulkTrustCenterSubprocessor_UpdateBulkTrustCenterSubprocessor) Ge
 }
 
 type UpdateTrustCenterSubprocessor_UpdateTrustCenterSubprocessor_TrustCenterSubprocessor_Subprocessor_LogoFile struct {
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
 }
 
-func (t *UpdateTrustCenterSubprocessor_UpdateTrustCenterSubprocessor_TrustCenterSubprocessor_Subprocessor_LogoFile) GetPresignedURL() *string {
+func (t *UpdateTrustCenterSubprocessor_UpdateTrustCenterSubprocessor_TrustCenterSubprocessor_Subprocessor_LogoFile) GetDownloadURL() *string {
 	if t == nil {
 		t = &UpdateTrustCenterSubprocessor_UpdateTrustCenterSubprocessor_TrustCenterSubprocessor_Subprocessor_LogoFile{}
 	}
-	return t.PresignedURL
+	return t.DownloadURL
 }
 
 type UpdateTrustCenterSubprocessor_UpdateTrustCenterSubprocessor_TrustCenterSubprocessor_Subprocessor struct {
@@ -122398,21 +122892,21 @@ func (t *UpdateTrustCenterSubprocessor_UpdateTrustCenterSubprocessor) GetTrustCe
 }
 
 type CreateTrustCenterWatermarkConfig_CreateTrustCenterWatermarkConfig_TrustCenterWatermarkConfig_File struct {
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
+func (t *CreateTrustCenterWatermarkConfig_CreateTrustCenterWatermarkConfig_TrustCenterWatermarkConfig_File) GetDownloadURL() *string {
+	if t == nil {
+		t = &CreateTrustCenterWatermarkConfig_CreateTrustCenterWatermarkConfig_TrustCenterWatermarkConfig_File{}
+	}
+	return t.DownloadURL
+}
 func (t *CreateTrustCenterWatermarkConfig_CreateTrustCenterWatermarkConfig_TrustCenterWatermarkConfig_File) GetID() string {
 	if t == nil {
 		t = &CreateTrustCenterWatermarkConfig_CreateTrustCenterWatermarkConfig_TrustCenterWatermarkConfig_File{}
 	}
 	return t.ID
-}
-func (t *CreateTrustCenterWatermarkConfig_CreateTrustCenterWatermarkConfig_TrustCenterWatermarkConfig_File) GetPresignedURL() *string {
-	if t == nil {
-		t = &CreateTrustCenterWatermarkConfig_CreateTrustCenterWatermarkConfig_TrustCenterWatermarkConfig_File{}
-	}
-	return t.PresignedURL
 }
 
 type CreateTrustCenterWatermarkConfig_CreateTrustCenterWatermarkConfig_TrustCenterWatermarkConfig struct {
@@ -122572,21 +123066,21 @@ func (t *GetAllTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs_PageInfo)
 }
 
 type GetAllTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs_Edges_Node_File struct {
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
+func (t *GetAllTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs_Edges_Node_File) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetAllTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs_Edges_Node_File{}
+	}
+	return t.DownloadURL
+}
 func (t *GetAllTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs_Edges_Node_File) GetID() string {
 	if t == nil {
 		t = &GetAllTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs_Edges_Node_File{}
 	}
 	return t.ID
-}
-func (t *GetAllTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs_Edges_Node_File) GetPresignedURL() *string {
-	if t == nil {
-		t = &GetAllTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs_Edges_Node_File{}
-	}
-	return t.PresignedURL
 }
 
 type GetAllTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs_Edges_Node struct {
@@ -122735,21 +123229,21 @@ func (t *GetAllTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs) GetTotal
 }
 
 type GetTrustCenterWatermarkConfigByID_TrustCenterWatermarkConfig_File struct {
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
+func (t *GetTrustCenterWatermarkConfigByID_TrustCenterWatermarkConfig_File) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetTrustCenterWatermarkConfigByID_TrustCenterWatermarkConfig_File{}
+	}
+	return t.DownloadURL
+}
 func (t *GetTrustCenterWatermarkConfigByID_TrustCenterWatermarkConfig_File) GetID() string {
 	if t == nil {
 		t = &GetTrustCenterWatermarkConfigByID_TrustCenterWatermarkConfig_File{}
 	}
 	return t.ID
-}
-func (t *GetTrustCenterWatermarkConfigByID_TrustCenterWatermarkConfig_File) GetPresignedURL() *string {
-	if t == nil {
-		t = &GetTrustCenterWatermarkConfigByID_TrustCenterWatermarkConfig_File{}
-	}
-	return t.PresignedURL
 }
 
 type GetTrustCenterWatermarkConfigByID_TrustCenterWatermarkConfig struct {
@@ -122901,21 +123395,21 @@ func (t *GetTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs_PageInfo) Ge
 }
 
 type GetTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs_Edges_Node_File struct {
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
+func (t *GetTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs_Edges_Node_File) GetDownloadURL() *string {
+	if t == nil {
+		t = &GetTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs_Edges_Node_File{}
+	}
+	return t.DownloadURL
+}
 func (t *GetTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs_Edges_Node_File) GetID() string {
 	if t == nil {
 		t = &GetTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs_Edges_Node_File{}
 	}
 	return t.ID
-}
-func (t *GetTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs_Edges_Node_File) GetPresignedURL() *string {
-	if t == nil {
-		t = &GetTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs_Edges_Node_File{}
-	}
-	return t.PresignedURL
 }
 
 type GetTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs_Edges_Node struct {
@@ -123064,21 +123558,21 @@ func (t *GetTrustCenterWatermarkConfigs_TrustCenterWatermarkConfigs) GetTotalCou
 }
 
 type UpdateTrustCenterWatermarkConfig_UpdateTrustCenterWatermarkConfig_TrustCenterWatermarkConfig_File struct {
-	ID           string  `json:"id" graphql:"id"`
-	PresignedURL *string `json:"presignedURL,omitempty" graphql:"presignedURL"`
+	DownloadURL *string `json:"downloadURL,omitempty" graphql:"downloadURL"`
+	ID          string  `json:"id" graphql:"id"`
 }
 
+func (t *UpdateTrustCenterWatermarkConfig_UpdateTrustCenterWatermarkConfig_TrustCenterWatermarkConfig_File) GetDownloadURL() *string {
+	if t == nil {
+		t = &UpdateTrustCenterWatermarkConfig_UpdateTrustCenterWatermarkConfig_TrustCenterWatermarkConfig_File{}
+	}
+	return t.DownloadURL
+}
 func (t *UpdateTrustCenterWatermarkConfig_UpdateTrustCenterWatermarkConfig_TrustCenterWatermarkConfig_File) GetID() string {
 	if t == nil {
 		t = &UpdateTrustCenterWatermarkConfig_UpdateTrustCenterWatermarkConfig_TrustCenterWatermarkConfig_File{}
 	}
 	return t.ID
-}
-func (t *UpdateTrustCenterWatermarkConfig_UpdateTrustCenterWatermarkConfig_TrustCenterWatermarkConfig_File) GetPresignedURL() *string {
-	if t == nil {
-		t = &UpdateTrustCenterWatermarkConfig_UpdateTrustCenterWatermarkConfig_TrustCenterWatermarkConfig_File{}
-	}
-	return t.PresignedURL
 }
 
 type UpdateTrustCenterWatermarkConfig_UpdateTrustCenterWatermarkConfig_TrustCenterWatermarkConfig struct {
@@ -139857,6 +140351,17 @@ func (t *GetEvidencesWithControls) GetEvidences() *GetEvidencesWithControls_Evid
 	return &t.Evidences
 }
 
+type GetEvidencesWithLinks struct {
+	Evidences GetEvidencesWithLinks_Evidences `json:"evidences" graphql:"evidences"`
+}
+
+func (t *GetEvidencesWithLinks) GetEvidences() *GetEvidencesWithLinks_Evidences {
+	if t == nil {
+		t = &GetEvidencesWithLinks{}
+	}
+	return &t.Evidences
+}
+
 type CreateExport struct {
 	CreateExport CreateExport_CreateExport `json:"createExport" graphql:"createExport"`
 }
@@ -139934,6 +140439,17 @@ func (t *UpdateExport) GetUpdateExport() *UpdateExport_UpdateExport {
 	return &t.UpdateExport
 }
 
+type GetExportWithFiles struct {
+	Export GetExportWithFiles_Export `json:"export" graphql:"export"`
+}
+
+func (t *GetExportWithFiles) GetExport() *GetExportWithFiles_Export {
+	if t == nil {
+		t = &GetExportWithFiles{}
+	}
+	return &t.Export
+}
+
 type DeleteFile struct {
 	DeleteFile DeleteFile_DeleteFile `json:"deleteFile" graphql:"deleteFile"`
 }
@@ -139974,6 +140490,17 @@ type GetFiles struct {
 func (t *GetFiles) GetFiles() *GetFiles_Files {
 	if t == nil {
 		t = &GetFiles{}
+	}
+	return &t.Files
+}
+
+type GetFilesWithDownloadURL struct {
+	Files GetFilesWithDownloadURL_Files `json:"files" graphql:"files"`
+}
+
+func (t *GetFilesWithDownloadURL) GetFiles() *GetFilesWithDownloadURL_Files {
+	if t == nil {
+		t = &GetFilesWithDownloadURL{}
 	}
 	return &t.Files
 }
@@ -140581,6 +141108,17 @@ func (t *UpdateIdentityHolder) GetUpdateIdentityHolder() *UpdateIdentityHolder_U
 		t = &UpdateIdentityHolder{}
 	}
 	return &t.UpdateIdentityHolder
+}
+
+type GetIdentityHolderNames struct {
+	IdentityHolders GetIdentityHolderNames_IdentityHolders `json:"identityHolders" graphql:"identityHolders"`
+}
+
+func (t *GetIdentityHolderNames) GetIdentityHolders() *GetIdentityHolderNames_IdentityHolders {
+	if t == nil {
+		t = &GetIdentityHolderNames{}
+	}
+	return &t.IdentityHolders
 }
 
 type DeleteIntegration struct {
@@ -156425,7 +156963,7 @@ const CreateEvidenceDocument = `mutation CreateEvidence ($input: CreateEvidenceI
 				edges {
 					node {
 						id
-						presignedURL
+						downloadURL
 					}
 				}
 			}
@@ -156517,7 +157055,7 @@ const GetAllEvidencesDocument = `query GetAllEvidences ($first: Int, $last: Int,
 					edges {
 						node {
 							id
-							presignedURL
+							downloadURL
 						}
 					}
 				}
@@ -156593,7 +157131,7 @@ const GetEvidenceByIDDocument = `query GetEvidenceByID ($evidenceId: ID!) {
 			edges {
 				node {
 					id
-					presignedURL
+					downloadURL
 				}
 			}
 		}
@@ -156659,7 +157197,7 @@ const GetEvidencesDocument = `query GetEvidences ($first: Int, $last: Int, $afte
 					edges {
 						node {
 							id
-							presignedURL
+							downloadURL
 						}
 					}
 				}
@@ -156724,7 +157262,7 @@ const UpdateEvidenceDocument = `mutation UpdateEvidence ($updateEvidenceId: ID!,
 				edges {
 					node {
 						id
-						presignedURL
+						downloadURL
 					}
 				}
 			}
@@ -156895,6 +157433,78 @@ func (c *Client) GetEvidencesWithControls(ctx context.Context, first *int64, las
 
 	var res GetEvidencesWithControls
 	if err := c.Client.Post(ctx, "GetEvidencesWithControls", GetEvidencesWithControlsDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const GetEvidencesWithLinksDocument = `query GetEvidencesWithLinks ($first: Int, $where: EvidenceWhereInput, $linksFirst: Int, $filesFirst: Int, $fileWhere: FileWhereInput) {
+	evidences(first: $first, where: $where) {
+		edges {
+			node {
+				id
+				displayID
+				renewalDate
+				controls(first: $linksFirst) {
+					edges {
+						node {
+							id
+						}
+					}
+				}
+				subcontrols(first: $linksFirst) {
+					edges {
+						node {
+							id
+						}
+					}
+				}
+				internalPolicies(first: $linksFirst) {
+					edges {
+						node {
+							id
+						}
+					}
+				}
+				procedures(first: $linksFirst) {
+					edges {
+						node {
+							id
+						}
+					}
+				}
+				files(first: $filesFirst, where: $fileWhere) {
+					edges {
+						node {
+							id
+							providedFileName
+							providedFileSize
+							md5Hash
+						}
+					}
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) GetEvidencesWithLinks(ctx context.Context, first *int64, where *EvidenceWhereInput, linksFirst *int64, filesFirst *int64, fileWhere *FileWhereInput, interceptors ...clientv2.RequestInterceptor) (*GetEvidencesWithLinks, error) {
+	vars := map[string]any{
+		"first":      first,
+		"where":      where,
+		"linksFirst": linksFirst,
+		"filesFirst": filesFirst,
+		"fileWhere":  fileWhere,
+	}
+
+	var res GetEvidencesWithLinks
+	if err := c.Client.Post(ctx, "GetEvidencesWithLinks", GetEvidencesWithLinksDocument, &res, vars, interceptors...); err != nil {
 		if c.Client.ParseDataWhenErrors {
 			return &res, err
 		}
@@ -157174,6 +157784,46 @@ func (c *Client) UpdateExport(ctx context.Context, id string, input UpdateExport
 	return &res, nil
 }
 
+const GetExportWithFilesDocument = `query GetExportWithFiles ($exportId: ID!, $first: Int) {
+	export(id: $exportId) {
+		id
+		exportType
+		format
+		status
+		errorMessage
+		files(first: $first) {
+			edges {
+				node {
+					id
+					providedFileName
+					providedFileSize
+					detectedContentType
+					downloadURL
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) GetExportWithFiles(ctx context.Context, exportID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetExportWithFiles, error) {
+	vars := map[string]any{
+		"exportId": exportID,
+		"first":    first,
+	}
+
+	var res GetExportWithFiles
+	if err := c.Client.Post(ctx, "GetExportWithFiles", GetExportWithFilesDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
 const DeleteFileDocument = `mutation DeleteFile ($deleteFileId: ID!) {
 	deleteFile(id: $deleteFileId) {
 		deletedID
@@ -157365,6 +158015,40 @@ func (c *Client) GetFiles(ctx context.Context, first *int64, last *int64, after 
 
 	var res GetFiles
 	if err := c.Client.Post(ctx, "GetFiles", GetFilesDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const GetFilesWithDownloadURLDocument = `query GetFilesWithDownloadURL ($first: Int, $where: FileWhereInput) {
+	files(first: $first, where: $where) {
+		edges {
+			node {
+				id
+				providedFileName
+				providedFileSize
+				md5Hash
+				detectedContentType
+				downloadURL
+			}
+		}
+	}
+}
+`
+
+func (c *Client) GetFilesWithDownloadURL(ctx context.Context, first *int64, where *FileWhereInput, interceptors ...clientv2.RequestInterceptor) (*GetFilesWithDownloadURL, error) {
+	vars := map[string]any{
+		"first": first,
+		"where": where,
+	}
+
+	var res GetFilesWithDownloadURL
+	if err := c.Client.Post(ctx, "GetFilesWithDownloadURL", GetFilesWithDownloadURLDocument, &res, vars, interceptors...); err != nil {
 		if c.Client.ParseDataWhenErrors {
 			return &res, err
 		}
@@ -160332,6 +161016,37 @@ func (c *Client) UpdateIdentityHolder(ctx context.Context, updateIdentityHolderI
 
 	var res UpdateIdentityHolder
 	if err := c.Client.Post(ctx, "UpdateIdentityHolder", UpdateIdentityHolderDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const GetIdentityHolderNamesDocument = `query GetIdentityHolderNames ($first: Int, $where: IdentityHolderWhereInput) {
+	identityHolders(first: $first, where: $where) {
+		edges {
+			node {
+				id
+				fullName
+				email
+			}
+		}
+	}
+}
+`
+
+func (c *Client) GetIdentityHolderNames(ctx context.Context, first *int64, where *IdentityHolderWhereInput, interceptors ...clientv2.RequestInterceptor) (*GetIdentityHolderNames, error) {
+	vars := map[string]any{
+		"first": first,
+		"where": where,
+	}
+
+	var res GetIdentityHolderNames
+	if err := c.Client.Post(ctx, "GetIdentityHolderNames", GetIdentityHolderNamesDocument, &res, vars, interceptors...); err != nil {
 		if c.Client.ParseDataWhenErrors {
 			return &res, err
 		}
@@ -174943,7 +175658,7 @@ const CreateTemplateDocument = `mutation CreateTemplate ($input: CreateTemplateI
 				edges {
 					node {
 						id
-						presignedURL
+						downloadURL
 					}
 				}
 			}
@@ -175022,7 +175737,7 @@ const GetAllTemplatesDocument = `query GetAllTemplates ($first: Int, $last: Int,
 					edges {
 						node {
 							id
-							presignedURL
+							downloadURL
 						}
 					}
 				}
@@ -175072,7 +175787,7 @@ const GetTemplateByIDDocument = `query GetTemplateByID ($templateId: ID!) {
 			edges {
 				node {
 					id
-					presignedURL
+					downloadURL
 				}
 			}
 		}
@@ -175125,7 +175840,7 @@ const GetTemplatesDocument = `query GetTemplates ($first: Int, $last: Int, $afte
 					edges {
 						node {
 							id
-							presignedURL
+							downloadURL
 						}
 					}
 				}
@@ -175177,7 +175892,7 @@ const UpdateTemplateDocument = `mutation UpdateTemplate ($updateTemplateId: ID!,
 				edges {
 					node {
 						id
-						presignedURL
+						downloadURL
 					}
 				}
 			}
@@ -175417,12 +176132,12 @@ const CreateTrustCenterDocument = `mutation CreateTrustCenter ($input: CreateTru
 				logoRemoteURL
 				logoLocalFileID
 				logoFile {
-					presignedURL
+					downloadURL
 				}
 				faviconRemoteURL
 				faviconLocalFileID
 				faviconFile {
-					presignedURL
+					downloadURL
 				}
 				themeMode
 				font
@@ -175510,12 +176225,12 @@ const GetAllTrustCentersDocument = `query GetAllTrustCenters ($first: Int, $last
 					logoRemoteURL
 					logoLocalFileID
 					logoFile {
-						presignedURL
+						downloadURL
 					}
 					faviconRemoteURL
 					faviconLocalFileID
 					faviconFile {
-						presignedURL
+						downloadURL
 					}
 					themeMode
 					font
@@ -175531,12 +176246,12 @@ const GetAllTrustCentersDocument = `query GetAllTrustCenters ($first: Int, $last
 					logoRemoteURL
 					logoLocalFileID
 					logoFile {
-						presignedURL
+						downloadURL
 					}
 					faviconRemoteURL
 					faviconLocalFileID
 					faviconFile {
-						presignedURL
+						downloadURL
 					}
 					themeMode
 					font
@@ -175622,12 +176337,12 @@ const GetTrustCenterByIDDocument = `query GetTrustCenterByID ($trustCenterId: ID
 			logoRemoteURL
 			logoLocalFileID
 			logoFile {
-				presignedURL
+				downloadURL
 			}
 			faviconRemoteURL
 			faviconLocalFileID
 			faviconFile {
-				presignedURL
+				downloadURL
 			}
 			themeMode
 			font
@@ -175646,12 +176361,12 @@ const GetTrustCenterByIDDocument = `query GetTrustCenterByID ($trustCenterId: ID
 			logoRemoteURL
 			logoLocalFileID
 			logoFile {
-				presignedURL
+				downloadURL
 			}
 			faviconRemoteURL
 			faviconLocalFileID
 			faviconFile {
-				presignedURL
+				downloadURL
 			}
 			themeMode
 			font
@@ -175715,12 +176430,12 @@ const GetTrustCentersDocument = `query GetTrustCenters ($first: Int, $last: Int,
 					logoRemoteURL
 					logoLocalFileID
 					logoFile {
-						presignedURL
+						downloadURL
 					}
 					faviconRemoteURL
 					faviconLocalFileID
 					faviconFile {
-						presignedURL
+						downloadURL
 					}
 					themeMode
 					font
@@ -175736,12 +176451,12 @@ const GetTrustCentersDocument = `query GetTrustCenters ($first: Int, $last: Int,
 					logoRemoteURL
 					logoLocalFileID
 					logoFile {
-						presignedURL
+						downloadURL
 					}
 					faviconRemoteURL
 					faviconLocalFileID
 					faviconFile {
-						presignedURL
+						downloadURL
 					}
 					themeMode
 					font
@@ -175807,12 +176522,12 @@ const UpdateTrustCenterDocument = `mutation UpdateTrustCenter ($updateTrustCente
 				logoRemoteURL
 				logoLocalFileID
 				logoFile {
-					presignedURL
+					downloadURL
 				}
 				faviconRemoteURL
 				faviconLocalFileID
 				faviconFile {
-					presignedURL
+					downloadURL
 				}
 				themeMode
 				font
@@ -176220,13 +176935,13 @@ const CreateTrustCenterDocDocument = `mutation CreateTrustCenterDoc ($input: Cre
 			file {
 				id
 				md5Hash
-				presignedURL
+				downloadURL
 			}
 			originalFileID
 			originalFile {
 				id
 				md5Hash
-				presignedURL
+				downloadURL
 				providedFileName
 			}
 		}
@@ -176301,13 +177016,13 @@ const GetAllTrustCenterDocsDocument = `query GetAllTrustCenterDocs ($first: Int,
 				file {
 					id
 					md5Hash
-					presignedURL
+					downloadURL
 				}
 				originalFileID
 				originalFile {
 					id
 					md5Hash
-					presignedURL
+					downloadURL
 					providedFileName
 				}
 			}
@@ -176362,13 +177077,13 @@ const GetTrustCenterDocByIDDocument = `query GetTrustCenterDocByID ($trustCenter
 		file {
 			id
 			md5Hash
-			presignedURL
+			downloadURL
 		}
 		originalFileID
 		originalFile {
 			id
 			md5Hash
-			presignedURL
+			downloadURL
 			providedFileName
 		}
 	}
@@ -176417,13 +177132,13 @@ const GetTrustCenterDocsDocument = `query GetTrustCenterDocs ($first: Int, $last
 				file {
 					id
 					md5Hash
-					presignedURL
+					downloadURL
 				}
 				originalFileID
 				originalFile {
 					id
 					md5Hash
-					presignedURL
+					downloadURL
 					providedFileName
 				}
 			}
@@ -176477,13 +177192,13 @@ const UpdateTrustCenterDocDocument = `mutation UpdateTrustCenterDoc ($updateTrus
 			file {
 				id
 				md5Hash
-				presignedURL
+				downloadURL
 			}
 			originalFileID
 			originalFile {
 				id
 				md5Hash
-				presignedURL
+				downloadURL
 				providedFileName
 			}
 		}
@@ -176643,7 +177358,7 @@ const CreateTrustCenterEntityDocument = `mutation CreateTrustCenterEntity ($inpu
 				md5Hash
 				name
 				metadata
-				presignedURL
+				downloadURL
 			}
 		}
 	}
@@ -176716,7 +177431,7 @@ const GetAlltrustCenterEntitiesDocument = `query GetAlltrustCenterEntities {
 				logoFile {
 					id
 					base64
-					presignedURL
+					downloadURL
 				}
 			}
 		}
@@ -176762,7 +177477,7 @@ const GetTrustCenterEntitiesDocument = `query GetTrustCenterEntities ($first: In
 				logoFile {
 					id
 					base64
-					presignedURL
+					downloadURL
 				}
 			}
 		}
@@ -176805,7 +177520,7 @@ const GetTrustCenterEntityByIDDocument = `query GetTrustCenterEntityByID ($trust
 		logoFile {
 			id
 			base64
-			presignedURL
+			downloadURL
 		}
 	}
 }
@@ -176845,7 +177560,7 @@ const UpdateTrustCenterEntityDocument = `mutation UpdateTrustCenterEntity ($upda
 				md5Hash
 				name
 				metadata
-				presignedURL
+				downloadURL
 			}
 		}
 	}
@@ -177301,7 +178016,7 @@ const CreateTrustCenterNdaDocument = `mutation CreateTrustCenterNda ($input: Cre
 				edges {
 					node {
 						id
-						presignedURL
+						downloadURL
 					}
 				}
 			}
@@ -177366,7 +178081,7 @@ const UpdateTrustCenterNdaDocument = `mutation UpdateTrustCenterNda ($id: ID!, $
 				edges {
 					node {
 						id
-						presignedURL
+						downloadURL
 					}
 				}
 			}
@@ -178282,7 +178997,7 @@ const GetAllTrustCenterSubprocessorsDocument = `query GetAllTrustCenterSubproces
 					name
 					description
 					logoFile {
-						presignedURL
+						downloadURL
 					}
 					logoRemoteURL
 				}
@@ -178329,7 +179044,7 @@ const GetTrustCenterSubprocessorByIDDocument = `query GetTrustCenterSubprocessor
 			name
 			description
 			logoFile {
-				presignedURL
+				downloadURL
 			}
 			logoRemoteURL
 		}
@@ -178377,7 +179092,7 @@ const GetTrustCenterSubprocessorsDocument = `query GetTrustCenterSubprocessors (
 					name
 					description
 					logoFile {
-						presignedURL
+						downloadURL
 					}
 					logoRemoteURL
 				}
@@ -178426,7 +179141,7 @@ const UpdateBulkTrustCenterSubprocessorDocument = `mutation UpdateBulkTrustCente
 				name
 				description
 				logoFile {
-					presignedURL
+					downloadURL
 				}
 				logoRemoteURL
 			}
@@ -178470,7 +179185,7 @@ const UpdateTrustCenterSubprocessorDocument = `mutation UpdateTrustCenterSubproc
 				name
 				description
 				logoFile {
-					presignedURL
+					downloadURL
 				}
 				logoRemoteURL
 			}
@@ -178508,7 +179223,7 @@ const CreateTrustCenterWatermarkConfigDocument = `mutation CreateTrustCenterWate
 			trustCenterID
 			file {
 				id
-				presignedURL
+				downloadURL
 			}
 			logoID
 			text
@@ -178583,7 +179298,7 @@ const GetAllTrustCenterWatermarkConfigsDocument = `query GetAllTrustCenterWaterm
 				trustCenterID
 				file {
 					id
-					presignedURL
+					downloadURL
 				}
 				logoID
 				text
@@ -178631,7 +179346,7 @@ const GetTrustCenterWatermarkConfigByIDDocument = `query GetTrustCenterWatermark
 		trustCenterID
 		file {
 			id
-			presignedURL
+			downloadURL
 		}
 		logoID
 		text
@@ -178682,7 +179397,7 @@ const GetTrustCenterWatermarkConfigsDocument = `query GetTrustCenterWatermarkCon
 				ownerID
 				file {
 					id
-					presignedURL
+					downloadURL
 				}
 				logoID
 				text
@@ -178730,7 +179445,7 @@ const UpdateTrustCenterWatermarkConfigDocument = `mutation UpdateTrustCenterWate
 			trustCenterID
 			file {
 				id
-				presignedURL
+				downloadURL
 			}
 			logoID
 			text
@@ -182821,6 +183536,7 @@ var DocumentOperationNames = map[string]string{
 	UpdateEvidenceDocument:                       "UpdateEvidence",
 	GetEvidenceDetailsDocument:                   "GetEvidenceDetails",
 	GetEvidencesWithControlsDocument:             "GetEvidencesWithControls",
+	GetEvidencesWithLinksDocument:                "GetEvidencesWithLinks",
 	CreateExportDocument:                         "CreateExport",
 	DeleteBulkExportDocument:                     "DeleteBulkExport",
 	DeleteExportDocument:                         "DeleteExport",
@@ -182828,10 +183544,12 @@ var DocumentOperationNames = map[string]string{
 	GetExportByIDDocument:                        "GetExportByID",
 	GetExportsDocument:                           "GetExports",
 	UpdateExportDocument:                         "UpdateExport",
+	GetExportWithFilesDocument:                   "GetExportWithFiles",
 	DeleteFileDocument:                           "DeleteFile",
 	GetAllFilesDocument:                          "GetAllFiles",
 	GetFileByIDDocument:                          "GetFileByID",
 	GetFilesDocument:                             "GetFiles",
+	GetFilesWithDownloadURLDocument:              "GetFilesWithDownloadURL",
 	CreateBulkCSVFindingDocument:                 "CreateBulkCSVFinding",
 	CreateBulkFindingDocument:                    "CreateBulkFinding",
 	CreateFindingDocument:                        "CreateFinding",
@@ -182887,6 +183605,7 @@ var DocumentOperationNames = map[string]string{
 	GetIdentityHolderDirectoryAccountsDocument:   "GetIdentityHolderDirectoryAccounts",
 	GetIdentityHoldersDocument:                   "GetIdentityHolders",
 	UpdateIdentityHolderDocument:                 "UpdateIdentityHolder",
+	GetIdentityHolderNamesDocument:               "GetIdentityHolderNames",
 	DeleteIntegrationDocument:                    "DeleteIntegration",
 	GetAllIntegrationsDocument:                   "GetAllIntegrations",
 	GetIntegrationByIDDocument:                   "GetIntegrationByID",

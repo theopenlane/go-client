@@ -21,13 +21,13 @@ mutation CreateTrustCenterDoc($input: CreateTrustCenterDocInput!, $trustCenterDo
       file {
         id
         md5Hash
-        presignedURL
+        downloadURL
       }
       originalFileID
       originalFile {
         id
         md5Hash
-        presignedURL
+        downloadURL
         providedFileName
       }
     }
@@ -71,13 +71,13 @@ query GetAllTrustCenterDocs($first: Int, $last: Int, $after: Cursor, $before: Cu
         file {
           id
           md5Hash
-          presignedURL
+          downloadURL
         }
         originalFileID
         originalFile {
           id
           md5Hash
-          presignedURL
+          downloadURL
           providedFileName
         }
       }
@@ -110,13 +110,13 @@ query GetTrustCenterDocByID($trustCenterDocId: ID!) {
     file {
       id
       md5Hash
-      presignedURL
+      downloadURL
     }
     originalFileID
     originalFile {
       id
       md5Hash
-      presignedURL
+      downloadURL
       providedFileName
     }
   }
@@ -154,13 +154,13 @@ query GetTrustCenterDocs($first: Int, $last: Int, $after: Cursor, $before: Curso
         file {
           id
           md5Hash
-          presignedURL
+          downloadURL
         }
         originalFileID
         originalFile {
           id
           md5Hash
-          presignedURL
+          downloadURL
           providedFileName
         }
       }
@@ -196,13 +196,13 @@ mutation UpdateTrustCenterDoc($updateTrustCenterDocId: ID!, $input: UpdateTrustC
       file {
         id
         md5Hash
-        presignedURL
+        downloadURL
       }
       originalFileID
       originalFile {
         id
         md5Hash
-        presignedURL
+        downloadURL
         providedFileName
       }
     }

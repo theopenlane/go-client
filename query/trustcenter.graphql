@@ -28,12 +28,12 @@ mutation CreateTrustCenter($input: CreateTrustCenterInput!) {
         logoRemoteURL
         logoLocalFileID
         logoFile {
-          presignedURL
+          downloadURL
         }
         faviconRemoteURL
         faviconLocalFileID
         faviconFile {
-          presignedURL
+          downloadURL
         }
         themeMode
         font
@@ -91,12 +91,12 @@ query GetAllTrustCenters($first: Int, $last: Int, $after: Cursor, $before: Curso
           logoRemoteURL
           logoLocalFileID
           logoFile {
-            presignedURL
+            downloadURL
           }
           faviconRemoteURL
           faviconLocalFileID
           faviconFile {
-            presignedURL
+            downloadURL
           }
           themeMode
           font
@@ -112,12 +112,12 @@ query GetAllTrustCenters($first: Int, $last: Int, $after: Cursor, $before: Curso
           logoRemoteURL
           logoLocalFileID
           logoFile {
-            presignedURL
+            downloadURL
           }
           faviconRemoteURL
           faviconLocalFileID
           faviconFile {
-            presignedURL
+            downloadURL
           }
           themeMode
           font
@@ -181,12 +181,12 @@ query GetTrustCenterByID($trustCenterId: ID!) {
       logoRemoteURL
       logoLocalFileID
       logoFile {
-        presignedURL
+        downloadURL
       }
       faviconRemoteURL
       faviconLocalFileID
       faviconFile {
-        presignedURL
+        downloadURL
       }
       themeMode
       font
@@ -205,12 +205,12 @@ query GetTrustCenterByID($trustCenterId: ID!) {
       logoRemoteURL
       logoLocalFileID
       logoFile {
-        presignedURL
+        downloadURL
       }
       faviconRemoteURL
       faviconLocalFileID
       faviconFile {
-        presignedURL
+        downloadURL
       }
       themeMode
       font
@@ -263,12 +263,12 @@ query GetTrustCenters($first: Int, $last: Int, $after: Cursor, $before: Cursor, 
           logoRemoteURL
           logoLocalFileID
           logoFile {
-            presignedURL
+            downloadURL
           }
           faviconRemoteURL
           faviconLocalFileID
           faviconFile {
-            presignedURL
+            downloadURL
           }
           themeMode
           font
@@ -284,12 +284,12 @@ query GetTrustCenters($first: Int, $last: Int, $after: Cursor, $before: Cursor, 
           logoRemoteURL
           logoLocalFileID
           logoFile {
-            presignedURL
+            downloadURL
           }
           faviconRemoteURL
           faviconLocalFileID
           faviconFile {
-            presignedURL
+            downloadURL
           }
           themeMode
           font
@@ -332,12 +332,12 @@ mutation UpdateTrustCenter($updateTrustCenterId: ID!, $input: UpdateTrustCenterI
         logoRemoteURL
         logoLocalFileID
         logoFile {
-          presignedURL
+          downloadURL
         }
         faviconRemoteURL
         faviconLocalFileID
         faviconFile {
-          presignedURL
+          downloadURL
         }
         themeMode
         font

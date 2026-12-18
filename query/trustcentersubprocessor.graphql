@@ -90,7 +90,7 @@ query GetAllTrustCenterSubprocessors($first: Int, $last: Int, $after: Cursor, $b
           name
           description
           logoFile {
-            presignedURL
+            downloadURL
           }
           logoRemoteURL
         }
@@ -115,7 +115,7 @@ query GetTrustCenterSubprocessorByID($trustCenterSubprocessorId: ID!) {
       name
       description
       logoFile {
-        presignedURL
+        downloadURL
       }
       logoRemoteURL
     }
@@ -152,7 +152,7 @@ query GetTrustCenterSubprocessors($first: Int, $last: Int, $after: Cursor, $befo
           name
           description
           logoFile {
-            presignedURL
+            downloadURL
           }
           logoRemoteURL
         }
@@ -178,7 +178,7 @@ mutation UpdateBulkTrustCenterSubprocessor($ids: [ID!]!, $input: UpdateTrustCent
         name
         description
         logoFile {
-          presignedURL
+          downloadURL
         }
         logoRemoteURL
       }
@@ -206,7 +206,7 @@ mutation UpdateTrustCenterSubprocessor($updateTrustCenterSubprocessorId: ID!, $i
         name
         description
         logoFile {
-          presignedURL
+          downloadURL
         }
         logoRemoteURL
       }

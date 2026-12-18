@@ -80,7 +80,7 @@ mutation CreateTemplate ($input: CreateTemplateInput!, $templateFiles: [Upload!]
 				edges {
 					node {
 						id
-						presignedURL
+						downloadURL
 					}
 				}
 			}
@@ -120,7 +120,7 @@ query GetAllTemplates ($first: Int, $last: Int, $after: Cursor, $before: Cursor,
 					edges {
 						node {
 							id
-							presignedURL
+							downloadURL
 						}
 					}
 				}
@@ -147,7 +147,7 @@ query GetTemplateByID ($templateId: ID!) {
 			edges {
 				node {
 					id
-					presignedURL
+					downloadURL
 				}
 			}
 		}
@@ -181,7 +181,7 @@ query GetTemplates ($first: Int, $last: Int, $after: Cursor, $before: Cursor, $w
 					edges {
 						node {
 							id
-							presignedURL
+							downloadURL
 						}
 					}
 				}
@@ -209,7 +209,7 @@ mutation UpdateTemplate ($updateTemplateId: ID!, $input: UpdateTemplateInput!, $
 				edges {
 					node {
 						id
-						presignedURL
+						downloadURL
 					}
 				}
 			}
