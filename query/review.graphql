@@ -3,8 +3,6 @@ mutation CreateBulkCSVReview ($input: Upload!) {
 		reviews {
 			approved
 			approvedAt
-			category
-			classification
 			createdAt
 			createdBy
 			delegateGroupID
@@ -27,7 +25,6 @@ mutation CreateBulkCSVReview ($input: Upload!) {
 			metadata
 			rawPayload
 			reportedAt
-			reporter
 			reviewClassificationID
 			reviewClassificationName
 			reviewKindID
@@ -39,14 +36,12 @@ mutation CreateBulkCSVReview ($input: Upload!) {
 			reviewedByGroupID
 			reviewedByIdentityHolderID
 			reviewedByUserID
-			reviewerID
 			scopeID
 			scopeName
 			source
 			sourceDefinitionID
 			sourceInstanceID
 			sourceKey
-			state
 			status
 			summary
 			tags
@@ -61,8 +56,6 @@ mutation CreateBulkReview ($input: [CreateReviewInput!]) {
 		reviews {
 			approved
 			approvedAt
-			category
-			classification
 			createdAt
 			createdBy
 			delegateGroupID
@@ -85,7 +78,6 @@ mutation CreateBulkReview ($input: [CreateReviewInput!]) {
 			metadata
 			rawPayload
 			reportedAt
-			reporter
 			reviewClassificationID
 			reviewClassificationName
 			reviewKindID
@@ -97,14 +89,12 @@ mutation CreateBulkReview ($input: [CreateReviewInput!]) {
 			reviewedByGroupID
 			reviewedByIdentityHolderID
 			reviewedByUserID
-			reviewerID
 			scopeID
 			scopeName
 			source
 			sourceDefinitionID
 			sourceInstanceID
 			sourceKey
-			state
 			status
 			summary
 			tags
@@ -119,8 +109,6 @@ mutation CreateReview ($input: CreateReviewInput!) {
 		review {
 			approved
 			approvedAt
-			category
-			classification
 			createdAt
 			createdBy
 			delegateGroupID
@@ -143,7 +131,6 @@ mutation CreateReview ($input: CreateReviewInput!) {
 			metadata
 			rawPayload
 			reportedAt
-			reporter
 			reviewClassificationID
 			reviewClassificationName
 			reviewKindID
@@ -155,14 +142,12 @@ mutation CreateReview ($input: CreateReviewInput!) {
 			reviewedByGroupID
 			reviewedByIdentityHolderID
 			reviewedByUserID
-			reviewerID
 			scopeID
 			scopeName
 			source
 			sourceDefinitionID
 			sourceInstanceID
 			sourceKey
-			state
 			status
 			summary
 			tags
@@ -190,8 +175,6 @@ query GetAllReviews ($first: Int, $last: Int, $after: Cursor, $before: Cursor, $
 			node {
 				approved
 				approvedAt
-				category
-				classification
 				createdAt
 				createdBy
 				details
@@ -202,11 +185,8 @@ query GetAllReviews ($first: Int, $last: Int, $after: Cursor, $before: Cursor, $
 				metadata
 				rawPayload
 				reportedAt
-				reporter
 				reviewedAt
-				reviewerID
 				source
-				state
 				summary
 				tags
 				title
@@ -220,8 +200,6 @@ query GetReviewByID ($reviewId: ID!) {
 	review(id: $reviewId) {
 		approved
 		approvedAt
-		category
-		classification
 		createdAt
 		createdBy
 		delegateGroupID
@@ -244,7 +222,6 @@ query GetReviewByID ($reviewId: ID!) {
 		metadata
 		rawPayload
 		reportedAt
-		reporter
 		reviewClassificationID
 		reviewClassificationName
 		reviewKindID
@@ -256,14 +233,12 @@ query GetReviewByID ($reviewId: ID!) {
 		reviewedByGroupID
 		reviewedByIdentityHolderID
 		reviewedByUserID
-		reviewerID
 		scopeName
 		scopeID
 		source
 		sourceDefinitionID
 		sourceInstanceID
 		sourceKey
-		state
 		status
 		summary
 		tags
@@ -285,8 +260,6 @@ query GetReviews ($first: Int, $last: Int, $after: Cursor, $before: Cursor, $whe
 			node {
 				approved
 				approvedAt
-				category
-				classification
 				createdAt
 				createdBy
 				details
@@ -297,11 +270,8 @@ query GetReviews ($first: Int, $last: Int, $after: Cursor, $before: Cursor, $whe
 				metadata
 				rawPayload
 				reportedAt
-				reporter
 				reviewedAt
-				reviewerID
 				source
-				state
 				summary
 				tags
 				title
@@ -316,8 +286,6 @@ mutation UpdateReview ($updateReviewId: ID!, $input: UpdateReviewInput!) {
 		review {
 			approved
 			approvedAt
-			category
-			classification
 			createdAt
 			createdBy
 			details
@@ -328,11 +296,8 @@ mutation UpdateReview ($updateReviewId: ID!, $input: UpdateReviewInput!) {
 			metadata
 			rawPayload
 			reportedAt
-			reporter
 			reviewedAt
-			reviewerID
 			source
-			state
 			summary
 			tags
 			title
