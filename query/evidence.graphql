@@ -23,7 +23,7 @@ mutation CreateEvidence($input: CreateEvidenceInput!, $evidenceFiles: [Upload!])
         edges {
           node {
             id
-            presignedURL
+            downloadURL
           }
         }
       }
@@ -84,7 +84,7 @@ query GetAllEvidences($first: Int, $last: Int, $after: Cursor, $before: Cursor, 
           edges {
             node {
               id
-              presignedURL
+              downloadURL
             }
           }
         }
@@ -138,7 +138,7 @@ query GetEvidenceByID($evidenceId: ID!) {
       edges {
         node {
           id
-          presignedURL
+          downloadURL
         }
       }
     }
@@ -193,7 +193,7 @@ query GetEvidences($first: Int, $last: Int, $after: Cursor, $before: Cursor, $wh
           edges {
             node {
               id
-              presignedURL
+              downloadURL
             }
           }
         }
@@ -239,7 +239,7 @@ mutation UpdateEvidence($updateEvidenceId: ID!, $input: UpdateEvidenceInput!, $e
         edges {
           node {
             id
-            presignedURL
+            downloadURL
           }
         }
       }

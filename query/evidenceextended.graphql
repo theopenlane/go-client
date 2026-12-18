@@ -100,3 +100,53 @@ query GetEvidencesWithControls($first: Int, $last: Int, $after: Cursor, $before:
     }
   }
 }
+
+query GetEvidencesWithLinks($first: Int, $where: EvidenceWhereInput, $linksFirst: Int, $filesFirst: Int, $fileWhere: FileWhereInput) {
+  evidences(first: $first, where: $where) {
+    edges {
+      node {
+        id
+        displayID
+        renewalDate
+        controls(first: $linksFirst) {
+          edges {
+            node {
+              id
+            }
+          }
+        }
+        subcontrols(first: $linksFirst) {
+          edges {
+            node {
+              id
+            }
+          }
+        }
+        internalPolicies(first: $linksFirst) {
+          edges {
+            node {
+              id
+            }
+          }
+        }
+        procedures(first: $linksFirst) {
+          edges {
+            node {
+              id
+            }
+          }
+        }
+        files(first: $filesFirst, where: $fileWhere) {
+          edges {
+            node {
+              id
+              providedFileName
+              providedFileSize
+              md5Hash
+            }
+          }
+        }
+      }
+    }
+  }
+}

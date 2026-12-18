@@ -1,0 +1,11 @@
+query GetIdentityHolderNames($first: Int, $where: IdentityHolderWhereInput) {
+  identityHolders(first: $first, where: $where) {
+    edges {
+      node {
+        id
+        fullName
+        email
+      }
+    }
+  }
+}

@@ -10,7 +10,7 @@ mutation CreateTrustCenterNda($input: CreateTrustCenterNDAInput!, $templateFiles
         edges {
           node {
             id
-            presignedURL
+            downloadURL
           }
         }
       }
@@ -38,7 +38,7 @@ mutation UpdateTrustCenterNda($id: ID!, $templateFiles: [Upload!]) {
         edges {
           node {
             id
-            presignedURL
+            downloadURL
           }
         }
       }
