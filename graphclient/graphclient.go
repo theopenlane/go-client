@@ -95398,92 +95398,6 @@ func (t *GlobalSearch_Search_InternalPolicies) GetTotalCount() int64 {
 	return t.TotalCount
 }
 
-type GlobalSearch_Search_Invites_PageInfo struct {
-	EndCursor       *string `json:"endCursor,omitempty" graphql:"endCursor"`
-	HasNextPage     bool    `json:"hasNextPage" graphql:"hasNextPage"`
-	HasPreviousPage bool    `json:"hasPreviousPage" graphql:"hasPreviousPage"`
-	StartCursor     *string `json:"startCursor,omitempty" graphql:"startCursor"`
-}
-
-func (t *GlobalSearch_Search_Invites_PageInfo) GetEndCursor() *string {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites_PageInfo{}
-	}
-	return t.EndCursor
-}
-func (t *GlobalSearch_Search_Invites_PageInfo) GetHasNextPage() bool {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites_PageInfo{}
-	}
-	return t.HasNextPage
-}
-func (t *GlobalSearch_Search_Invites_PageInfo) GetHasPreviousPage() bool {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites_PageInfo{}
-	}
-	return t.HasPreviousPage
-}
-func (t *GlobalSearch_Search_Invites_PageInfo) GetStartCursor() *string {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites_PageInfo{}
-	}
-	return t.StartCursor
-}
-
-type GlobalSearch_Search_Invites_Edges_Node struct {
-	ID        string `json:"id" graphql:"id"`
-	Recipient string `json:"recipient" graphql:"recipient"`
-}
-
-func (t *GlobalSearch_Search_Invites_Edges_Node) GetID() string {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites_Edges_Node{}
-	}
-	return t.ID
-}
-func (t *GlobalSearch_Search_Invites_Edges_Node) GetRecipient() string {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites_Edges_Node{}
-	}
-	return t.Recipient
-}
-
-type GlobalSearch_Search_Invites_Edges struct {
-	Node *GlobalSearch_Search_Invites_Edges_Node `json:"node,omitempty" graphql:"node"`
-}
-
-func (t *GlobalSearch_Search_Invites_Edges) GetNode() *GlobalSearch_Search_Invites_Edges_Node {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites_Edges{}
-	}
-	return t.Node
-}
-
-type GlobalSearch_Search_Invites struct {
-	Edges      []*GlobalSearch_Search_Invites_Edges `json:"edges,omitempty" graphql:"edges"`
-	PageInfo   GlobalSearch_Search_Invites_PageInfo `json:"pageInfo" graphql:"pageInfo"`
-	TotalCount int64                                `json:"totalCount" graphql:"totalCount"`
-}
-
-func (t *GlobalSearch_Search_Invites) GetEdges() []*GlobalSearch_Search_Invites_Edges {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites{}
-	}
-	return t.Edges
-}
-func (t *GlobalSearch_Search_Invites) GetPageInfo() *GlobalSearch_Search_Invites_PageInfo {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites{}
-	}
-	return &t.PageInfo
-}
-func (t *GlobalSearch_Search_Invites) GetTotalCount() int64 {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites{}
-	}
-	return t.TotalCount
-}
-
 type GlobalSearch_Search_Narratives_PageInfo struct {
 	EndCursor       *string `json:"endCursor,omitempty" graphql:"endCursor"`
 	HasNextPage     bool    `json:"hasNextPage" graphql:"hasNextPage"`
@@ -97189,7 +97103,6 @@ type GlobalSearch_Search struct {
 	Findings            *GlobalSearch_Search_Findings            `json:"findings,omitempty" graphql:"findings"`
 	Groups              *GlobalSearch_Search_Groups              `json:"groups,omitempty" graphql:"groups"`
 	InternalPolicies    *GlobalSearch_Search_InternalPolicies    `json:"internalPolicies,omitempty" graphql:"internalPolicies"`
-	Invites             *GlobalSearch_Search_Invites             `json:"invites,omitempty" graphql:"invites"`
 	Narratives          *GlobalSearch_Search_Narratives          `json:"narratives,omitempty" graphql:"narratives"`
 	Organizations       *GlobalSearch_Search_Organizations       `json:"organizations,omitempty" graphql:"organizations"`
 	Procedures          *GlobalSearch_Search_Procedures          `json:"procedures,omitempty" graphql:"procedures"`
@@ -97286,12 +97199,6 @@ func (t *GlobalSearch_Search) GetInternalPolicies() *GlobalSearch_Search_Interna
 		t = &GlobalSearch_Search{}
 	}
 	return t.InternalPolicies
-}
-func (t *GlobalSearch_Search) GetInvites() *GlobalSearch_Search_Invites {
-	if t == nil {
-		t = &GlobalSearch_Search{}
-	}
-	return t.Invites
 }
 func (t *GlobalSearch_Search) GetNarratives() *GlobalSearch_Search_Narratives {
 	if t == nil {
@@ -134451,6 +134358,7 @@ type GetWorkflowAssignmentTargetByID_WorkflowAssignmentTarget struct {
 	OwnerID              *string                  `json:"ownerID,omitempty" graphql:"ownerID"`
 	ResolverKey          *string                  `json:"resolverKey,omitempty" graphql:"resolverKey"`
 	Tags                 []string                 `json:"tags,omitempty" graphql:"tags"`
+	TargetEmail          *string                  `json:"targetEmail,omitempty" graphql:"targetEmail"`
 	TargetGroupID        *string                  `json:"targetGroupID,omitempty" graphql:"targetGroupID"`
 	TargetType           enums.WorkflowTargetType `json:"targetType" graphql:"targetType"`
 	TargetUserID         *string                  `json:"targetUserID,omitempty" graphql:"targetUserID"`
@@ -134500,6 +134408,12 @@ func (t *GetWorkflowAssignmentTargetByID_WorkflowAssignmentTarget) GetTags() []s
 		t = &GetWorkflowAssignmentTargetByID_WorkflowAssignmentTarget{}
 	}
 	return t.Tags
+}
+func (t *GetWorkflowAssignmentTargetByID_WorkflowAssignmentTarget) GetTargetEmail() *string {
+	if t == nil {
+		t = &GetWorkflowAssignmentTargetByID_WorkflowAssignmentTarget{}
+	}
+	return t.TargetEmail
 }
 func (t *GetWorkflowAssignmentTargetByID_WorkflowAssignmentTarget) GetTargetGroupID() *string {
 	if t == nil {
@@ -171316,21 +171230,6 @@ const GlobalSearchDocument = `query GlobalSearch ($query: String!) {
 				}
 			}
 		}
-		invites {
-			totalCount
-			pageInfo {
-				hasNextPage
-				hasPreviousPage
-				startCursor
-				endCursor
-			}
-			edges {
-				node {
-					id
-					recipient
-				}
-			}
-		}
 		narratives {
 			totalCount
 			pageInfo {
@@ -182355,6 +182254,7 @@ const GetWorkflowAssignmentTargetByIDDocument = `query GetWorkflowAssignmentTarg
 		ownerID
 		resolverKey
 		tags
+		targetEmail
 		targetGroupID
 		targetType
 		targetUserID
