@@ -201,7 +201,7 @@ func operationsByName(docs map[string]*ast.QueryDocument) map[string]*ast.Operat
 	return ops
 }
 
-// pruneOperation removes fields the schema no longer has, top level fields are reported and left in place
+// pruneOperation removes fields the schema no longer has or marks deprecated, top level fields are reported and left in place
 func (s *syncer) pruneOperation(op *ast.OperationDefinition) {
 	for _, selection := range op.SelectionSet {
 		field, ok := selection.(*ast.Field)
@@ -211,6 +211,12 @@ func (s *syncer) pruneOperation(op *ast.OperationDefinition) {
 
 		if field.Definition == nil {
 			fmt.Printf("%s: top level field %s is not in the schema, remove it by hand\n", op.Name, field.Name)
+
+			continue
+		}
+
+		if deprecated(field.Definition) {
+			fmt.Printf("%s: top level field %s is deprecated, remove it by hand\n", op.Name, field.Name)
 
 			continue
 		}
@@ -231,7 +237,7 @@ func (s *syncer) pruneOperation(op *ast.OperationDefinition) {
 	}
 }
 
-// prune returns the selections that exist in the schema and the names of those that do not
+// prune returns the selections that exist in the schema and are not deprecated, and the names of the rest
 // a field left with nothing selected is dropped as well, since an empty selection is invalid
 func prune(parent string, selections ast.SelectionSet) (ast.SelectionSet, []string) {
 	kept := ast.SelectionSet{}
@@ -247,7 +253,7 @@ func prune(parent string, selections ast.SelectionSet) (ast.SelectionSet, []stri
 
 		name := parent + "." + field.Name
 
-		if field.Definition == nil {
+		if field.Definition == nil || deprecated(field.Definition) {
 			gone = append(gone, name)
 
 			continue
@@ -271,7 +277,7 @@ func prune(parent string, selections ast.SelectionSet) (ast.SelectionSet, []stri
 	return kept, gone
 }
 
-// merge adds core's missing flat fields, descending through wrappers to the entity and never into edges
+// merge adds core's missing flat fields that are not deprecated, descending through wrappers to the entity and never into edges
 func (s *syncer) merge(core, client ast.SelectionSet, wrapper bool) ast.SelectionSet {
 	existing := fieldsByName(client)
 	merged := client
@@ -279,7 +285,7 @@ func (s *syncer) merge(core, client ast.SelectionSet, wrapper bool) ast.Selectio
 
 	for _, selection := range core {
 		field, ok := selection.(*ast.Field)
-		if !ok || field.Definition == nil {
+		if !ok || field.Definition == nil || deprecated(field.Definition) {
 			continue
 		}
 
@@ -306,6 +312,11 @@ func (s *syncer) merge(core, client ast.SelectionSet, wrapper bool) ast.Selectio
 	}
 
 	return merged
+}
+
+// deprecated reports whether the schema marks a field deprecated
+func deprecated(def *ast.FieldDefinition) bool {
+	return def.Directives.ForName("deprecated") != nil
 }
 
 func (s *syncer) isExcluded(name string) bool {

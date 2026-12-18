@@ -58,7 +58,6 @@ query GetEntityDetails ($entityId: ID!, $first: Int) {
 				node {
 					id
 					title
-					state
 					reviewedAt
 				}
 			}

@@ -17096,7 +17096,6 @@ type CreateBulkControl_CreateBulkControl_Controls struct {
 	SourceDefinitionID         *string                             `json:"sourceDefinitionID,omitempty" graphql:"sourceDefinitionID"`
 	SourceInstanceID           *string                             `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                  *string                             `json:"sourceKey,omitempty" graphql:"sourceKey"`
-	SourceName                 *string                             `json:"sourceName,omitempty" graphql:"sourceName"`
 	StandardID                 *string                             `json:"standardID,omitempty" graphql:"standardID"`
 	Status                     *enums.ControlStatus                `json:"status,omitempty" graphql:"status"`
 	Subcategory                *string                             `json:"subcategory,omitempty" graphql:"subcategory"`
@@ -17384,12 +17383,6 @@ func (t *CreateBulkControl_CreateBulkControl_Controls) GetSourceKey() *string {
 	}
 	return t.SourceKey
 }
-func (t *CreateBulkControl_CreateBulkControl_Controls) GetSourceName() *string {
-	if t == nil {
-		t = &CreateBulkControl_CreateBulkControl_Controls{}
-	}
-	return t.SourceName
-}
 func (t *CreateBulkControl_CreateBulkControl_Controls) GetStandardID() *string {
 	if t == nil {
 		t = &CreateBulkControl_CreateBulkControl_Controls{}
@@ -17503,7 +17496,6 @@ type CreateBulkCSVControl_CreateBulkCSVControl_Controls struct {
 	SourceDefinitionID         *string                             `json:"sourceDefinitionID,omitempty" graphql:"sourceDefinitionID"`
 	SourceInstanceID           *string                             `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                  *string                             `json:"sourceKey,omitempty" graphql:"sourceKey"`
-	SourceName                 *string                             `json:"sourceName,omitempty" graphql:"sourceName"`
 	StandardID                 *string                             `json:"standardID,omitempty" graphql:"standardID"`
 	Status                     *enums.ControlStatus                `json:"status,omitempty" graphql:"status"`
 	Subcategory                *string                             `json:"subcategory,omitempty" graphql:"subcategory"`
@@ -17791,12 +17783,6 @@ func (t *CreateBulkCSVControl_CreateBulkCSVControl_Controls) GetSourceKey() *str
 	}
 	return t.SourceKey
 }
-func (t *CreateBulkCSVControl_CreateBulkCSVControl_Controls) GetSourceName() *string {
-	if t == nil {
-		t = &CreateBulkCSVControl_CreateBulkCSVControl_Controls{}
-	}
-	return t.SourceName
-}
 func (t *CreateBulkCSVControl_CreateBulkCSVControl_Controls) GetStandardID() *string {
 	if t == nil {
 		t = &CreateBulkCSVControl_CreateBulkCSVControl_Controls{}
@@ -17910,7 +17896,6 @@ type CreateControl_CreateControl_Control struct {
 	SourceDefinitionID         *string                             `json:"sourceDefinitionID,omitempty" graphql:"sourceDefinitionID"`
 	SourceInstanceID           *string                             `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                  *string                             `json:"sourceKey,omitempty" graphql:"sourceKey"`
-	SourceName                 *string                             `json:"sourceName,omitempty" graphql:"sourceName"`
 	StandardID                 *string                             `json:"standardID,omitempty" graphql:"standardID"`
 	Status                     *enums.ControlStatus                `json:"status,omitempty" graphql:"status"`
 	Subcategory                *string                             `json:"subcategory,omitempty" graphql:"subcategory"`
@@ -18197,12 +18182,6 @@ func (t *CreateControl_CreateControl_Control) GetSourceKey() *string {
 		t = &CreateControl_CreateControl_Control{}
 	}
 	return t.SourceKey
-}
-func (t *CreateControl_CreateControl_Control) GetSourceName() *string {
-	if t == nil {
-		t = &CreateControl_CreateControl_Control{}
-	}
-	return t.SourceName
 }
 func (t *CreateControl_CreateControl_Control) GetStandardID() *string {
 	if t == nil {
@@ -18645,7 +18624,6 @@ type GetControlByID_Control struct {
 	SourceDefinitionID         *string                             `json:"sourceDefinitionID,omitempty" graphql:"sourceDefinitionID"`
 	SourceInstanceID           *string                             `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                  *string                             `json:"sourceKey,omitempty" graphql:"sourceKey"`
-	SourceName                 *string                             `json:"sourceName,omitempty" graphql:"sourceName"`
 	StandardID                 *string                             `json:"standardID,omitempty" graphql:"standardID"`
 	Status                     *enums.ControlStatus                `json:"status,omitempty" graphql:"status"`
 	Subcategory                *string                             `json:"subcategory,omitempty" graphql:"subcategory"`
@@ -18933,12 +18911,6 @@ func (t *GetControlByID_Control) GetSourceKey() *string {
 	}
 	return t.SourceKey
 }
-func (t *GetControlByID_Control) GetSourceName() *string {
-	if t == nil {
-		t = &GetControlByID_Control{}
-	}
-	return t.SourceName
-}
 func (t *GetControlByID_Control) GetStandardID() *string {
 	if t == nil {
 		t = &GetControlByID_Control{}
@@ -19073,7 +19045,6 @@ type GetControls_Controls_Edges_Node struct {
 	SourceDefinitionID         *string                             `json:"sourceDefinitionID,omitempty" graphql:"sourceDefinitionID"`
 	SourceInstanceID           *string                             `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                  *string                             `json:"sourceKey,omitempty" graphql:"sourceKey"`
-	SourceName                 *string                             `json:"sourceName,omitempty" graphql:"sourceName"`
 	StandardID                 *string                             `json:"standardID,omitempty" graphql:"standardID"`
 	Status                     *enums.ControlStatus                `json:"status,omitempty" graphql:"status"`
 	Subcategory                *string                             `json:"subcategory,omitempty" graphql:"subcategory"`
@@ -19361,12 +19332,6 @@ func (t *GetControls_Controls_Edges_Node) GetSourceKey() *string {
 	}
 	return t.SourceKey
 }
-func (t *GetControls_Controls_Edges_Node) GetSourceName() *string {
-	if t == nil {
-		t = &GetControls_Controls_Edges_Node{}
-	}
-	return t.SourceName
-}
 func (t *GetControls_Controls_Edges_Node) GetStandardID() *string {
 	if t == nil {
 		t = &GetControls_Controls_Edges_Node{}
@@ -19505,7 +19470,6 @@ type UpdateControl_UpdateControl_Control struct {
 	SourceDefinitionID         *string                             `json:"sourceDefinitionID,omitempty" graphql:"sourceDefinitionID"`
 	SourceInstanceID           *string                             `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                  *string                             `json:"sourceKey,omitempty" graphql:"sourceKey"`
-	SourceName                 *string                             `json:"sourceName,omitempty" graphql:"sourceName"`
 	StandardID                 *string                             `json:"standardID,omitempty" graphql:"standardID"`
 	Status                     *enums.ControlStatus                `json:"status,omitempty" graphql:"status"`
 	Subcategory                *string                             `json:"subcategory,omitempty" graphql:"subcategory"`
@@ -19792,12 +19756,6 @@ func (t *UpdateControl_UpdateControl_Control) GetSourceKey() *string {
 		t = &UpdateControl_UpdateControl_Control{}
 	}
 	return t.SourceKey
-}
-func (t *UpdateControl_UpdateControl_Control) GetSourceName() *string {
-	if t == nil {
-		t = &UpdateControl_UpdateControl_Control{}
-	}
-	return t.SourceName
 }
 func (t *UpdateControl_UpdateControl_Control) GetStandardID() *string {
 	if t == nil {
@@ -39999,7 +39957,6 @@ func (t *GetEntityDetails_Entity_Assets) GetTotalCount() int64 {
 type GetEntityDetails_Entity_Reviews_Edges_Node struct {
 	ID         string           `json:"id" graphql:"id"`
 	ReviewedAt *models.DateTime `json:"reviewedAt,omitempty" graphql:"reviewedAt"`
-	State      *string          `json:"state,omitempty" graphql:"state"`
 	Title      string           `json:"title" graphql:"title"`
 }
 
@@ -40014,12 +39971,6 @@ func (t *GetEntityDetails_Entity_Reviews_Edges_Node) GetReviewedAt() *models.Dat
 		t = &GetEntityDetails_Entity_Reviews_Edges_Node{}
 	}
 	return t.ReviewedAt
-}
-func (t *GetEntityDetails_Entity_Reviews_Edges_Node) GetState() *string {
-	if t == nil {
-		t = &GetEntityDetails_Entity_Reviews_Edges_Node{}
-	}
-	return t.State
 }
 func (t *GetEntityDetails_Entity_Reviews_Edges_Node) GetTitle() string {
 	if t == nil {
@@ -53483,7 +53434,6 @@ func (t *UpdateHush_UpdateHush) GetHush() *UpdateHush_UpdateHush_Hush {
 }
 
 type CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder_IdentityHolders struct {
-	AlternateEmail                *string                  `json:"alternateEmail,omitempty" graphql:"alternateEmail"`
 	AvatarRemoteURL               *string                  `json:"avatarRemoteURL,omitempty" graphql:"avatarRemoteURL"`
 	CreatedAt                     *time.Time               `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                     *string                  `json:"createdBy,omitempty" graphql:"createdBy"`
@@ -53507,7 +53457,6 @@ type CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder_IdentityHolders str
 	InternalOwnerIdentityHolderID *string                  `json:"internalOwnerIdentityHolderID,omitempty" graphql:"internalOwnerIdentityHolderID"`
 	InternalOwnerUserID           *string                  `json:"internalOwnerUserID,omitempty" graphql:"internalOwnerUserID"`
 	IsActive                      bool                     `json:"isActive" graphql:"isActive"`
-	IsOpenlaneUser                *bool                    `json:"isOpenlaneUser,omitempty" graphql:"isOpenlaneUser"`
 	Location                      *string                  `json:"location,omitempty" graphql:"location"`
 	ManagedBy                     *string                  `json:"managedBy,omitempty" graphql:"managedBy"`
 	Metadata                      map[string]any           `json:"metadata,omitempty" graphql:"metadata"`
@@ -53528,12 +53477,6 @@ type CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder_IdentityHolders str
 	UserID                        *string                  `json:"userID,omitempty" graphql:"userID"`
 }
 
-func (t *CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder_IdentityHolders) GetAlternateEmail() *string {
-	if t == nil {
-		t = &CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder_IdentityHolders{}
-	}
-	return t.AlternateEmail
-}
 func (t *CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder_IdentityHolders) GetAvatarRemoteURL() *string {
 	if t == nil {
 		t = &CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder_IdentityHolders{}
@@ -53672,12 +53615,6 @@ func (t *CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder_IdentityHolders
 	}
 	return t.IsActive
 }
-func (t *CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder_IdentityHolders) GetIsOpenlaneUser() *bool {
-	if t == nil {
-		t = &CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder_IdentityHolders{}
-	}
-	return t.IsOpenlaneUser
-}
 func (t *CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder_IdentityHolders) GetLocation() *string {
 	if t == nil {
 		t = &CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder_IdentityHolders{}
@@ -53799,7 +53736,6 @@ func (t *CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder) GetIdentityHol
 }
 
 type CreateBulkIdentityHolder_CreateBulkIdentityHolder_IdentityHolders struct {
-	AlternateEmail                *string                  `json:"alternateEmail,omitempty" graphql:"alternateEmail"`
 	AvatarRemoteURL               *string                  `json:"avatarRemoteURL,omitempty" graphql:"avatarRemoteURL"`
 	CreatedAt                     *time.Time               `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                     *string                  `json:"createdBy,omitempty" graphql:"createdBy"`
@@ -53823,7 +53759,6 @@ type CreateBulkIdentityHolder_CreateBulkIdentityHolder_IdentityHolders struct {
 	InternalOwnerIdentityHolderID *string                  `json:"internalOwnerIdentityHolderID,omitempty" graphql:"internalOwnerIdentityHolderID"`
 	InternalOwnerUserID           *string                  `json:"internalOwnerUserID,omitempty" graphql:"internalOwnerUserID"`
 	IsActive                      bool                     `json:"isActive" graphql:"isActive"`
-	IsOpenlaneUser                *bool                    `json:"isOpenlaneUser,omitempty" graphql:"isOpenlaneUser"`
 	Location                      *string                  `json:"location,omitempty" graphql:"location"`
 	ManagedBy                     *string                  `json:"managedBy,omitempty" graphql:"managedBy"`
 	Metadata                      map[string]any           `json:"metadata,omitempty" graphql:"metadata"`
@@ -53844,12 +53779,6 @@ type CreateBulkIdentityHolder_CreateBulkIdentityHolder_IdentityHolders struct {
 	UserID                        *string                  `json:"userID,omitempty" graphql:"userID"`
 }
 
-func (t *CreateBulkIdentityHolder_CreateBulkIdentityHolder_IdentityHolders) GetAlternateEmail() *string {
-	if t == nil {
-		t = &CreateBulkIdentityHolder_CreateBulkIdentityHolder_IdentityHolders{}
-	}
-	return t.AlternateEmail
-}
 func (t *CreateBulkIdentityHolder_CreateBulkIdentityHolder_IdentityHolders) GetAvatarRemoteURL() *string {
 	if t == nil {
 		t = &CreateBulkIdentityHolder_CreateBulkIdentityHolder_IdentityHolders{}
@@ -53988,12 +53917,6 @@ func (t *CreateBulkIdentityHolder_CreateBulkIdentityHolder_IdentityHolders) GetI
 	}
 	return t.IsActive
 }
-func (t *CreateBulkIdentityHolder_CreateBulkIdentityHolder_IdentityHolders) GetIsOpenlaneUser() *bool {
-	if t == nil {
-		t = &CreateBulkIdentityHolder_CreateBulkIdentityHolder_IdentityHolders{}
-	}
-	return t.IsOpenlaneUser
-}
 func (t *CreateBulkIdentityHolder_CreateBulkIdentityHolder_IdentityHolders) GetLocation() *string {
 	if t == nil {
 		t = &CreateBulkIdentityHolder_CreateBulkIdentityHolder_IdentityHolders{}
@@ -54115,7 +54038,6 @@ func (t *CreateBulkIdentityHolder_CreateBulkIdentityHolder) GetIdentityHolders()
 }
 
 type CreateIdentityHolder_CreateIdentityHolder_IdentityHolder struct {
-	AlternateEmail                *string                  `json:"alternateEmail,omitempty" graphql:"alternateEmail"`
 	AvatarRemoteURL               *string                  `json:"avatarRemoteURL,omitempty" graphql:"avatarRemoteURL"`
 	CreatedAt                     *time.Time               `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                     *string                  `json:"createdBy,omitempty" graphql:"createdBy"`
@@ -54139,7 +54061,6 @@ type CreateIdentityHolder_CreateIdentityHolder_IdentityHolder struct {
 	InternalOwnerIdentityHolderID *string                  `json:"internalOwnerIdentityHolderID,omitempty" graphql:"internalOwnerIdentityHolderID"`
 	InternalOwnerUserID           *string                  `json:"internalOwnerUserID,omitempty" graphql:"internalOwnerUserID"`
 	IsActive                      bool                     `json:"isActive" graphql:"isActive"`
-	IsOpenlaneUser                *bool                    `json:"isOpenlaneUser,omitempty" graphql:"isOpenlaneUser"`
 	Location                      *string                  `json:"location,omitempty" graphql:"location"`
 	ManagedBy                     *string                  `json:"managedBy,omitempty" graphql:"managedBy"`
 	Metadata                      map[string]any           `json:"metadata,omitempty" graphql:"metadata"`
@@ -54160,12 +54081,6 @@ type CreateIdentityHolder_CreateIdentityHolder_IdentityHolder struct {
 	UserID                        *string                  `json:"userID,omitempty" graphql:"userID"`
 }
 
-func (t *CreateIdentityHolder_CreateIdentityHolder_IdentityHolder) GetAlternateEmail() *string {
-	if t == nil {
-		t = &CreateIdentityHolder_CreateIdentityHolder_IdentityHolder{}
-	}
-	return t.AlternateEmail
-}
 func (t *CreateIdentityHolder_CreateIdentityHolder_IdentityHolder) GetAvatarRemoteURL() *string {
 	if t == nil {
 		t = &CreateIdentityHolder_CreateIdentityHolder_IdentityHolder{}
@@ -54303,12 +54218,6 @@ func (t *CreateIdentityHolder_CreateIdentityHolder_IdentityHolder) GetIsActive()
 		t = &CreateIdentityHolder_CreateIdentityHolder_IdentityHolder{}
 	}
 	return t.IsActive
-}
-func (t *CreateIdentityHolder_CreateIdentityHolder_IdentityHolder) GetIsOpenlaneUser() *bool {
-	if t == nil {
-		t = &CreateIdentityHolder_CreateIdentityHolder_IdentityHolder{}
-	}
-	return t.IsOpenlaneUser
 }
 func (t *CreateIdentityHolder_CreateIdentityHolder_IdentityHolder) GetLocation() *string {
 	if t == nil {
@@ -54610,7 +54519,6 @@ func (t *GetAllIdentityHolders_IdentityHolders_Edges_Node_DirectoryAccounts) Get
 }
 
 type GetAllIdentityHolders_IdentityHolders_Edges_Node struct {
-	AlternateEmail                *string                                                            `json:"alternateEmail,omitempty" graphql:"alternateEmail"`
 	AvatarRemoteURL               *string                                                            `json:"avatarRemoteURL,omitempty" graphql:"avatarRemoteURL"`
 	Campaigns                     GetAllIdentityHolders_IdentityHolders_Edges_Node_Campaigns         `json:"campaigns" graphql:"campaigns"`
 	CreatedAt                     *time.Time                                                         `json:"createdAt,omitempty" graphql:"createdAt"`
@@ -54636,7 +54544,6 @@ type GetAllIdentityHolders_IdentityHolders_Edges_Node struct {
 	InternalOwnerIdentityHolderID *string                                                            `json:"internalOwnerIdentityHolderID,omitempty" graphql:"internalOwnerIdentityHolderID"`
 	InternalOwnerUserID           *string                                                            `json:"internalOwnerUserID,omitempty" graphql:"internalOwnerUserID"`
 	IsActive                      bool                                                               `json:"isActive" graphql:"isActive"`
-	IsOpenlaneUser                *bool                                                              `json:"isOpenlaneUser,omitempty" graphql:"isOpenlaneUser"`
 	Location                      *string                                                            `json:"location,omitempty" graphql:"location"`
 	ManagedBy                     *string                                                            `json:"managedBy,omitempty" graphql:"managedBy"`
 	Metadata                      map[string]any                                                     `json:"metadata,omitempty" graphql:"metadata"`
@@ -54657,12 +54564,6 @@ type GetAllIdentityHolders_IdentityHolders_Edges_Node struct {
 	UserID                        *string                                                            `json:"userID,omitempty" graphql:"userID"`
 }
 
-func (t *GetAllIdentityHolders_IdentityHolders_Edges_Node) GetAlternateEmail() *string {
-	if t == nil {
-		t = &GetAllIdentityHolders_IdentityHolders_Edges_Node{}
-	}
-	return t.AlternateEmail
-}
 func (t *GetAllIdentityHolders_IdentityHolders_Edges_Node) GetAvatarRemoteURL() *string {
 	if t == nil {
 		t = &GetAllIdentityHolders_IdentityHolders_Edges_Node{}
@@ -54812,12 +54713,6 @@ func (t *GetAllIdentityHolders_IdentityHolders_Edges_Node) GetIsActive() bool {
 		t = &GetAllIdentityHolders_IdentityHolders_Edges_Node{}
 	}
 	return t.IsActive
-}
-func (t *GetAllIdentityHolders_IdentityHolders_Edges_Node) GetIsOpenlaneUser() *bool {
-	if t == nil {
-		t = &GetAllIdentityHolders_IdentityHolders_Edges_Node{}
-	}
-	return t.IsOpenlaneUser
 }
 func (t *GetAllIdentityHolders_IdentityHolders_Edges_Node) GetLocation() *string {
 	if t == nil {
@@ -55101,7 +54996,6 @@ func (t *GetIdentityHolderByID_IdentityHolder_DirectoryAccounts) GetEdges() []*G
 }
 
 type GetIdentityHolderByID_IdentityHolder struct {
-	AlternateEmail                *string                                                `json:"alternateEmail,omitempty" graphql:"alternateEmail"`
 	AvatarRemoteURL               *string                                                `json:"avatarRemoteURL,omitempty" graphql:"avatarRemoteURL"`
 	Campaigns                     GetIdentityHolderByID_IdentityHolder_Campaigns         `json:"campaigns" graphql:"campaigns"`
 	CreatedAt                     *time.Time                                             `json:"createdAt,omitempty" graphql:"createdAt"`
@@ -55127,7 +55021,6 @@ type GetIdentityHolderByID_IdentityHolder struct {
 	InternalOwnerIdentityHolderID *string                                                `json:"internalOwnerIdentityHolderID,omitempty" graphql:"internalOwnerIdentityHolderID"`
 	InternalOwnerUserID           *string                                                `json:"internalOwnerUserID,omitempty" graphql:"internalOwnerUserID"`
 	IsActive                      bool                                                   `json:"isActive" graphql:"isActive"`
-	IsOpenlaneUser                *bool                                                  `json:"isOpenlaneUser,omitempty" graphql:"isOpenlaneUser"`
 	Location                      *string                                                `json:"location,omitempty" graphql:"location"`
 	ManagedBy                     *string                                                `json:"managedBy,omitempty" graphql:"managedBy"`
 	Metadata                      map[string]any                                         `json:"metadata,omitempty" graphql:"metadata"`
@@ -55148,12 +55041,6 @@ type GetIdentityHolderByID_IdentityHolder struct {
 	UserID                        *string                                                `json:"userID,omitempty" graphql:"userID"`
 }
 
-func (t *GetIdentityHolderByID_IdentityHolder) GetAlternateEmail() *string {
-	if t == nil {
-		t = &GetIdentityHolderByID_IdentityHolder{}
-	}
-	return t.AlternateEmail
-}
 func (t *GetIdentityHolderByID_IdentityHolder) GetAvatarRemoteURL() *string {
 	if t == nil {
 		t = &GetIdentityHolderByID_IdentityHolder{}
@@ -55303,12 +55190,6 @@ func (t *GetIdentityHolderByID_IdentityHolder) GetIsActive() bool {
 		t = &GetIdentityHolderByID_IdentityHolder{}
 	}
 	return t.IsActive
-}
-func (t *GetIdentityHolderByID_IdentityHolder) GetIsOpenlaneUser() *bool {
-	if t == nil {
-		t = &GetIdentityHolderByID_IdentityHolder{}
-	}
-	return t.IsOpenlaneUser
 }
 func (t *GetIdentityHolderByID_IdentityHolder) GetLocation() *string {
 	if t == nil {
@@ -55890,7 +55771,6 @@ func (t *GetIdentityHolders_IdentityHolders_Edges_Node_Campaigns) GetEdges() []*
 }
 
 type GetIdentityHolders_IdentityHolders_Edges_Node struct {
-	AlternateEmail                *string                                                 `json:"alternateEmail,omitempty" graphql:"alternateEmail"`
 	AvatarRemoteURL               *string                                                 `json:"avatarRemoteURL,omitempty" graphql:"avatarRemoteURL"`
 	Campaigns                     GetIdentityHolders_IdentityHolders_Edges_Node_Campaigns `json:"campaigns" graphql:"campaigns"`
 	CreatedAt                     *time.Time                                              `json:"createdAt,omitempty" graphql:"createdAt"`
@@ -55915,7 +55795,6 @@ type GetIdentityHolders_IdentityHolders_Edges_Node struct {
 	InternalOwnerIdentityHolderID *string                                                 `json:"internalOwnerIdentityHolderID,omitempty" graphql:"internalOwnerIdentityHolderID"`
 	InternalOwnerUserID           *string                                                 `json:"internalOwnerUserID,omitempty" graphql:"internalOwnerUserID"`
 	IsActive                      bool                                                    `json:"isActive" graphql:"isActive"`
-	IsOpenlaneUser                *bool                                                   `json:"isOpenlaneUser,omitempty" graphql:"isOpenlaneUser"`
 	Location                      *string                                                 `json:"location,omitempty" graphql:"location"`
 	ManagedBy                     *string                                                 `json:"managedBy,omitempty" graphql:"managedBy"`
 	Metadata                      map[string]any                                          `json:"metadata,omitempty" graphql:"metadata"`
@@ -55936,12 +55815,6 @@ type GetIdentityHolders_IdentityHolders_Edges_Node struct {
 	UserID                        *string                                                 `json:"userID,omitempty" graphql:"userID"`
 }
 
-func (t *GetIdentityHolders_IdentityHolders_Edges_Node) GetAlternateEmail() *string {
-	if t == nil {
-		t = &GetIdentityHolders_IdentityHolders_Edges_Node{}
-	}
-	return t.AlternateEmail
-}
 func (t *GetIdentityHolders_IdentityHolders_Edges_Node) GetAvatarRemoteURL() *string {
 	if t == nil {
 		t = &GetIdentityHolders_IdentityHolders_Edges_Node{}
@@ -56085,12 +55958,6 @@ func (t *GetIdentityHolders_IdentityHolders_Edges_Node) GetIsActive() bool {
 		t = &GetIdentityHolders_IdentityHolders_Edges_Node{}
 	}
 	return t.IsActive
-}
-func (t *GetIdentityHolders_IdentityHolders_Edges_Node) GetIsOpenlaneUser() *bool {
-	if t == nil {
-		t = &GetIdentityHolders_IdentityHolders_Edges_Node{}
-	}
-	return t.IsOpenlaneUser
 }
 func (t *GetIdentityHolders_IdentityHolders_Edges_Node) GetLocation() *string {
 	if t == nil {
@@ -56238,7 +56105,6 @@ func (t *GetIdentityHolders_IdentityHolders) GetTotalCount() int64 {
 }
 
 type UpdateIdentityHolder_UpdateIdentityHolder_IdentityHolder struct {
-	AlternateEmail                *string                  `json:"alternateEmail,omitempty" graphql:"alternateEmail"`
 	AvatarRemoteURL               *string                  `json:"avatarRemoteURL,omitempty" graphql:"avatarRemoteURL"`
 	CreatedAt                     *time.Time               `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                     *string                  `json:"createdBy,omitempty" graphql:"createdBy"`
@@ -56262,7 +56128,6 @@ type UpdateIdentityHolder_UpdateIdentityHolder_IdentityHolder struct {
 	InternalOwnerIdentityHolderID *string                  `json:"internalOwnerIdentityHolderID,omitempty" graphql:"internalOwnerIdentityHolderID"`
 	InternalOwnerUserID           *string                  `json:"internalOwnerUserID,omitempty" graphql:"internalOwnerUserID"`
 	IsActive                      bool                     `json:"isActive" graphql:"isActive"`
-	IsOpenlaneUser                *bool                    `json:"isOpenlaneUser,omitempty" graphql:"isOpenlaneUser"`
 	Location                      *string                  `json:"location,omitempty" graphql:"location"`
 	ManagedBy                     *string                  `json:"managedBy,omitempty" graphql:"managedBy"`
 	Metadata                      map[string]any           `json:"metadata,omitempty" graphql:"metadata"`
@@ -56283,12 +56148,6 @@ type UpdateIdentityHolder_UpdateIdentityHolder_IdentityHolder struct {
 	UserID                        *string                  `json:"userID,omitempty" graphql:"userID"`
 }
 
-func (t *UpdateIdentityHolder_UpdateIdentityHolder_IdentityHolder) GetAlternateEmail() *string {
-	if t == nil {
-		t = &UpdateIdentityHolder_UpdateIdentityHolder_IdentityHolder{}
-	}
-	return t.AlternateEmail
-}
 func (t *UpdateIdentityHolder_UpdateIdentityHolder_IdentityHolder) GetAvatarRemoteURL() *string {
 	if t == nil {
 		t = &UpdateIdentityHolder_UpdateIdentityHolder_IdentityHolder{}
@@ -56426,12 +56285,6 @@ func (t *UpdateIdentityHolder_UpdateIdentityHolder_IdentityHolder) GetIsActive()
 		t = &UpdateIdentityHolder_UpdateIdentityHolder_IdentityHolder{}
 	}
 	return t.IsActive
-}
-func (t *UpdateIdentityHolder_UpdateIdentityHolder_IdentityHolder) GetIsOpenlaneUser() *bool {
-	if t == nil {
-		t = &UpdateIdentityHolder_UpdateIdentityHolder_IdentityHolder{}
-	}
-	return t.IsOpenlaneUser
 }
 func (t *UpdateIdentityHolder_UpdateIdentityHolder_IdentityHolder) GetLocation() *string {
 	if t == nil {
@@ -86818,8 +86671,6 @@ func (t *UpdateReport_UpdateReport) GetReport() *UpdateReport_UpdateReport_Repor
 type CreateBulkCSVReview_CreateBulkCSVReview_Reviews struct {
 	Approved                      *bool               `json:"approved,omitempty" graphql:"approved"`
 	ApprovedAt                    *models.DateTime    `json:"approvedAt,omitempty" graphql:"approvedAt"`
-	Category                      *string             `json:"category,omitempty" graphql:"category"`
-	Classification                *string             `json:"classification,omitempty" graphql:"classification"`
 	CreatedAt                     *time.Time          `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                     *string             `json:"createdBy,omitempty" graphql:"createdBy"`
 	DelegateGroupID               *string             `json:"delegateGroupID,omitempty" graphql:"delegateGroupID"`
@@ -86842,7 +86693,6 @@ type CreateBulkCSVReview_CreateBulkCSVReview_Reviews struct {
 	Metadata                      map[string]any      `json:"metadata,omitempty" graphql:"metadata"`
 	RawPayload                    map[string]any      `json:"rawPayload,omitempty" graphql:"rawPayload"`
 	ReportedAt                    *models.DateTime    `json:"reportedAt,omitempty" graphql:"reportedAt"`
-	Reporter                      *string             `json:"reporter,omitempty" graphql:"reporter"`
 	ReviewClassificationID        *string             `json:"reviewClassificationID,omitempty" graphql:"reviewClassificationID"`
 	ReviewClassificationName      *string             `json:"reviewClassificationName,omitempty" graphql:"reviewClassificationName"`
 	ReviewKindID                  *string             `json:"reviewKindID,omitempty" graphql:"reviewKindID"`
@@ -86854,14 +86704,12 @@ type CreateBulkCSVReview_CreateBulkCSVReview_Reviews struct {
 	ReviewedByGroupID             *string             `json:"reviewedByGroupID,omitempty" graphql:"reviewedByGroupID"`
 	ReviewedByIdentityHolderID    *string             `json:"reviewedByIdentityHolderID,omitempty" graphql:"reviewedByIdentityHolderID"`
 	ReviewedByUserID              *string             `json:"reviewedByUserID,omitempty" graphql:"reviewedByUserID"`
-	ReviewerID                    *string             `json:"reviewerID,omitempty" graphql:"reviewerID"`
 	ScopeID                       *string             `json:"scopeID,omitempty" graphql:"scopeID"`
 	ScopeName                     *string             `json:"scopeName,omitempty" graphql:"scopeName"`
 	Source                        *string             `json:"source,omitempty" graphql:"source"`
 	SourceDefinitionID            *string             `json:"sourceDefinitionID,omitempty" graphql:"sourceDefinitionID"`
 	SourceInstanceID              *string             `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                     *string             `json:"sourceKey,omitempty" graphql:"sourceKey"`
-	State                         *string             `json:"state,omitempty" graphql:"state"`
 	Status                        *enums.ReviewStatus `json:"status,omitempty" graphql:"status"`
 	Summary                       *string             `json:"summary,omitempty" graphql:"summary"`
 	Tags                          []string            `json:"tags,omitempty" graphql:"tags"`
@@ -86881,18 +86729,6 @@ func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetApprovedAt() *model
 		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
 	}
 	return t.ApprovedAt
-}
-func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetCategory() *string {
-	if t == nil {
-		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
-	}
-	return t.Category
-}
-func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetClassification() *string {
-	if t == nil {
-		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
-	}
-	return t.Classification
 }
 func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetCreatedAt() *time.Time {
 	if t == nil {
@@ -87026,12 +86862,6 @@ func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetReportedAt() *model
 	}
 	return t.ReportedAt
 }
-func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetReporter() *string {
-	if t == nil {
-		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
-	}
-	return t.Reporter
-}
 func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetReviewClassificationID() *string {
 	if t == nil {
 		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
@@ -87098,12 +86928,6 @@ func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetReviewedByUserID() 
 	}
 	return t.ReviewedByUserID
 }
-func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetReviewerID() *string {
-	if t == nil {
-		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
-	}
-	return t.ReviewerID
-}
 func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetScopeID() *string {
 	if t == nil {
 		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
@@ -87139,12 +86963,6 @@ func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetSourceKey() *string
 		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
 	}
 	return t.SourceKey
-}
-func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetState() *string {
-	if t == nil {
-		t = &CreateBulkCSVReview_CreateBulkCSVReview_Reviews{}
-	}
-	return t.State
 }
 func (t *CreateBulkCSVReview_CreateBulkCSVReview_Reviews) GetStatus() *enums.ReviewStatus {
 	if t == nil {
@@ -87197,8 +87015,6 @@ func (t *CreateBulkCSVReview_CreateBulkCSVReview) GetReviews() []*CreateBulkCSVR
 type CreateBulkReview_CreateBulkReview_Reviews struct {
 	Approved                      *bool               `json:"approved,omitempty" graphql:"approved"`
 	ApprovedAt                    *models.DateTime    `json:"approvedAt,omitempty" graphql:"approvedAt"`
-	Category                      *string             `json:"category,omitempty" graphql:"category"`
-	Classification                *string             `json:"classification,omitempty" graphql:"classification"`
 	CreatedAt                     *time.Time          `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                     *string             `json:"createdBy,omitempty" graphql:"createdBy"`
 	DelegateGroupID               *string             `json:"delegateGroupID,omitempty" graphql:"delegateGroupID"`
@@ -87221,7 +87037,6 @@ type CreateBulkReview_CreateBulkReview_Reviews struct {
 	Metadata                      map[string]any      `json:"metadata,omitempty" graphql:"metadata"`
 	RawPayload                    map[string]any      `json:"rawPayload,omitempty" graphql:"rawPayload"`
 	ReportedAt                    *models.DateTime    `json:"reportedAt,omitempty" graphql:"reportedAt"`
-	Reporter                      *string             `json:"reporter,omitempty" graphql:"reporter"`
 	ReviewClassificationID        *string             `json:"reviewClassificationID,omitempty" graphql:"reviewClassificationID"`
 	ReviewClassificationName      *string             `json:"reviewClassificationName,omitempty" graphql:"reviewClassificationName"`
 	ReviewKindID                  *string             `json:"reviewKindID,omitempty" graphql:"reviewKindID"`
@@ -87233,14 +87048,12 @@ type CreateBulkReview_CreateBulkReview_Reviews struct {
 	ReviewedByGroupID             *string             `json:"reviewedByGroupID,omitempty" graphql:"reviewedByGroupID"`
 	ReviewedByIdentityHolderID    *string             `json:"reviewedByIdentityHolderID,omitempty" graphql:"reviewedByIdentityHolderID"`
 	ReviewedByUserID              *string             `json:"reviewedByUserID,omitempty" graphql:"reviewedByUserID"`
-	ReviewerID                    *string             `json:"reviewerID,omitempty" graphql:"reviewerID"`
 	ScopeID                       *string             `json:"scopeID,omitempty" graphql:"scopeID"`
 	ScopeName                     *string             `json:"scopeName,omitempty" graphql:"scopeName"`
 	Source                        *string             `json:"source,omitempty" graphql:"source"`
 	SourceDefinitionID            *string             `json:"sourceDefinitionID,omitempty" graphql:"sourceDefinitionID"`
 	SourceInstanceID              *string             `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                     *string             `json:"sourceKey,omitempty" graphql:"sourceKey"`
-	State                         *string             `json:"state,omitempty" graphql:"state"`
 	Status                        *enums.ReviewStatus `json:"status,omitempty" graphql:"status"`
 	Summary                       *string             `json:"summary,omitempty" graphql:"summary"`
 	Tags                          []string            `json:"tags,omitempty" graphql:"tags"`
@@ -87260,18 +87073,6 @@ func (t *CreateBulkReview_CreateBulkReview_Reviews) GetApprovedAt() *models.Date
 		t = &CreateBulkReview_CreateBulkReview_Reviews{}
 	}
 	return t.ApprovedAt
-}
-func (t *CreateBulkReview_CreateBulkReview_Reviews) GetCategory() *string {
-	if t == nil {
-		t = &CreateBulkReview_CreateBulkReview_Reviews{}
-	}
-	return t.Category
-}
-func (t *CreateBulkReview_CreateBulkReview_Reviews) GetClassification() *string {
-	if t == nil {
-		t = &CreateBulkReview_CreateBulkReview_Reviews{}
-	}
-	return t.Classification
 }
 func (t *CreateBulkReview_CreateBulkReview_Reviews) GetCreatedAt() *time.Time {
 	if t == nil {
@@ -87405,12 +87206,6 @@ func (t *CreateBulkReview_CreateBulkReview_Reviews) GetReportedAt() *models.Date
 	}
 	return t.ReportedAt
 }
-func (t *CreateBulkReview_CreateBulkReview_Reviews) GetReporter() *string {
-	if t == nil {
-		t = &CreateBulkReview_CreateBulkReview_Reviews{}
-	}
-	return t.Reporter
-}
 func (t *CreateBulkReview_CreateBulkReview_Reviews) GetReviewClassificationID() *string {
 	if t == nil {
 		t = &CreateBulkReview_CreateBulkReview_Reviews{}
@@ -87477,12 +87272,6 @@ func (t *CreateBulkReview_CreateBulkReview_Reviews) GetReviewedByUserID() *strin
 	}
 	return t.ReviewedByUserID
 }
-func (t *CreateBulkReview_CreateBulkReview_Reviews) GetReviewerID() *string {
-	if t == nil {
-		t = &CreateBulkReview_CreateBulkReview_Reviews{}
-	}
-	return t.ReviewerID
-}
 func (t *CreateBulkReview_CreateBulkReview_Reviews) GetScopeID() *string {
 	if t == nil {
 		t = &CreateBulkReview_CreateBulkReview_Reviews{}
@@ -87518,12 +87307,6 @@ func (t *CreateBulkReview_CreateBulkReview_Reviews) GetSourceKey() *string {
 		t = &CreateBulkReview_CreateBulkReview_Reviews{}
 	}
 	return t.SourceKey
-}
-func (t *CreateBulkReview_CreateBulkReview_Reviews) GetState() *string {
-	if t == nil {
-		t = &CreateBulkReview_CreateBulkReview_Reviews{}
-	}
-	return t.State
 }
 func (t *CreateBulkReview_CreateBulkReview_Reviews) GetStatus() *enums.ReviewStatus {
 	if t == nil {
@@ -87576,8 +87359,6 @@ func (t *CreateBulkReview_CreateBulkReview) GetReviews() []*CreateBulkReview_Cre
 type CreateReview_CreateReview_Review struct {
 	Approved                      *bool               `json:"approved,omitempty" graphql:"approved"`
 	ApprovedAt                    *models.DateTime    `json:"approvedAt,omitempty" graphql:"approvedAt"`
-	Category                      *string             `json:"category,omitempty" graphql:"category"`
-	Classification                *string             `json:"classification,omitempty" graphql:"classification"`
 	CreatedAt                     *time.Time          `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                     *string             `json:"createdBy,omitempty" graphql:"createdBy"`
 	DelegateGroupID               *string             `json:"delegateGroupID,omitempty" graphql:"delegateGroupID"`
@@ -87600,7 +87381,6 @@ type CreateReview_CreateReview_Review struct {
 	Metadata                      map[string]any      `json:"metadata,omitempty" graphql:"metadata"`
 	RawPayload                    map[string]any      `json:"rawPayload,omitempty" graphql:"rawPayload"`
 	ReportedAt                    *models.DateTime    `json:"reportedAt,omitempty" graphql:"reportedAt"`
-	Reporter                      *string             `json:"reporter,omitempty" graphql:"reporter"`
 	ReviewClassificationID        *string             `json:"reviewClassificationID,omitempty" graphql:"reviewClassificationID"`
 	ReviewClassificationName      *string             `json:"reviewClassificationName,omitempty" graphql:"reviewClassificationName"`
 	ReviewKindID                  *string             `json:"reviewKindID,omitempty" graphql:"reviewKindID"`
@@ -87612,14 +87392,12 @@ type CreateReview_CreateReview_Review struct {
 	ReviewedByGroupID             *string             `json:"reviewedByGroupID,omitempty" graphql:"reviewedByGroupID"`
 	ReviewedByIdentityHolderID    *string             `json:"reviewedByIdentityHolderID,omitempty" graphql:"reviewedByIdentityHolderID"`
 	ReviewedByUserID              *string             `json:"reviewedByUserID,omitempty" graphql:"reviewedByUserID"`
-	ReviewerID                    *string             `json:"reviewerID,omitempty" graphql:"reviewerID"`
 	ScopeID                       *string             `json:"scopeID,omitempty" graphql:"scopeID"`
 	ScopeName                     *string             `json:"scopeName,omitempty" graphql:"scopeName"`
 	Source                        *string             `json:"source,omitempty" graphql:"source"`
 	SourceDefinitionID            *string             `json:"sourceDefinitionID,omitempty" graphql:"sourceDefinitionID"`
 	SourceInstanceID              *string             `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                     *string             `json:"sourceKey,omitempty" graphql:"sourceKey"`
-	State                         *string             `json:"state,omitempty" graphql:"state"`
 	Status                        *enums.ReviewStatus `json:"status,omitempty" graphql:"status"`
 	Summary                       *string             `json:"summary,omitempty" graphql:"summary"`
 	Tags                          []string            `json:"tags,omitempty" graphql:"tags"`
@@ -87639,18 +87417,6 @@ func (t *CreateReview_CreateReview_Review) GetApprovedAt() *models.DateTime {
 		t = &CreateReview_CreateReview_Review{}
 	}
 	return t.ApprovedAt
-}
-func (t *CreateReview_CreateReview_Review) GetCategory() *string {
-	if t == nil {
-		t = &CreateReview_CreateReview_Review{}
-	}
-	return t.Category
-}
-func (t *CreateReview_CreateReview_Review) GetClassification() *string {
-	if t == nil {
-		t = &CreateReview_CreateReview_Review{}
-	}
-	return t.Classification
 }
 func (t *CreateReview_CreateReview_Review) GetCreatedAt() *time.Time {
 	if t == nil {
@@ -87784,12 +87550,6 @@ func (t *CreateReview_CreateReview_Review) GetReportedAt() *models.DateTime {
 	}
 	return t.ReportedAt
 }
-func (t *CreateReview_CreateReview_Review) GetReporter() *string {
-	if t == nil {
-		t = &CreateReview_CreateReview_Review{}
-	}
-	return t.Reporter
-}
 func (t *CreateReview_CreateReview_Review) GetReviewClassificationID() *string {
 	if t == nil {
 		t = &CreateReview_CreateReview_Review{}
@@ -87856,12 +87616,6 @@ func (t *CreateReview_CreateReview_Review) GetReviewedByUserID() *string {
 	}
 	return t.ReviewedByUserID
 }
-func (t *CreateReview_CreateReview_Review) GetReviewerID() *string {
-	if t == nil {
-		t = &CreateReview_CreateReview_Review{}
-	}
-	return t.ReviewerID
-}
 func (t *CreateReview_CreateReview_Review) GetScopeID() *string {
 	if t == nil {
 		t = &CreateReview_CreateReview_Review{}
@@ -87897,12 +87651,6 @@ func (t *CreateReview_CreateReview_Review) GetSourceKey() *string {
 		t = &CreateReview_CreateReview_Review{}
 	}
 	return t.SourceKey
-}
-func (t *CreateReview_CreateReview_Review) GetState() *string {
-	if t == nil {
-		t = &CreateReview_CreateReview_Review{}
-	}
-	return t.State
 }
 func (t *CreateReview_CreateReview_Review) GetStatus() *enums.ReviewStatus {
 	if t == nil {
@@ -87998,8 +87746,6 @@ func (t *GetAllReviews_Reviews_PageInfo) GetStartCursor() *string {
 type GetAllReviews_Reviews_Edges_Node struct {
 	Approved        *bool            `json:"approved,omitempty" graphql:"approved"`
 	ApprovedAt      *models.DateTime `json:"approvedAt,omitempty" graphql:"approvedAt"`
-	Category        *string          `json:"category,omitempty" graphql:"category"`
-	Classification  *string          `json:"classification,omitempty" graphql:"classification"`
 	CreatedAt       *time.Time       `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy       *string          `json:"createdBy,omitempty" graphql:"createdBy"`
 	Details         *string          `json:"details,omitempty" graphql:"details"`
@@ -88010,11 +87756,8 @@ type GetAllReviews_Reviews_Edges_Node struct {
 	Metadata        map[string]any   `json:"metadata,omitempty" graphql:"metadata"`
 	RawPayload      map[string]any   `json:"rawPayload,omitempty" graphql:"rawPayload"`
 	ReportedAt      *models.DateTime `json:"reportedAt,omitempty" graphql:"reportedAt"`
-	Reporter        *string          `json:"reporter,omitempty" graphql:"reporter"`
 	ReviewedAt      *models.DateTime `json:"reviewedAt,omitempty" graphql:"reviewedAt"`
-	ReviewerID      *string          `json:"reviewerID,omitempty" graphql:"reviewerID"`
 	Source          *string          `json:"source,omitempty" graphql:"source"`
-	State           *string          `json:"state,omitempty" graphql:"state"`
 	Summary         *string          `json:"summary,omitempty" graphql:"summary"`
 	Tags            []string         `json:"tags,omitempty" graphql:"tags"`
 	Title           string           `json:"title" graphql:"title"`
@@ -88033,18 +87776,6 @@ func (t *GetAllReviews_Reviews_Edges_Node) GetApprovedAt() *models.DateTime {
 		t = &GetAllReviews_Reviews_Edges_Node{}
 	}
 	return t.ApprovedAt
-}
-func (t *GetAllReviews_Reviews_Edges_Node) GetCategory() *string {
-	if t == nil {
-		t = &GetAllReviews_Reviews_Edges_Node{}
-	}
-	return t.Category
-}
-func (t *GetAllReviews_Reviews_Edges_Node) GetClassification() *string {
-	if t == nil {
-		t = &GetAllReviews_Reviews_Edges_Node{}
-	}
-	return t.Classification
 }
 func (t *GetAllReviews_Reviews_Edges_Node) GetCreatedAt() *time.Time {
 	if t == nil {
@@ -88106,35 +87837,17 @@ func (t *GetAllReviews_Reviews_Edges_Node) GetReportedAt() *models.DateTime {
 	}
 	return t.ReportedAt
 }
-func (t *GetAllReviews_Reviews_Edges_Node) GetReporter() *string {
-	if t == nil {
-		t = &GetAllReviews_Reviews_Edges_Node{}
-	}
-	return t.Reporter
-}
 func (t *GetAllReviews_Reviews_Edges_Node) GetReviewedAt() *models.DateTime {
 	if t == nil {
 		t = &GetAllReviews_Reviews_Edges_Node{}
 	}
 	return t.ReviewedAt
 }
-func (t *GetAllReviews_Reviews_Edges_Node) GetReviewerID() *string {
-	if t == nil {
-		t = &GetAllReviews_Reviews_Edges_Node{}
-	}
-	return t.ReviewerID
-}
 func (t *GetAllReviews_Reviews_Edges_Node) GetSource() *string {
 	if t == nil {
 		t = &GetAllReviews_Reviews_Edges_Node{}
 	}
 	return t.Source
-}
-func (t *GetAllReviews_Reviews_Edges_Node) GetState() *string {
-	if t == nil {
-		t = &GetAllReviews_Reviews_Edges_Node{}
-	}
-	return t.State
 }
 func (t *GetAllReviews_Reviews_Edges_Node) GetSummary() *string {
 	if t == nil {
@@ -88206,8 +87919,6 @@ func (t *GetAllReviews_Reviews) GetTotalCount() int64 {
 type GetReviewByID_Review struct {
 	Approved                      *bool               `json:"approved,omitempty" graphql:"approved"`
 	ApprovedAt                    *models.DateTime    `json:"approvedAt,omitempty" graphql:"approvedAt"`
-	Category                      *string             `json:"category,omitempty" graphql:"category"`
-	Classification                *string             `json:"classification,omitempty" graphql:"classification"`
 	CreatedAt                     *time.Time          `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                     *string             `json:"createdBy,omitempty" graphql:"createdBy"`
 	DelegateGroupID               *string             `json:"delegateGroupID,omitempty" graphql:"delegateGroupID"`
@@ -88230,7 +87941,6 @@ type GetReviewByID_Review struct {
 	Metadata                      map[string]any      `json:"metadata,omitempty" graphql:"metadata"`
 	RawPayload                    map[string]any      `json:"rawPayload,omitempty" graphql:"rawPayload"`
 	ReportedAt                    *models.DateTime    `json:"reportedAt,omitempty" graphql:"reportedAt"`
-	Reporter                      *string             `json:"reporter,omitempty" graphql:"reporter"`
 	ReviewClassificationID        *string             `json:"reviewClassificationID,omitempty" graphql:"reviewClassificationID"`
 	ReviewClassificationName      *string             `json:"reviewClassificationName,omitempty" graphql:"reviewClassificationName"`
 	ReviewKindID                  *string             `json:"reviewKindID,omitempty" graphql:"reviewKindID"`
@@ -88242,14 +87952,12 @@ type GetReviewByID_Review struct {
 	ReviewedByGroupID             *string             `json:"reviewedByGroupID,omitempty" graphql:"reviewedByGroupID"`
 	ReviewedByIdentityHolderID    *string             `json:"reviewedByIdentityHolderID,omitempty" graphql:"reviewedByIdentityHolderID"`
 	ReviewedByUserID              *string             `json:"reviewedByUserID,omitempty" graphql:"reviewedByUserID"`
-	ReviewerID                    *string             `json:"reviewerID,omitempty" graphql:"reviewerID"`
 	ScopeID                       *string             `json:"scopeID,omitempty" graphql:"scopeID"`
 	ScopeName                     *string             `json:"scopeName,omitempty" graphql:"scopeName"`
 	Source                        *string             `json:"source,omitempty" graphql:"source"`
 	SourceDefinitionID            *string             `json:"sourceDefinitionID,omitempty" graphql:"sourceDefinitionID"`
 	SourceInstanceID              *string             `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                     *string             `json:"sourceKey,omitempty" graphql:"sourceKey"`
-	State                         *string             `json:"state,omitempty" graphql:"state"`
 	Status                        *enums.ReviewStatus `json:"status,omitempty" graphql:"status"`
 	Summary                       *string             `json:"summary,omitempty" graphql:"summary"`
 	Tags                          []string            `json:"tags,omitempty" graphql:"tags"`
@@ -88269,18 +87977,6 @@ func (t *GetReviewByID_Review) GetApprovedAt() *models.DateTime {
 		t = &GetReviewByID_Review{}
 	}
 	return t.ApprovedAt
-}
-func (t *GetReviewByID_Review) GetCategory() *string {
-	if t == nil {
-		t = &GetReviewByID_Review{}
-	}
-	return t.Category
-}
-func (t *GetReviewByID_Review) GetClassification() *string {
-	if t == nil {
-		t = &GetReviewByID_Review{}
-	}
-	return t.Classification
 }
 func (t *GetReviewByID_Review) GetCreatedAt() *time.Time {
 	if t == nil {
@@ -88414,12 +88110,6 @@ func (t *GetReviewByID_Review) GetReportedAt() *models.DateTime {
 	}
 	return t.ReportedAt
 }
-func (t *GetReviewByID_Review) GetReporter() *string {
-	if t == nil {
-		t = &GetReviewByID_Review{}
-	}
-	return t.Reporter
-}
 func (t *GetReviewByID_Review) GetReviewClassificationID() *string {
 	if t == nil {
 		t = &GetReviewByID_Review{}
@@ -88486,12 +88176,6 @@ func (t *GetReviewByID_Review) GetReviewedByUserID() *string {
 	}
 	return t.ReviewedByUserID
 }
-func (t *GetReviewByID_Review) GetReviewerID() *string {
-	if t == nil {
-		t = &GetReviewByID_Review{}
-	}
-	return t.ReviewerID
-}
 func (t *GetReviewByID_Review) GetScopeID() *string {
 	if t == nil {
 		t = &GetReviewByID_Review{}
@@ -88527,12 +88211,6 @@ func (t *GetReviewByID_Review) GetSourceKey() *string {
 		t = &GetReviewByID_Review{}
 	}
 	return t.SourceKey
-}
-func (t *GetReviewByID_Review) GetState() *string {
-	if t == nil {
-		t = &GetReviewByID_Review{}
-	}
-	return t.State
 }
 func (t *GetReviewByID_Review) GetStatus() *enums.ReviewStatus {
 	if t == nil {
@@ -88606,8 +88284,6 @@ func (t *GetReviews_Reviews_PageInfo) GetStartCursor() *string {
 type GetReviews_Reviews_Edges_Node struct {
 	Approved        *bool            `json:"approved,omitempty" graphql:"approved"`
 	ApprovedAt      *models.DateTime `json:"approvedAt,omitempty" graphql:"approvedAt"`
-	Category        *string          `json:"category,omitempty" graphql:"category"`
-	Classification  *string          `json:"classification,omitempty" graphql:"classification"`
 	CreatedAt       *time.Time       `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy       *string          `json:"createdBy,omitempty" graphql:"createdBy"`
 	Details         *string          `json:"details,omitempty" graphql:"details"`
@@ -88618,11 +88294,8 @@ type GetReviews_Reviews_Edges_Node struct {
 	Metadata        map[string]any   `json:"metadata,omitempty" graphql:"metadata"`
 	RawPayload      map[string]any   `json:"rawPayload,omitempty" graphql:"rawPayload"`
 	ReportedAt      *models.DateTime `json:"reportedAt,omitempty" graphql:"reportedAt"`
-	Reporter        *string          `json:"reporter,omitempty" graphql:"reporter"`
 	ReviewedAt      *models.DateTime `json:"reviewedAt,omitempty" graphql:"reviewedAt"`
-	ReviewerID      *string          `json:"reviewerID,omitempty" graphql:"reviewerID"`
 	Source          *string          `json:"source,omitempty" graphql:"source"`
-	State           *string          `json:"state,omitempty" graphql:"state"`
 	Summary         *string          `json:"summary,omitempty" graphql:"summary"`
 	Tags            []string         `json:"tags,omitempty" graphql:"tags"`
 	Title           string           `json:"title" graphql:"title"`
@@ -88641,18 +88314,6 @@ func (t *GetReviews_Reviews_Edges_Node) GetApprovedAt() *models.DateTime {
 		t = &GetReviews_Reviews_Edges_Node{}
 	}
 	return t.ApprovedAt
-}
-func (t *GetReviews_Reviews_Edges_Node) GetCategory() *string {
-	if t == nil {
-		t = &GetReviews_Reviews_Edges_Node{}
-	}
-	return t.Category
-}
-func (t *GetReviews_Reviews_Edges_Node) GetClassification() *string {
-	if t == nil {
-		t = &GetReviews_Reviews_Edges_Node{}
-	}
-	return t.Classification
 }
 func (t *GetReviews_Reviews_Edges_Node) GetCreatedAt() *time.Time {
 	if t == nil {
@@ -88714,35 +88375,17 @@ func (t *GetReviews_Reviews_Edges_Node) GetReportedAt() *models.DateTime {
 	}
 	return t.ReportedAt
 }
-func (t *GetReviews_Reviews_Edges_Node) GetReporter() *string {
-	if t == nil {
-		t = &GetReviews_Reviews_Edges_Node{}
-	}
-	return t.Reporter
-}
 func (t *GetReviews_Reviews_Edges_Node) GetReviewedAt() *models.DateTime {
 	if t == nil {
 		t = &GetReviews_Reviews_Edges_Node{}
 	}
 	return t.ReviewedAt
 }
-func (t *GetReviews_Reviews_Edges_Node) GetReviewerID() *string {
-	if t == nil {
-		t = &GetReviews_Reviews_Edges_Node{}
-	}
-	return t.ReviewerID
-}
 func (t *GetReviews_Reviews_Edges_Node) GetSource() *string {
 	if t == nil {
 		t = &GetReviews_Reviews_Edges_Node{}
 	}
 	return t.Source
-}
-func (t *GetReviews_Reviews_Edges_Node) GetState() *string {
-	if t == nil {
-		t = &GetReviews_Reviews_Edges_Node{}
-	}
-	return t.State
 }
 func (t *GetReviews_Reviews_Edges_Node) GetSummary() *string {
 	if t == nil {
@@ -88814,8 +88457,6 @@ func (t *GetReviews_Reviews) GetTotalCount() int64 {
 type UpdateReview_UpdateReview_Review struct {
 	Approved        *bool            `json:"approved,omitempty" graphql:"approved"`
 	ApprovedAt      *models.DateTime `json:"approvedAt,omitempty" graphql:"approvedAt"`
-	Category        *string          `json:"category,omitempty" graphql:"category"`
-	Classification  *string          `json:"classification,omitempty" graphql:"classification"`
 	CreatedAt       *time.Time       `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy       *string          `json:"createdBy,omitempty" graphql:"createdBy"`
 	Details         *string          `json:"details,omitempty" graphql:"details"`
@@ -88826,11 +88467,8 @@ type UpdateReview_UpdateReview_Review struct {
 	Metadata        map[string]any   `json:"metadata,omitempty" graphql:"metadata"`
 	RawPayload      map[string]any   `json:"rawPayload,omitempty" graphql:"rawPayload"`
 	ReportedAt      *models.DateTime `json:"reportedAt,omitempty" graphql:"reportedAt"`
-	Reporter        *string          `json:"reporter,omitempty" graphql:"reporter"`
 	ReviewedAt      *models.DateTime `json:"reviewedAt,omitempty" graphql:"reviewedAt"`
-	ReviewerID      *string          `json:"reviewerID,omitempty" graphql:"reviewerID"`
 	Source          *string          `json:"source,omitempty" graphql:"source"`
-	State           *string          `json:"state,omitempty" graphql:"state"`
 	Summary         *string          `json:"summary,omitempty" graphql:"summary"`
 	Tags            []string         `json:"tags,omitempty" graphql:"tags"`
 	Title           string           `json:"title" graphql:"title"`
@@ -88849,18 +88487,6 @@ func (t *UpdateReview_UpdateReview_Review) GetApprovedAt() *models.DateTime {
 		t = &UpdateReview_UpdateReview_Review{}
 	}
 	return t.ApprovedAt
-}
-func (t *UpdateReview_UpdateReview_Review) GetCategory() *string {
-	if t == nil {
-		t = &UpdateReview_UpdateReview_Review{}
-	}
-	return t.Category
-}
-func (t *UpdateReview_UpdateReview_Review) GetClassification() *string {
-	if t == nil {
-		t = &UpdateReview_UpdateReview_Review{}
-	}
-	return t.Classification
 }
 func (t *UpdateReview_UpdateReview_Review) GetCreatedAt() *time.Time {
 	if t == nil {
@@ -88922,35 +88548,17 @@ func (t *UpdateReview_UpdateReview_Review) GetReportedAt() *models.DateTime {
 	}
 	return t.ReportedAt
 }
-func (t *UpdateReview_UpdateReview_Review) GetReporter() *string {
-	if t == nil {
-		t = &UpdateReview_UpdateReview_Review{}
-	}
-	return t.Reporter
-}
 func (t *UpdateReview_UpdateReview_Review) GetReviewedAt() *models.DateTime {
 	if t == nil {
 		t = &UpdateReview_UpdateReview_Review{}
 	}
 	return t.ReviewedAt
 }
-func (t *UpdateReview_UpdateReview_Review) GetReviewerID() *string {
-	if t == nil {
-		t = &UpdateReview_UpdateReview_Review{}
-	}
-	return t.ReviewerID
-}
 func (t *UpdateReview_UpdateReview_Review) GetSource() *string {
 	if t == nil {
 		t = &UpdateReview_UpdateReview_Review{}
 	}
 	return t.Source
-}
-func (t *UpdateReview_UpdateReview_Review) GetState() *string {
-	if t == nil {
-		t = &UpdateReview_UpdateReview_Review{}
-	}
-	return t.State
 }
 func (t *UpdateReview_UpdateReview_Review) GetSummary() *string {
 	if t == nil {
@@ -89000,7 +88608,6 @@ type CreateBulkCSVRisk_CreateBulkCSVRisk_Risks struct {
 	CreatedAt                   *time.Time            `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                   *string               `json:"createdBy,omitempty" graphql:"createdBy"`
 	DelegateGroupID             *string               `json:"delegateGroupID,omitempty" graphql:"delegateGroupID"`
-	DelegateID                  *string               `json:"delegateID,omitempty" graphql:"delegateID"`
 	DelegateIdentityHolderID    *string               `json:"delegateIdentityHolderID,omitempty" graphql:"delegateIdentityHolderID"`
 	DelegateName                *string               `json:"delegateName,omitempty" graphql:"delegateName"`
 	DelegateUserID              *string               `json:"delegateUserID,omitempty" graphql:"delegateUserID"`
@@ -89043,7 +88650,6 @@ type CreateBulkCSVRisk_CreateBulkCSVRisk_Risks struct {
 	SourceInstanceID            *string               `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                   *string               `json:"sourceKey,omitempty" graphql:"sourceKey"`
 	StakeholderGroupID          *string               `json:"stakeholderGroupID,omitempty" graphql:"stakeholderGroupID"`
-	StakeholderID               *string               `json:"stakeholderID,omitempty" graphql:"stakeholderID"`
 	StakeholderIdentityHolderID *string               `json:"stakeholderIdentityHolderID,omitempty" graphql:"stakeholderIdentityHolderID"`
 	StakeholderName             *string               `json:"stakeholderName,omitempty" graphql:"stakeholderName"`
 	StakeholderUserID           *string               `json:"stakeholderUserID,omitempty" graphql:"stakeholderUserID"`
@@ -89082,12 +88688,6 @@ func (t *CreateBulkCSVRisk_CreateBulkCSVRisk_Risks) GetDelegateGroupID() *string
 		t = &CreateBulkCSVRisk_CreateBulkCSVRisk_Risks{}
 	}
 	return t.DelegateGroupID
-}
-func (t *CreateBulkCSVRisk_CreateBulkCSVRisk_Risks) GetDelegateID() *string {
-	if t == nil {
-		t = &CreateBulkCSVRisk_CreateBulkCSVRisk_Risks{}
-	}
-	return t.DelegateID
 }
 func (t *CreateBulkCSVRisk_CreateBulkCSVRisk_Risks) GetDelegateIdentityHolderID() *string {
 	if t == nil {
@@ -89341,12 +88941,6 @@ func (t *CreateBulkCSVRisk_CreateBulkCSVRisk_Risks) GetStakeholderGroupID() *str
 	}
 	return t.StakeholderGroupID
 }
-func (t *CreateBulkCSVRisk_CreateBulkCSVRisk_Risks) GetStakeholderID() *string {
-	if t == nil {
-		t = &CreateBulkCSVRisk_CreateBulkCSVRisk_Risks{}
-	}
-	return t.StakeholderID
-}
 func (t *CreateBulkCSVRisk_CreateBulkCSVRisk_Risks) GetStakeholderIdentityHolderID() *string {
 	if t == nil {
 		t = &CreateBulkCSVRisk_CreateBulkCSVRisk_Risks{}
@@ -89407,7 +89001,6 @@ type CreateBulkRisk_CreateBulkRisk_Risks struct {
 	CreatedAt                   *time.Time            `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                   *string               `json:"createdBy,omitempty" graphql:"createdBy"`
 	DelegateGroupID             *string               `json:"delegateGroupID,omitempty" graphql:"delegateGroupID"`
-	DelegateID                  *string               `json:"delegateID,omitempty" graphql:"delegateID"`
 	DelegateIdentityHolderID    *string               `json:"delegateIdentityHolderID,omitempty" graphql:"delegateIdentityHolderID"`
 	DelegateName                *string               `json:"delegateName,omitempty" graphql:"delegateName"`
 	DelegateUserID              *string               `json:"delegateUserID,omitempty" graphql:"delegateUserID"`
@@ -89450,7 +89043,6 @@ type CreateBulkRisk_CreateBulkRisk_Risks struct {
 	SourceInstanceID            *string               `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                   *string               `json:"sourceKey,omitempty" graphql:"sourceKey"`
 	StakeholderGroupID          *string               `json:"stakeholderGroupID,omitempty" graphql:"stakeholderGroupID"`
-	StakeholderID               *string               `json:"stakeholderID,omitempty" graphql:"stakeholderID"`
 	StakeholderIdentityHolderID *string               `json:"stakeholderIdentityHolderID,omitempty" graphql:"stakeholderIdentityHolderID"`
 	StakeholderName             *string               `json:"stakeholderName,omitempty" graphql:"stakeholderName"`
 	StakeholderUserID           *string               `json:"stakeholderUserID,omitempty" graphql:"stakeholderUserID"`
@@ -89489,12 +89081,6 @@ func (t *CreateBulkRisk_CreateBulkRisk_Risks) GetDelegateGroupID() *string {
 		t = &CreateBulkRisk_CreateBulkRisk_Risks{}
 	}
 	return t.DelegateGroupID
-}
-func (t *CreateBulkRisk_CreateBulkRisk_Risks) GetDelegateID() *string {
-	if t == nil {
-		t = &CreateBulkRisk_CreateBulkRisk_Risks{}
-	}
-	return t.DelegateID
 }
 func (t *CreateBulkRisk_CreateBulkRisk_Risks) GetDelegateIdentityHolderID() *string {
 	if t == nil {
@@ -89748,12 +89334,6 @@ func (t *CreateBulkRisk_CreateBulkRisk_Risks) GetStakeholderGroupID() *string {
 	}
 	return t.StakeholderGroupID
 }
-func (t *CreateBulkRisk_CreateBulkRisk_Risks) GetStakeholderID() *string {
-	if t == nil {
-		t = &CreateBulkRisk_CreateBulkRisk_Risks{}
-	}
-	return t.StakeholderID
-}
 func (t *CreateBulkRisk_CreateBulkRisk_Risks) GetStakeholderIdentityHolderID() *string {
 	if t == nil {
 		t = &CreateBulkRisk_CreateBulkRisk_Risks{}
@@ -89814,7 +89394,6 @@ type CreateRisk_CreateRisk_Risk struct {
 	CreatedAt                   *time.Time            `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                   *string               `json:"createdBy,omitempty" graphql:"createdBy"`
 	DelegateGroupID             *string               `json:"delegateGroupID,omitempty" graphql:"delegateGroupID"`
-	DelegateID                  *string               `json:"delegateID,omitempty" graphql:"delegateID"`
 	DelegateIdentityHolderID    *string               `json:"delegateIdentityHolderID,omitempty" graphql:"delegateIdentityHolderID"`
 	DelegateName                *string               `json:"delegateName,omitempty" graphql:"delegateName"`
 	DelegateUserID              *string               `json:"delegateUserID,omitempty" graphql:"delegateUserID"`
@@ -89857,7 +89436,6 @@ type CreateRisk_CreateRisk_Risk struct {
 	SourceInstanceID            *string               `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                   *string               `json:"sourceKey,omitempty" graphql:"sourceKey"`
 	StakeholderGroupID          *string               `json:"stakeholderGroupID,omitempty" graphql:"stakeholderGroupID"`
-	StakeholderID               *string               `json:"stakeholderID,omitempty" graphql:"stakeholderID"`
 	StakeholderIdentityHolderID *string               `json:"stakeholderIdentityHolderID,omitempty" graphql:"stakeholderIdentityHolderID"`
 	StakeholderName             *string               `json:"stakeholderName,omitempty" graphql:"stakeholderName"`
 	StakeholderUserID           *string               `json:"stakeholderUserID,omitempty" graphql:"stakeholderUserID"`
@@ -89896,12 +89474,6 @@ func (t *CreateRisk_CreateRisk_Risk) GetDelegateGroupID() *string {
 		t = &CreateRisk_CreateRisk_Risk{}
 	}
 	return t.DelegateGroupID
-}
-func (t *CreateRisk_CreateRisk_Risk) GetDelegateID() *string {
-	if t == nil {
-		t = &CreateRisk_CreateRisk_Risk{}
-	}
-	return t.DelegateID
 }
 func (t *CreateRisk_CreateRisk_Risk) GetDelegateIdentityHolderID() *string {
 	if t == nil {
@@ -90155,12 +89727,6 @@ func (t *CreateRisk_CreateRisk_Risk) GetStakeholderGroupID() *string {
 	}
 	return t.StakeholderGroupID
 }
-func (t *CreateRisk_CreateRisk_Risk) GetStakeholderID() *string {
-	if t == nil {
-		t = &CreateRisk_CreateRisk_Risk{}
-	}
-	return t.StakeholderID
-}
 func (t *CreateRisk_CreateRisk_Risk) GetStakeholderIdentityHolderID() *string {
 	if t == nil {
 		t = &CreateRisk_CreateRisk_Risk{}
@@ -90264,7 +89830,6 @@ type GetAllRisks_Risks_Edges_Node struct {
 	CreatedAt                   *time.Time            `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                   *string               `json:"createdBy,omitempty" graphql:"createdBy"`
 	DelegateGroupID             *string               `json:"delegateGroupID,omitempty" graphql:"delegateGroupID"`
-	DelegateID                  *string               `json:"delegateID,omitempty" graphql:"delegateID"`
 	DelegateIdentityHolderID    *string               `json:"delegateIdentityHolderID,omitempty" graphql:"delegateIdentityHolderID"`
 	DelegateName                *string               `json:"delegateName,omitempty" graphql:"delegateName"`
 	DelegateUserID              *string               `json:"delegateUserID,omitempty" graphql:"delegateUserID"`
@@ -90307,7 +89872,6 @@ type GetAllRisks_Risks_Edges_Node struct {
 	SourceInstanceID            *string               `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                   *string               `json:"sourceKey,omitempty" graphql:"sourceKey"`
 	StakeholderGroupID          *string               `json:"stakeholderGroupID,omitempty" graphql:"stakeholderGroupID"`
-	StakeholderID               *string               `json:"stakeholderID,omitempty" graphql:"stakeholderID"`
 	StakeholderIdentityHolderID *string               `json:"stakeholderIdentityHolderID,omitempty" graphql:"stakeholderIdentityHolderID"`
 	StakeholderName             *string               `json:"stakeholderName,omitempty" graphql:"stakeholderName"`
 	StakeholderUserID           *string               `json:"stakeholderUserID,omitempty" graphql:"stakeholderUserID"`
@@ -90346,12 +89910,6 @@ func (t *GetAllRisks_Risks_Edges_Node) GetDelegateGroupID() *string {
 		t = &GetAllRisks_Risks_Edges_Node{}
 	}
 	return t.DelegateGroupID
-}
-func (t *GetAllRisks_Risks_Edges_Node) GetDelegateID() *string {
-	if t == nil {
-		t = &GetAllRisks_Risks_Edges_Node{}
-	}
-	return t.DelegateID
 }
 func (t *GetAllRisks_Risks_Edges_Node) GetDelegateIdentityHolderID() *string {
 	if t == nil {
@@ -90605,12 +90163,6 @@ func (t *GetAllRisks_Risks_Edges_Node) GetStakeholderGroupID() *string {
 	}
 	return t.StakeholderGroupID
 }
-func (t *GetAllRisks_Risks_Edges_Node) GetStakeholderID() *string {
-	if t == nil {
-		t = &GetAllRisks_Risks_Edges_Node{}
-	}
-	return t.StakeholderID
-}
 func (t *GetAllRisks_Risks_Edges_Node) GetStakeholderIdentityHolderID() *string {
 	if t == nil {
 		t = &GetAllRisks_Risks_Edges_Node{}
@@ -90696,7 +90248,6 @@ type GetRiskByID_Risk struct {
 	CreatedAt                   *time.Time            `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                   *string               `json:"createdBy,omitempty" graphql:"createdBy"`
 	DelegateGroupID             *string               `json:"delegateGroupID,omitempty" graphql:"delegateGroupID"`
-	DelegateID                  *string               `json:"delegateID,omitempty" graphql:"delegateID"`
 	DelegateIdentityHolderID    *string               `json:"delegateIdentityHolderID,omitempty" graphql:"delegateIdentityHolderID"`
 	DelegateName                *string               `json:"delegateName,omitempty" graphql:"delegateName"`
 	DelegateUserID              *string               `json:"delegateUserID,omitempty" graphql:"delegateUserID"`
@@ -90739,7 +90290,6 @@ type GetRiskByID_Risk struct {
 	SourceInstanceID            *string               `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                   *string               `json:"sourceKey,omitempty" graphql:"sourceKey"`
 	StakeholderGroupID          *string               `json:"stakeholderGroupID,omitempty" graphql:"stakeholderGroupID"`
-	StakeholderID               *string               `json:"stakeholderID,omitempty" graphql:"stakeholderID"`
 	StakeholderIdentityHolderID *string               `json:"stakeholderIdentityHolderID,omitempty" graphql:"stakeholderIdentityHolderID"`
 	StakeholderName             *string               `json:"stakeholderName,omitempty" graphql:"stakeholderName"`
 	StakeholderUserID           *string               `json:"stakeholderUserID,omitempty" graphql:"stakeholderUserID"`
@@ -90778,12 +90328,6 @@ func (t *GetRiskByID_Risk) GetDelegateGroupID() *string {
 		t = &GetRiskByID_Risk{}
 	}
 	return t.DelegateGroupID
-}
-func (t *GetRiskByID_Risk) GetDelegateID() *string {
-	if t == nil {
-		t = &GetRiskByID_Risk{}
-	}
-	return t.DelegateID
 }
 func (t *GetRiskByID_Risk) GetDelegateIdentityHolderID() *string {
 	if t == nil {
@@ -91037,12 +90581,6 @@ func (t *GetRiskByID_Risk) GetStakeholderGroupID() *string {
 	}
 	return t.StakeholderGroupID
 }
-func (t *GetRiskByID_Risk) GetStakeholderID() *string {
-	if t == nil {
-		t = &GetRiskByID_Risk{}
-	}
-	return t.StakeholderID
-}
 func (t *GetRiskByID_Risk) GetStakeholderIdentityHolderID() *string {
 	if t == nil {
 		t = &GetRiskByID_Risk{}
@@ -91124,7 +90662,6 @@ type GetRisks_Risks_Edges_Node struct {
 	CreatedAt                   *time.Time            `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                   *string               `json:"createdBy,omitempty" graphql:"createdBy"`
 	DelegateGroupID             *string               `json:"delegateGroupID,omitempty" graphql:"delegateGroupID"`
-	DelegateID                  *string               `json:"delegateID,omitempty" graphql:"delegateID"`
 	DelegateIdentityHolderID    *string               `json:"delegateIdentityHolderID,omitempty" graphql:"delegateIdentityHolderID"`
 	DelegateName                *string               `json:"delegateName,omitempty" graphql:"delegateName"`
 	DelegateUserID              *string               `json:"delegateUserID,omitempty" graphql:"delegateUserID"`
@@ -91167,7 +90704,6 @@ type GetRisks_Risks_Edges_Node struct {
 	SourceInstanceID            *string               `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                   *string               `json:"sourceKey,omitempty" graphql:"sourceKey"`
 	StakeholderGroupID          *string               `json:"stakeholderGroupID,omitempty" graphql:"stakeholderGroupID"`
-	StakeholderID               *string               `json:"stakeholderID,omitempty" graphql:"stakeholderID"`
 	StakeholderIdentityHolderID *string               `json:"stakeholderIdentityHolderID,omitempty" graphql:"stakeholderIdentityHolderID"`
 	StakeholderName             *string               `json:"stakeholderName,omitempty" graphql:"stakeholderName"`
 	StakeholderUserID           *string               `json:"stakeholderUserID,omitempty" graphql:"stakeholderUserID"`
@@ -91206,12 +90742,6 @@ func (t *GetRisks_Risks_Edges_Node) GetDelegateGroupID() *string {
 		t = &GetRisks_Risks_Edges_Node{}
 	}
 	return t.DelegateGroupID
-}
-func (t *GetRisks_Risks_Edges_Node) GetDelegateID() *string {
-	if t == nil {
-		t = &GetRisks_Risks_Edges_Node{}
-	}
-	return t.DelegateID
 }
 func (t *GetRisks_Risks_Edges_Node) GetDelegateIdentityHolderID() *string {
 	if t == nil {
@@ -91465,12 +90995,6 @@ func (t *GetRisks_Risks_Edges_Node) GetStakeholderGroupID() *string {
 	}
 	return t.StakeholderGroupID
 }
-func (t *GetRisks_Risks_Edges_Node) GetStakeholderID() *string {
-	if t == nil {
-		t = &GetRisks_Risks_Edges_Node{}
-	}
-	return t.StakeholderID
-}
 func (t *GetRisks_Risks_Edges_Node) GetStakeholderIdentityHolderID() *string {
 	if t == nil {
 		t = &GetRisks_Risks_Edges_Node{}
@@ -91556,7 +91080,6 @@ type UpdateRisk_UpdateRisk_Risk struct {
 	CreatedAt                   *time.Time            `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                   *string               `json:"createdBy,omitempty" graphql:"createdBy"`
 	DelegateGroupID             *string               `json:"delegateGroupID,omitempty" graphql:"delegateGroupID"`
-	DelegateID                  *string               `json:"delegateID,omitempty" graphql:"delegateID"`
 	DelegateIdentityHolderID    *string               `json:"delegateIdentityHolderID,omitempty" graphql:"delegateIdentityHolderID"`
 	DelegateName                *string               `json:"delegateName,omitempty" graphql:"delegateName"`
 	DelegateUserID              *string               `json:"delegateUserID,omitempty" graphql:"delegateUserID"`
@@ -91599,7 +91122,6 @@ type UpdateRisk_UpdateRisk_Risk struct {
 	SourceInstanceID            *string               `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                   *string               `json:"sourceKey,omitempty" graphql:"sourceKey"`
 	StakeholderGroupID          *string               `json:"stakeholderGroupID,omitempty" graphql:"stakeholderGroupID"`
-	StakeholderID               *string               `json:"stakeholderID,omitempty" graphql:"stakeholderID"`
 	StakeholderIdentityHolderID *string               `json:"stakeholderIdentityHolderID,omitempty" graphql:"stakeholderIdentityHolderID"`
 	StakeholderName             *string               `json:"stakeholderName,omitempty" graphql:"stakeholderName"`
 	StakeholderUserID           *string               `json:"stakeholderUserID,omitempty" graphql:"stakeholderUserID"`
@@ -91638,12 +91160,6 @@ func (t *UpdateRisk_UpdateRisk_Risk) GetDelegateGroupID() *string {
 		t = &UpdateRisk_UpdateRisk_Risk{}
 	}
 	return t.DelegateGroupID
-}
-func (t *UpdateRisk_UpdateRisk_Risk) GetDelegateID() *string {
-	if t == nil {
-		t = &UpdateRisk_UpdateRisk_Risk{}
-	}
-	return t.DelegateID
 }
 func (t *UpdateRisk_UpdateRisk_Risk) GetDelegateIdentityHolderID() *string {
 	if t == nil {
@@ -91897,12 +91413,6 @@ func (t *UpdateRisk_UpdateRisk_Risk) GetStakeholderGroupID() *string {
 	}
 	return t.StakeholderGroupID
 }
-func (t *UpdateRisk_UpdateRisk_Risk) GetStakeholderID() *string {
-	if t == nil {
-		t = &UpdateRisk_UpdateRisk_Risk{}
-	}
-	return t.StakeholderID
-}
 func (t *UpdateRisk_UpdateRisk_Risk) GetStakeholderIdentityHolderID() *string {
 	if t == nil {
 		t = &UpdateRisk_UpdateRisk_Risk{}
@@ -91955,42 +91465,6 @@ func (t *UpdateRisk_UpdateRisk) GetRisk() *UpdateRisk_UpdateRisk_Risk {
 		t = &UpdateRisk_UpdateRisk{}
 	}
 	return &t.Risk
-}
-
-type GetRiskDetails_Risk_Stakeholder struct {
-	DisplayName string `json:"displayName" graphql:"displayName"`
-	ID          string `json:"id" graphql:"id"`
-}
-
-func (t *GetRiskDetails_Risk_Stakeholder) GetDisplayName() string {
-	if t == nil {
-		t = &GetRiskDetails_Risk_Stakeholder{}
-	}
-	return t.DisplayName
-}
-func (t *GetRiskDetails_Risk_Stakeholder) GetID() string {
-	if t == nil {
-		t = &GetRiskDetails_Risk_Stakeholder{}
-	}
-	return t.ID
-}
-
-type GetRiskDetails_Risk_Delegate struct {
-	DisplayName string `json:"displayName" graphql:"displayName"`
-	ID          string `json:"id" graphql:"id"`
-}
-
-func (t *GetRiskDetails_Risk_Delegate) GetDisplayName() string {
-	if t == nil {
-		t = &GetRiskDetails_Risk_Delegate{}
-	}
-	return t.DisplayName
-}
-func (t *GetRiskDetails_Risk_Delegate) GetID() string {
-	if t == nil {
-		t = &GetRiskDetails_Risk_Delegate{}
-	}
-	return t.ID
 }
 
 type GetRiskDetails_Risk_Controls_Edges_Node struct {
@@ -92238,24 +91712,22 @@ func (t *GetRiskDetails_Risk_Entities) GetTotalCount() int64 {
 }
 
 type GetRiskDetails_Risk struct {
-	BusinessCosts *string                          `json:"businessCosts,omitempty" graphql:"businessCosts"`
-	Controls      GetRiskDetails_Risk_Controls     `json:"controls" graphql:"controls"`
-	Delegate      *GetRiskDetails_Risk_Delegate    `json:"delegate,omitempty" graphql:"delegate"`
-	Details       *string                          `json:"details,omitempty" graphql:"details"`
-	DisplayID     string                           `json:"displayID" graphql:"displayID"`
-	Entities      GetRiskDetails_Risk_Entities     `json:"entities" graphql:"entities"`
-	ID            string                           `json:"id" graphql:"id"`
-	Impact        *enums.RiskImpact                `json:"impact,omitempty" graphql:"impact"`
-	Likelihood    *enums.RiskLikelihood            `json:"likelihood,omitempty" graphql:"likelihood"`
-	Mitigation    *string                          `json:"mitigation,omitempty" graphql:"mitigation"`
-	Name          string                           `json:"name" graphql:"name"`
-	Programs      GetRiskDetails_Risk_Programs     `json:"programs" graphql:"programs"`
-	ResidualScore *float64                         `json:"residualScore,omitempty" graphql:"residualScore"`
-	RiskDecision  *enums.RiskDecision              `json:"riskDecision,omitempty" graphql:"riskDecision"`
-	Score         *float64                         `json:"score,omitempty" graphql:"score"`
-	Stakeholder   *GetRiskDetails_Risk_Stakeholder `json:"stakeholder,omitempty" graphql:"stakeholder"`
-	Status        *enums.RiskStatus                `json:"status,omitempty" graphql:"status"`
-	Tasks         GetRiskDetails_Risk_Tasks        `json:"tasks" graphql:"tasks"`
+	BusinessCosts *string                      `json:"businessCosts,omitempty" graphql:"businessCosts"`
+	Controls      GetRiskDetails_Risk_Controls `json:"controls" graphql:"controls"`
+	Details       *string                      `json:"details,omitempty" graphql:"details"`
+	DisplayID     string                       `json:"displayID" graphql:"displayID"`
+	Entities      GetRiskDetails_Risk_Entities `json:"entities" graphql:"entities"`
+	ID            string                       `json:"id" graphql:"id"`
+	Impact        *enums.RiskImpact            `json:"impact,omitempty" graphql:"impact"`
+	Likelihood    *enums.RiskLikelihood        `json:"likelihood,omitempty" graphql:"likelihood"`
+	Mitigation    *string                      `json:"mitigation,omitempty" graphql:"mitigation"`
+	Name          string                       `json:"name" graphql:"name"`
+	Programs      GetRiskDetails_Risk_Programs `json:"programs" graphql:"programs"`
+	ResidualScore *float64                     `json:"residualScore,omitempty" graphql:"residualScore"`
+	RiskDecision  *enums.RiskDecision          `json:"riskDecision,omitempty" graphql:"riskDecision"`
+	Score         *float64                     `json:"score,omitempty" graphql:"score"`
+	Status        *enums.RiskStatus            `json:"status,omitempty" graphql:"status"`
+	Tasks         GetRiskDetails_Risk_Tasks    `json:"tasks" graphql:"tasks"`
 }
 
 func (t *GetRiskDetails_Risk) GetBusinessCosts() *string {
@@ -92269,12 +91741,6 @@ func (t *GetRiskDetails_Risk) GetControls() *GetRiskDetails_Risk_Controls {
 		t = &GetRiskDetails_Risk{}
 	}
 	return &t.Controls
-}
-func (t *GetRiskDetails_Risk) GetDelegate() *GetRiskDetails_Risk_Delegate {
-	if t == nil {
-		t = &GetRiskDetails_Risk{}
-	}
-	return t.Delegate
 }
 func (t *GetRiskDetails_Risk) GetDetails() *string {
 	if t == nil {
@@ -92347,12 +91813,6 @@ func (t *GetRiskDetails_Risk) GetScore() *float64 {
 		t = &GetRiskDetails_Risk{}
 	}
 	return t.Score
-}
-func (t *GetRiskDetails_Risk) GetStakeholder() *GetRiskDetails_Risk_Stakeholder {
-	if t == nil {
-		t = &GetRiskDetails_Risk{}
-	}
-	return t.Stakeholder
 }
 func (t *GetRiskDetails_Risk) GetStatus() *enums.RiskStatus {
 	if t == nil {
@@ -95398,92 +94858,6 @@ func (t *GlobalSearch_Search_InternalPolicies) GetTotalCount() int64 {
 	return t.TotalCount
 }
 
-type GlobalSearch_Search_Invites_PageInfo struct {
-	EndCursor       *string `json:"endCursor,omitempty" graphql:"endCursor"`
-	HasNextPage     bool    `json:"hasNextPage" graphql:"hasNextPage"`
-	HasPreviousPage bool    `json:"hasPreviousPage" graphql:"hasPreviousPage"`
-	StartCursor     *string `json:"startCursor,omitempty" graphql:"startCursor"`
-}
-
-func (t *GlobalSearch_Search_Invites_PageInfo) GetEndCursor() *string {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites_PageInfo{}
-	}
-	return t.EndCursor
-}
-func (t *GlobalSearch_Search_Invites_PageInfo) GetHasNextPage() bool {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites_PageInfo{}
-	}
-	return t.HasNextPage
-}
-func (t *GlobalSearch_Search_Invites_PageInfo) GetHasPreviousPage() bool {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites_PageInfo{}
-	}
-	return t.HasPreviousPage
-}
-func (t *GlobalSearch_Search_Invites_PageInfo) GetStartCursor() *string {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites_PageInfo{}
-	}
-	return t.StartCursor
-}
-
-type GlobalSearch_Search_Invites_Edges_Node struct {
-	ID        string `json:"id" graphql:"id"`
-	Recipient string `json:"recipient" graphql:"recipient"`
-}
-
-func (t *GlobalSearch_Search_Invites_Edges_Node) GetID() string {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites_Edges_Node{}
-	}
-	return t.ID
-}
-func (t *GlobalSearch_Search_Invites_Edges_Node) GetRecipient() string {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites_Edges_Node{}
-	}
-	return t.Recipient
-}
-
-type GlobalSearch_Search_Invites_Edges struct {
-	Node *GlobalSearch_Search_Invites_Edges_Node `json:"node,omitempty" graphql:"node"`
-}
-
-func (t *GlobalSearch_Search_Invites_Edges) GetNode() *GlobalSearch_Search_Invites_Edges_Node {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites_Edges{}
-	}
-	return t.Node
-}
-
-type GlobalSearch_Search_Invites struct {
-	Edges      []*GlobalSearch_Search_Invites_Edges `json:"edges,omitempty" graphql:"edges"`
-	PageInfo   GlobalSearch_Search_Invites_PageInfo `json:"pageInfo" graphql:"pageInfo"`
-	TotalCount int64                                `json:"totalCount" graphql:"totalCount"`
-}
-
-func (t *GlobalSearch_Search_Invites) GetEdges() []*GlobalSearch_Search_Invites_Edges {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites{}
-	}
-	return t.Edges
-}
-func (t *GlobalSearch_Search_Invites) GetPageInfo() *GlobalSearch_Search_Invites_PageInfo {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites{}
-	}
-	return &t.PageInfo
-}
-func (t *GlobalSearch_Search_Invites) GetTotalCount() int64 {
-	if t == nil {
-		t = &GlobalSearch_Search_Invites{}
-	}
-	return t.TotalCount
-}
-
 type GlobalSearch_Search_Narratives_PageInfo struct {
 	EndCursor       *string `json:"endCursor,omitempty" graphql:"endCursor"`
 	HasNextPage     bool    `json:"hasNextPage" graphql:"hasNextPage"`
@@ -97189,7 +96563,6 @@ type GlobalSearch_Search struct {
 	Findings            *GlobalSearch_Search_Findings            `json:"findings,omitempty" graphql:"findings"`
 	Groups              *GlobalSearch_Search_Groups              `json:"groups,omitempty" graphql:"groups"`
 	InternalPolicies    *GlobalSearch_Search_InternalPolicies    `json:"internalPolicies,omitempty" graphql:"internalPolicies"`
-	Invites             *GlobalSearch_Search_Invites             `json:"invites,omitempty" graphql:"invites"`
 	Narratives          *GlobalSearch_Search_Narratives          `json:"narratives,omitempty" graphql:"narratives"`
 	Organizations       *GlobalSearch_Search_Organizations       `json:"organizations,omitempty" graphql:"organizations"`
 	Procedures          *GlobalSearch_Search_Procedures          `json:"procedures,omitempty" graphql:"procedures"`
@@ -97286,12 +96659,6 @@ func (t *GlobalSearch_Search) GetInternalPolicies() *GlobalSearch_Search_Interna
 		t = &GlobalSearch_Search{}
 	}
 	return t.InternalPolicies
-}
-func (t *GlobalSearch_Search) GetInvites() *GlobalSearch_Search_Invites {
-	if t == nil {
-		t = &GlobalSearch_Search{}
-	}
-	return t.Invites
 }
 func (t *GlobalSearch_Search) GetNarratives() *GlobalSearch_Search_Narratives {
 	if t == nil {
@@ -101452,7 +100819,6 @@ type CreateBulkCSVSubcontrol_CreateBulkCSVSubcontrol_Subcontrols struct {
 	SourceDefinitionID         *string                            `json:"sourceDefinitionID,omitempty" graphql:"sourceDefinitionID"`
 	SourceInstanceID           *string                            `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                  *string                            `json:"sourceKey,omitempty" graphql:"sourceKey"`
-	SourceName                 *string                            `json:"sourceName,omitempty" graphql:"sourceName"`
 	Status                     *enums.ControlStatus               `json:"status,omitempty" graphql:"status"`
 	Subcategory                *string                            `json:"subcategory,omitempty" graphql:"subcategory"`
 	SubcontrolKindID           *string                            `json:"subcontrolKindID,omitempty" graphql:"subcontrolKindID"`
@@ -101704,12 +101070,6 @@ func (t *CreateBulkCSVSubcontrol_CreateBulkCSVSubcontrol_Subcontrols) GetSourceK
 	}
 	return t.SourceKey
 }
-func (t *CreateBulkCSVSubcontrol_CreateBulkCSVSubcontrol_Subcontrols) GetSourceName() *string {
-	if t == nil {
-		t = &CreateBulkCSVSubcontrol_CreateBulkCSVSubcontrol_Subcontrols{}
-	}
-	return t.SourceName
-}
 func (t *CreateBulkCSVSubcontrol_CreateBulkCSVSubcontrol_Subcontrols) GetStatus() *enums.ControlStatus {
 	if t == nil {
 		t = &CreateBulkCSVSubcontrol_CreateBulkCSVSubcontrol_Subcontrols{}
@@ -101817,7 +101177,6 @@ type CreateBulkSubcontrol_CreateBulkSubcontrol_Subcontrols struct {
 	SourceDefinitionID         *string                            `json:"sourceDefinitionID,omitempty" graphql:"sourceDefinitionID"`
 	SourceInstanceID           *string                            `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                  *string                            `json:"sourceKey,omitempty" graphql:"sourceKey"`
-	SourceName                 *string                            `json:"sourceName,omitempty" graphql:"sourceName"`
 	Status                     *enums.ControlStatus               `json:"status,omitempty" graphql:"status"`
 	Subcategory                *string                            `json:"subcategory,omitempty" graphql:"subcategory"`
 	SubcontrolKindID           *string                            `json:"subcontrolKindID,omitempty" graphql:"subcontrolKindID"`
@@ -102069,12 +101428,6 @@ func (t *CreateBulkSubcontrol_CreateBulkSubcontrol_Subcontrols) GetSourceKey() *
 	}
 	return t.SourceKey
 }
-func (t *CreateBulkSubcontrol_CreateBulkSubcontrol_Subcontrols) GetSourceName() *string {
-	if t == nil {
-		t = &CreateBulkSubcontrol_CreateBulkSubcontrol_Subcontrols{}
-	}
-	return t.SourceName
-}
 func (t *CreateBulkSubcontrol_CreateBulkSubcontrol_Subcontrols) GetStatus() *enums.ControlStatus {
 	if t == nil {
 		t = &CreateBulkSubcontrol_CreateBulkSubcontrol_Subcontrols{}
@@ -102182,7 +101535,6 @@ type CreateSubcontrol_CreateSubcontrol_Subcontrol struct {
 	SourceDefinitionID         *string                            `json:"sourceDefinitionID,omitempty" graphql:"sourceDefinitionID"`
 	SourceInstanceID           *string                            `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                  *string                            `json:"sourceKey,omitempty" graphql:"sourceKey"`
-	SourceName                 *string                            `json:"sourceName,omitempty" graphql:"sourceName"`
 	Status                     *enums.ControlStatus               `json:"status,omitempty" graphql:"status"`
 	Subcategory                *string                            `json:"subcategory,omitempty" graphql:"subcategory"`
 	SubcontrolKindID           *string                            `json:"subcontrolKindID,omitempty" graphql:"subcontrolKindID"`
@@ -102433,12 +101785,6 @@ func (t *CreateSubcontrol_CreateSubcontrol_Subcontrol) GetSourceKey() *string {
 		t = &CreateSubcontrol_CreateSubcontrol_Subcontrol{}
 	}
 	return t.SourceKey
-}
-func (t *CreateSubcontrol_CreateSubcontrol_Subcontrol) GetSourceName() *string {
-	if t == nil {
-		t = &CreateSubcontrol_CreateSubcontrol_Subcontrol{}
-	}
-	return t.SourceName
 }
 func (t *CreateSubcontrol_CreateSubcontrol_Subcontrol) GetStatus() *enums.ControlStatus {
 	if t == nil {
@@ -102861,7 +102207,6 @@ type GetSubcontrolByID_Subcontrol struct {
 	SourceDefinitionID         *string                            `json:"sourceDefinitionID,omitempty" graphql:"sourceDefinitionID"`
 	SourceInstanceID           *string                            `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                  *string                            `json:"sourceKey,omitempty" graphql:"sourceKey"`
-	SourceName                 *string                            `json:"sourceName,omitempty" graphql:"sourceName"`
 	Status                     *enums.ControlStatus               `json:"status,omitempty" graphql:"status"`
 	Subcategory                *string                            `json:"subcategory,omitempty" graphql:"subcategory"`
 	SubcontrolKindID           *string                            `json:"subcontrolKindID,omitempty" graphql:"subcontrolKindID"`
@@ -103112,12 +102457,6 @@ func (t *GetSubcontrolByID_Subcontrol) GetSourceKey() *string {
 		t = &GetSubcontrolByID_Subcontrol{}
 	}
 	return t.SourceKey
-}
-func (t *GetSubcontrolByID_Subcontrol) GetSourceName() *string {
-	if t == nil {
-		t = &GetSubcontrolByID_Subcontrol{}
-	}
-	return t.SourceName
 }
 func (t *GetSubcontrolByID_Subcontrol) GetStatus() *enums.ControlStatus {
 	if t == nil {
@@ -103518,7 +102857,6 @@ type UpdateSubcontrol_UpdateSubcontrol_Subcontrol struct {
 	SourceDefinitionID         *string                            `json:"sourceDefinitionID,omitempty" graphql:"sourceDefinitionID"`
 	SourceInstanceID           *string                            `json:"sourceInstanceID,omitempty" graphql:"sourceInstanceID"`
 	SourceKey                  *string                            `json:"sourceKey,omitempty" graphql:"sourceKey"`
-	SourceName                 *string                            `json:"sourceName,omitempty" graphql:"sourceName"`
 	Status                     *enums.ControlStatus               `json:"status,omitempty" graphql:"status"`
 	Subcategory                *string                            `json:"subcategory,omitempty" graphql:"subcategory"`
 	SubcontrolKindID           *string                            `json:"subcontrolKindID,omitempty" graphql:"subcontrolKindID"`
@@ -103769,12 +103107,6 @@ func (t *UpdateSubcontrol_UpdateSubcontrol_Subcontrol) GetSourceKey() *string {
 		t = &UpdateSubcontrol_UpdateSubcontrol_Subcontrol{}
 	}
 	return t.SourceKey
-}
-func (t *UpdateSubcontrol_UpdateSubcontrol_Subcontrol) GetSourceName() *string {
-	if t == nil {
-		t = &UpdateSubcontrol_UpdateSubcontrol_Subcontrol{}
-	}
-	return t.SourceName
 }
 func (t *UpdateSubcontrol_UpdateSubcontrol_Subcontrol) GetStatus() *enums.ControlStatus {
 	if t == nil {
@@ -134451,6 +133783,7 @@ type GetWorkflowAssignmentTargetByID_WorkflowAssignmentTarget struct {
 	OwnerID              *string                  `json:"ownerID,omitempty" graphql:"ownerID"`
 	ResolverKey          *string                  `json:"resolverKey,omitempty" graphql:"resolverKey"`
 	Tags                 []string                 `json:"tags,omitempty" graphql:"tags"`
+	TargetEmail          *string                  `json:"targetEmail,omitempty" graphql:"targetEmail"`
 	TargetGroupID        *string                  `json:"targetGroupID,omitempty" graphql:"targetGroupID"`
 	TargetType           enums.WorkflowTargetType `json:"targetType" graphql:"targetType"`
 	TargetUserID         *string                  `json:"targetUserID,omitempty" graphql:"targetUserID"`
@@ -134500,6 +133833,12 @@ func (t *GetWorkflowAssignmentTargetByID_WorkflowAssignmentTarget) GetTags() []s
 		t = &GetWorkflowAssignmentTargetByID_WorkflowAssignmentTarget{}
 	}
 	return t.Tags
+}
+func (t *GetWorkflowAssignmentTargetByID_WorkflowAssignmentTarget) GetTargetEmail() *string {
+	if t == nil {
+		t = &GetWorkflowAssignmentTargetByID_WorkflowAssignmentTarget{}
+	}
+	return t.TargetEmail
 }
 func (t *GetWorkflowAssignmentTargetByID_WorkflowAssignmentTarget) GetTargetGroupID() *string {
 	if t == nil {
@@ -150275,7 +149614,6 @@ const CreateBulkControlDocument = `mutation CreateBulkControl ($input: [CreateCo
 			sourceDefinitionID
 			sourceInstanceID
 			sourceKey
-			sourceName
 			standardID
 			status
 			subcategory
@@ -150357,7 +149695,6 @@ const CreateBulkCSVControlDocument = `mutation CreateBulkCSVControl ($input: Upl
 			sourceDefinitionID
 			sourceInstanceID
 			sourceKey
-			sourceName
 			standardID
 			status
 			subcategory
@@ -150439,7 +149776,6 @@ const CreateControlDocument = `mutation CreateControl ($input: CreateControlInpu
 			sourceDefinitionID
 			sourceInstanceID
 			sourceKey
-			sourceName
 			standardID
 			status
 			subcategory
@@ -150618,7 +149954,6 @@ const GetControlByIDDocument = `query GetControlByID ($controlId: ID!) {
 		sourceDefinitionID
 		sourceInstanceID
 		sourceKey
-		sourceName
 		standardID
 		status
 		subcategory
@@ -150707,7 +150042,6 @@ const GetControlsDocument = `query GetControls ($first: Int, $last: Int, $after:
 				sourceDefinitionID
 				sourceInstanceID
 				sourceKey
-				sourceName
 				standardID
 				status
 				subcategory
@@ -150795,7 +150129,6 @@ const UpdateControlDocument = `mutation UpdateControl ($updateControlId: ID!, $i
 			sourceDefinitionID
 			sourceInstanceID
 			sourceKey
-			sourceName
 			standardID
 			status
 			subcategory
@@ -156362,7 +155695,6 @@ const GetEntityDetailsDocument = `query GetEntityDetails ($entityId: ID!, $first
 				node {
 					id
 					title
-					state
 					reviewedAt
 				}
 			}
@@ -160358,7 +159690,6 @@ func (c *Client) UpdateHush(ctx context.Context, updateHushID string, input Upda
 const CreateBulkCSVIdentityHolderDocument = `mutation CreateBulkCSVIdentityHolder ($input: Upload!) {
 	createBulkCSVIdentityHolder(input: $input) {
 		identityHolders {
-			alternateEmail
 			avatarRemoteURL
 			createdAt
 			createdBy
@@ -160382,7 +159713,6 @@ const CreateBulkCSVIdentityHolderDocument = `mutation CreateBulkCSVIdentityHolde
 			internalOwnerIdentityHolderID
 			internalOwnerUserID
 			isActive
-			isOpenlaneUser
 			location
 			managedBy
 			metadata
@@ -160426,7 +159756,6 @@ func (c *Client) CreateBulkCSVIdentityHolder(ctx context.Context, input graphql.
 const CreateBulkIdentityHolderDocument = `mutation CreateBulkIdentityHolder ($input: [CreateIdentityHolderInput!]) {
 	createBulkIdentityHolder(input: $input) {
 		identityHolders {
-			alternateEmail
 			avatarRemoteURL
 			createdAt
 			createdBy
@@ -160450,7 +159779,6 @@ const CreateBulkIdentityHolderDocument = `mutation CreateBulkIdentityHolder ($in
 			internalOwnerIdentityHolderID
 			internalOwnerUserID
 			isActive
-			isOpenlaneUser
 			location
 			managedBy
 			metadata
@@ -160494,7 +159822,6 @@ func (c *Client) CreateBulkIdentityHolder(ctx context.Context, input []*CreateId
 const CreateIdentityHolderDocument = `mutation CreateIdentityHolder ($input: CreateIdentityHolderInput!) {
 	createIdentityHolder(input: $input) {
 		identityHolder {
-			alternateEmail
 			avatarRemoteURL
 			createdAt
 			createdBy
@@ -160518,7 +159845,6 @@ const CreateIdentityHolderDocument = `mutation CreateIdentityHolder ($input: Cre
 			internalOwnerIdentityHolderID
 			internalOwnerUserID
 			isActive
-			isOpenlaneUser
 			location
 			managedBy
 			metadata
@@ -160594,7 +159920,6 @@ const GetAllIdentityHoldersDocument = `query GetAllIdentityHolders ($first: Int,
 		}
 		edges {
 			node {
-				alternateEmail
 				avatarRemoteURL
 				createdAt
 				createdBy
@@ -160618,7 +159943,6 @@ const GetAllIdentityHoldersDocument = `query GetAllIdentityHolders ($first: Int,
 				internalOwnerIdentityHolderID
 				internalOwnerUserID
 				isActive
-				isOpenlaneUser
 				location
 				managedBy
 				metadata
@@ -160690,7 +160014,6 @@ func (c *Client) GetAllIdentityHolders(ctx context.Context, first *int64, last *
 
 const GetIdentityHolderByIDDocument = `query GetIdentityHolderByID ($identityHolderId: ID!) {
 	identityHolder(id: $identityHolderId) {
-		alternateEmail
 		avatarRemoteURL
 		createdAt
 		createdBy
@@ -160714,7 +160037,6 @@ const GetIdentityHolderByIDDocument = `query GetIdentityHolderByID ($identityHol
 		internalOwnerIdentityHolderID
 		internalOwnerUserID
 		isActive
-		isOpenlaneUser
 		location
 		managedBy
 		metadata
@@ -160874,7 +160196,6 @@ const GetIdentityHoldersDocument = `query GetIdentityHolders ($first: Int, $last
 		}
 		edges {
 			node {
-				alternateEmail
 				avatarRemoteURL
 				createdAt
 				createdBy
@@ -160898,7 +160219,6 @@ const GetIdentityHoldersDocument = `query GetIdentityHolders ($first: Int, $last
 				internalOwnerIdentityHolderID
 				internalOwnerUserID
 				isActive
-				isOpenlaneUser
 				location
 				managedBy
 				metadata
@@ -160958,7 +160278,6 @@ func (c *Client) GetIdentityHolders(ctx context.Context, first *int64, last *int
 const UpdateIdentityHolderDocument = `mutation UpdateIdentityHolder ($updateIdentityHolderId: ID!, $input: UpdateIdentityHolderInput!) {
 	updateIdentityHolder(id: $updateIdentityHolderId, input: $input) {
 		identityHolder {
-			alternateEmail
 			avatarRemoteURL
 			createdAt
 			createdBy
@@ -160982,7 +160301,6 @@ const UpdateIdentityHolderDocument = `mutation UpdateIdentityHolder ($updateIden
 			internalOwnerIdentityHolderID
 			internalOwnerUserID
 			isActive
-			isOpenlaneUser
 			location
 			managedBy
 			metadata
@@ -169446,8 +168764,6 @@ const CreateBulkCSVReviewDocument = `mutation CreateBulkCSVReview ($input: Uploa
 		reviews {
 			approved
 			approvedAt
-			category
-			classification
 			createdAt
 			createdBy
 			delegateGroupID
@@ -169470,7 +168786,6 @@ const CreateBulkCSVReviewDocument = `mutation CreateBulkCSVReview ($input: Uploa
 			metadata
 			rawPayload
 			reportedAt
-			reporter
 			reviewClassificationID
 			reviewClassificationName
 			reviewKindID
@@ -169482,14 +168797,12 @@ const CreateBulkCSVReviewDocument = `mutation CreateBulkCSVReview ($input: Uploa
 			reviewedByGroupID
 			reviewedByIdentityHolderID
 			reviewedByUserID
-			reviewerID
 			scopeID
 			scopeName
 			source
 			sourceDefinitionID
 			sourceInstanceID
 			sourceKey
-			state
 			status
 			summary
 			tags
@@ -169523,8 +168836,6 @@ const CreateBulkReviewDocument = `mutation CreateBulkReview ($input: [CreateRevi
 		reviews {
 			approved
 			approvedAt
-			category
-			classification
 			createdAt
 			createdBy
 			delegateGroupID
@@ -169547,7 +168858,6 @@ const CreateBulkReviewDocument = `mutation CreateBulkReview ($input: [CreateRevi
 			metadata
 			rawPayload
 			reportedAt
-			reporter
 			reviewClassificationID
 			reviewClassificationName
 			reviewKindID
@@ -169559,14 +168869,12 @@ const CreateBulkReviewDocument = `mutation CreateBulkReview ($input: [CreateRevi
 			reviewedByGroupID
 			reviewedByIdentityHolderID
 			reviewedByUserID
-			reviewerID
 			scopeID
 			scopeName
 			source
 			sourceDefinitionID
 			sourceInstanceID
 			sourceKey
-			state
 			status
 			summary
 			tags
@@ -169600,8 +168908,6 @@ const CreateReviewDocument = `mutation CreateReview ($input: CreateReviewInput!)
 		review {
 			approved
 			approvedAt
-			category
-			classification
 			createdAt
 			createdBy
 			delegateGroupID
@@ -169624,7 +168930,6 @@ const CreateReviewDocument = `mutation CreateReview ($input: CreateReviewInput!)
 			metadata
 			rawPayload
 			reportedAt
-			reporter
 			reviewClassificationID
 			reviewClassificationName
 			reviewKindID
@@ -169636,14 +168941,12 @@ const CreateReviewDocument = `mutation CreateReview ($input: CreateReviewInput!)
 			reviewedByGroupID
 			reviewedByIdentityHolderID
 			reviewedByUserID
-			reviewerID
 			scopeID
 			scopeName
 			source
 			sourceDefinitionID
 			sourceInstanceID
 			sourceKey
-			state
 			status
 			summary
 			tags
@@ -169709,8 +169012,6 @@ const GetAllReviewsDocument = `query GetAllReviews ($first: Int, $last: Int, $af
 			node {
 				approved
 				approvedAt
-				category
-				classification
 				createdAt
 				createdBy
 				details
@@ -169721,11 +169022,8 @@ const GetAllReviewsDocument = `query GetAllReviews ($first: Int, $last: Int, $af
 				metadata
 				rawPayload
 				reportedAt
-				reporter
 				reviewedAt
-				reviewerID
 				source
-				state
 				summary
 				tags
 				title
@@ -169762,8 +169060,6 @@ const GetReviewByIDDocument = `query GetReviewByID ($reviewId: ID!) {
 	review(id: $reviewId) {
 		approved
 		approvedAt
-		category
-		classification
 		createdAt
 		createdBy
 		delegateGroupID
@@ -169786,7 +169082,6 @@ const GetReviewByIDDocument = `query GetReviewByID ($reviewId: ID!) {
 		metadata
 		rawPayload
 		reportedAt
-		reporter
 		reviewClassificationID
 		reviewClassificationName
 		reviewKindID
@@ -169798,14 +169093,12 @@ const GetReviewByIDDocument = `query GetReviewByID ($reviewId: ID!) {
 		reviewedByGroupID
 		reviewedByIdentityHolderID
 		reviewedByUserID
-		reviewerID
 		scopeName
 		scopeID
 		source
 		sourceDefinitionID
 		sourceInstanceID
 		sourceKey
-		state
 		status
 		summary
 		tags
@@ -169846,8 +169139,6 @@ const GetReviewsDocument = `query GetReviews ($first: Int, $last: Int, $after: C
 			node {
 				approved
 				approvedAt
-				category
-				classification
 				createdAt
 				createdBy
 				details
@@ -169858,11 +169149,8 @@ const GetReviewsDocument = `query GetReviews ($first: Int, $last: Int, $after: C
 				metadata
 				rawPayload
 				reportedAt
-				reporter
 				reviewedAt
-				reviewerID
 				source
-				state
 				summary
 				tags
 				title
@@ -169901,8 +169189,6 @@ const UpdateReviewDocument = `mutation UpdateReview ($updateReviewId: ID!, $inpu
 		review {
 			approved
 			approvedAt
-			category
-			classification
 			createdAt
 			createdBy
 			details
@@ -169913,11 +169199,8 @@ const UpdateReviewDocument = `mutation UpdateReview ($updateReviewId: ID!, $inpu
 			metadata
 			rawPayload
 			reportedAt
-			reporter
 			reviewedAt
-			reviewerID
 			source
-			state
 			summary
 			tags
 			title
@@ -169954,7 +169237,6 @@ const CreateBulkCSVRiskDocument = `mutation CreateBulkCSVRisk ($input: Upload!) 
 			createdAt
 			createdBy
 			delegateGroupID
-			delegateID
 			delegateUserID
 			delegateName
 			delegateIdentityHolderID
@@ -169997,7 +169279,6 @@ const CreateBulkCSVRiskDocument = `mutation CreateBulkCSVRisk ($input: Upload!) 
 			sourceInstanceID
 			sourceKey
 			stakeholderGroupID
-			stakeholderID
 			stakeholderUserID
 			stakeholderName
 			stakeholderIdentityHolderID
@@ -170035,7 +169316,6 @@ const CreateBulkRiskDocument = `mutation CreateBulkRisk ($input: [CreateRiskInpu
 			createdAt
 			createdBy
 			delegateGroupID
-			delegateID
 			delegateName
 			delegateUserID
 			delegateIdentityHolderID
@@ -170078,7 +169358,6 @@ const CreateBulkRiskDocument = `mutation CreateBulkRisk ($input: [CreateRiskInpu
 			sourceInstanceID
 			sourceKey
 			stakeholderGroupID
-			stakeholderID
 			stakeholderIdentityHolderID
 			stakeholderName
 			stakeholderUserID
@@ -170116,7 +169395,6 @@ const CreateRiskDocument = `mutation CreateRisk ($input: CreateRiskInput!) {
 			createdAt
 			createdBy
 			delegateGroupID
-			delegateID
 			delegateIdentityHolderID
 			delegateName
 			delegateUserID
@@ -170159,7 +169437,6 @@ const CreateRiskDocument = `mutation CreateRisk ($input: CreateRiskInput!) {
 			sourceInstanceID
 			sourceKey
 			stakeholderGroupID
-			stakeholderID
 			stakeholderName
 			stakeholderIdentityHolderID
 			stakeholderUserID
@@ -170229,7 +169506,6 @@ const GetAllRisksDocument = `query GetAllRisks ($first: Int, $last: Int, $after:
 				createdAt
 				createdBy
 				delegateGroupID
-				delegateID
 				delegateIdentityHolderID
 				delegateUserID
 				delegateName
@@ -170272,7 +169548,6 @@ const GetAllRisksDocument = `query GetAllRisks ($first: Int, $last: Int, $after:
 				sourceInstanceID
 				sourceKey
 				stakeholderGroupID
-				stakeholderID
 				stakeholderUserID
 				stakeholderIdentityHolderID
 				stakeholderName
@@ -170314,7 +169589,6 @@ const GetRiskByIDDocument = `query GetRiskByID ($riskId: ID!) {
 		createdAt
 		createdBy
 		delegateGroupID
-		delegateID
 		delegateUserID
 		delegateName
 		delegateIdentityHolderID
@@ -170357,7 +169631,6 @@ const GetRiskByIDDocument = `query GetRiskByID ($riskId: ID!) {
 		sourceInstanceID
 		sourceKey
 		stakeholderGroupID
-		stakeholderID
 		stakeholderName
 		stakeholderUserID
 		stakeholderIdentityHolderID
@@ -170402,7 +169675,6 @@ const GetRisksDocument = `query GetRisks ($first: Int, $last: Int, $after: Curso
 				createdAt
 				createdBy
 				delegateGroupID
-				delegateID
 				delegateUserID
 				delegateName
 				delegateIdentityHolderID
@@ -170445,7 +169717,6 @@ const GetRisksDocument = `query GetRisks ($first: Int, $last: Int, $after: Curso
 				sourceInstanceID
 				sourceKey
 				stakeholderGroupID
-				stakeholderID
 				stakeholderName
 				stakeholderIdentityHolderID
 				stakeholderUserID
@@ -170489,7 +169760,6 @@ const UpdateRiskDocument = `mutation UpdateRisk ($updateRiskId: ID!, $input: Upd
 			createdAt
 			createdBy
 			delegateGroupID
-			delegateID
 			delegateIdentityHolderID
 			delegateName
 			delegateUserID
@@ -170532,7 +169802,6 @@ const UpdateRiskDocument = `mutation UpdateRisk ($updateRiskId: ID!, $input: Upd
 			sourceInstanceID
 			sourceKey
 			stakeholderGroupID
-			stakeholderID
 			stakeholderUserID
 			stakeholderName
 			stakeholderIdentityHolderID
@@ -170577,14 +169846,6 @@ const GetRiskDetailsDocument = `query GetRiskDetails ($riskId: ID!, $first: Int)
 		score
 		residualScore
 		riskDecision
-		stakeholder {
-			id
-			displayName
-		}
-		delegate {
-			id
-			displayName
-		}
 		controls(first: $first) {
 			totalCount
 			edges {
@@ -171313,21 +170574,6 @@ const GlobalSearchDocument = `query GlobalSearch ($query: String!) {
 					id
 					name
 					tags
-				}
-			}
-		}
-		invites {
-			totalCount
-			pageInfo {
-				hasNextPage
-				hasPreviousPage
-				startCursor
-				endCursor
-			}
-			edges {
-				node {
-					id
-					recipient
 				}
 			}
 		}
@@ -172888,7 +172134,6 @@ const CreateBulkCSVSubcontrolDocument = `mutation CreateBulkCSVSubcontrol ($inpu
 			sourceDefinitionID
 			sourceInstanceID
 			sourceKey
-			sourceName
 			status
 			subcategory
 			subcontrolKindID
@@ -172963,7 +172208,6 @@ const CreateBulkSubcontrolDocument = `mutation CreateBulkSubcontrol ($input: [Cr
 			sourceDefinitionID
 			sourceInstanceID
 			sourceKey
-			sourceName
 			status
 			subcategory
 			subcontrolKindID
@@ -173038,7 +172282,6 @@ const CreateSubcontrolDocument = `mutation CreateSubcontrol ($input: CreateSubco
 			sourceDefinitionID
 			sourceInstanceID
 			sourceKey
-			sourceName
 			status
 			subcategory
 			subcontrolKindID
@@ -173207,7 +172450,6 @@ const GetSubcontrolByIDDocument = `query GetSubcontrolByID ($subcontrolId: ID!) 
 		sourceDefinitionID
 		sourceInstanceID
 		sourceKey
-		sourceName
 		status
 		subcategory
 		subcontrolKindID
@@ -173353,7 +172595,6 @@ const UpdateSubcontrolDocument = `mutation UpdateSubcontrol ($updateSubcontrolId
 			sourceDefinitionID
 			sourceInstanceID
 			sourceKey
-			sourceName
 			status
 			subcategory
 			subcontrolKindID
@@ -182355,6 +181596,7 @@ const GetWorkflowAssignmentTargetByIDDocument = `query GetWorkflowAssignmentTarg
 		ownerID
 		resolverKey
 		tags
+		targetEmail
 		targetGroupID
 		targetType
 		targetUserID

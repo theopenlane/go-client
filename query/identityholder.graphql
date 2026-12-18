@@ -1,7 +1,6 @@
 mutation CreateBulkCSVIdentityHolder ($input: Upload!) {
 	createBulkCSVIdentityHolder(input: $input) {
 		identityHolders {
-			alternateEmail
 			avatarRemoteURL
 			createdAt
 			createdBy
@@ -25,7 +24,6 @@ mutation CreateBulkCSVIdentityHolder ($input: Upload!) {
 			internalOwnerIdentityHolderID
 			internalOwnerUserID
 			isActive
-			isOpenlaneUser
 			location
 			managedBy
 			metadata
@@ -50,7 +48,6 @@ mutation CreateBulkCSVIdentityHolder ($input: Upload!) {
 mutation CreateBulkIdentityHolder ($input: [CreateIdentityHolderInput!]) {
 	createBulkIdentityHolder(input: $input) {
 		identityHolders {
-			alternateEmail
 			avatarRemoteURL
 			createdAt
 			createdBy
@@ -74,7 +71,6 @@ mutation CreateBulkIdentityHolder ($input: [CreateIdentityHolderInput!]) {
 			internalOwnerIdentityHolderID
 			internalOwnerUserID
 			isActive
-			isOpenlaneUser
 			location
 			managedBy
 			metadata
@@ -99,7 +95,6 @@ mutation CreateBulkIdentityHolder ($input: [CreateIdentityHolderInput!]) {
 mutation CreateIdentityHolder ($input: CreateIdentityHolderInput!) {
 	createIdentityHolder(input: $input) {
 		identityHolder {
-			alternateEmail
 			avatarRemoteURL
 			createdAt
 			createdBy
@@ -123,7 +118,6 @@ mutation CreateIdentityHolder ($input: CreateIdentityHolderInput!) {
 			internalOwnerIdentityHolderID
 			internalOwnerUserID
 			isActive
-			isOpenlaneUser
 			location
 			managedBy
 			metadata
@@ -161,7 +155,6 @@ query GetAllIdentityHolders ($first: Int, $last: Int, $after: Cursor, $before: C
 		}
 		edges {
 			node {
-				alternateEmail
 				avatarRemoteURL
 				createdAt
 				createdBy
@@ -185,7 +178,6 @@ query GetAllIdentityHolders ($first: Int, $last: Int, $after: Cursor, $before: C
 				internalOwnerIdentityHolderID
 				internalOwnerUserID
 				isActive
-				isOpenlaneUser
 				location
 				managedBy
 				metadata
@@ -234,7 +226,6 @@ query GetAllIdentityHolders ($first: Int, $last: Int, $after: Cursor, $before: C
 }
 query GetIdentityHolderByID ($identityHolderId: ID!) {
 	identityHolder(id: $identityHolderId) {
-		alternateEmail
 		avatarRemoteURL
 		createdAt
 		createdBy
@@ -258,7 +249,6 @@ query GetIdentityHolderByID ($identityHolderId: ID!) {
 		internalOwnerIdentityHolderID
 		internalOwnerUserID
 		isActive
-		isOpenlaneUser
 		location
 		managedBy
 		metadata
@@ -374,7 +364,6 @@ query GetIdentityHolders ($first: Int, $last: Int, $after: Cursor, $before: Curs
 		}
 		edges {
 			node {
-				alternateEmail
 				avatarRemoteURL
 				createdAt
 				createdBy
@@ -398,7 +387,6 @@ query GetIdentityHolders ($first: Int, $last: Int, $after: Cursor, $before: Curs
 				internalOwnerIdentityHolderID
 				internalOwnerUserID
 				isActive
-				isOpenlaneUser
 				location
 				managedBy
 				metadata
@@ -434,7 +422,6 @@ query GetIdentityHolders ($first: Int, $last: Int, $after: Cursor, $before: Curs
 mutation UpdateIdentityHolder ($updateIdentityHolderId: ID!, $input: UpdateIdentityHolderInput!) {
 	updateIdentityHolder(id: $updateIdentityHolderId, input: $input) {
 		identityHolder {
-			alternateEmail
 			avatarRemoteURL
 			createdAt
 			createdBy
@@ -458,7 +445,6 @@ mutation UpdateIdentityHolder ($updateIdentityHolderId: ID!, $input: UpdateIdent
 			internalOwnerIdentityHolderID
 			internalOwnerUserID
 			isActive
-			isOpenlaneUser
 			location
 			managedBy
 			metadata
