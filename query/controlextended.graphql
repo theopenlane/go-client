@@ -97,47 +97,44 @@ mutation CreateControlsByCloneReturnID($input: CloneControlInput!) {
   }
 }
 
-query GetControlCategories {
-  controlCategories
-}
-
-query GetControlCategoriesWithFramework($where: ControlWhereInput) {
-  controlCategoriesByFramework(where: $where) {
-    node {
-      name
-      referenceFramework
-    }
-  }
-}
-
-query GetControlsGroupByCategory($first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: ControlWhereInput, $orderBy: [ControlOrder!], $category: String) {
-  controlsGroupByCategory(
+query GetControlsGroupBy($field: ControlGroupByField!, $first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: ControlWhereInput, $rowsFirst: Int, $rowsAfter: Cursor, $rowsOrderBy: [ControlOrder!]) {
+  controlsGroupBy(
+    field: $field
     first: $first
     last: $last
     after: $after
     before: $before
     where: $where
-    orderBy: $orderBy
-    category: $category
   ) {
+    totalCount
+    pageInfo {
+      startCursor
+      endCursor
+      hasPreviousPage
+      hasNextPage
+    }
     edges {
+      cursor
       node {
-        category
-        controls {
+        key
+        count
+        controls(first: $rowsFirst, after: $rowsAfter, orderBy: $rowsOrderBy) {
+          totalCount
+          pageInfo {
+            startCursor
+            endCursor
+            hasPreviousPage
+            hasNextPage
+          }
           edges {
             node {
               id
               refCode
+              category
+              subcategory
               referenceFramework
               ownerID
             }
-          }
-          totalCount
-          pageInfo {
-            endCursor
-            hasNextPage
-            hasPreviousPage
-            startCursor
           }
         }
       }
@@ -145,15 +142,47 @@ query GetControlsGroupByCategory($first: Int, $last: Int, $after: Cursor, $befor
   }
 }
 
-query GetControlSubcategories {
-  controlSubcategories
-}
-
-query GetControlSubcategoriesWithFramework($where: ControlWhereInput) {
-  controlSubcategoriesByFramework(where: $where) {
-    node {
-      name
-      referenceFramework
+query GetSubcontrolsGroupBy($field: SubcontrolGroupByField!, $first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: SubcontrolWhereInput, $rowsFirst: Int, $rowsAfter: Cursor, $rowsOrderBy: [SubcontrolOrder!]) {
+  subcontrolsGroupBy(
+    field: $field
+    first: $first
+    last: $last
+    after: $after
+    before: $before
+    where: $where
+  ) {
+    totalCount
+    pageInfo {
+      startCursor
+      endCursor
+      hasPreviousPage
+      hasNextPage
+    }
+    edges {
+      cursor
+      node {
+        key
+        count
+        subcontrols(first: $rowsFirst, after: $rowsAfter, orderBy: $rowsOrderBy) {
+          totalCount
+          pageInfo {
+            startCursor
+            endCursor
+            hasPreviousPage
+            hasNextPage
+          }
+          edges {
+            node {
+              id
+              refCode
+              category
+              subcategory
+              referenceFramework
+              ownerID
+            }
+          }
+        }
+      }
     }
   }
 }

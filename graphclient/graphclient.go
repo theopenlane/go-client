@@ -99,11 +99,8 @@ type GraphClient interface {
 	CloneBulkCSVControl(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*CloneBulkCSVControl, error)
 	CreateControlsByClone(ctx context.Context, input CloneControlInput, interceptors ...clientv2.RequestInterceptor) (*CreateControlsByClone, error)
 	CreateControlsByCloneReturnID(ctx context.Context, input CloneControlInput, interceptors ...clientv2.RequestInterceptor) (*CreateControlsByCloneReturnID, error)
-	GetControlCategories(ctx context.Context, interceptors ...clientv2.RequestInterceptor) (*GetControlCategories, error)
-	GetControlCategoriesWithFramework(ctx context.Context, where *ControlWhereInput, interceptors ...clientv2.RequestInterceptor) (*GetControlCategoriesWithFramework, error)
-	GetControlsGroupByCategory(ctx context.Context, first *int64, last *int64, after *string, before *string, where *ControlWhereInput, orderBy []*ControlOrder, category *string, interceptors ...clientv2.RequestInterceptor) (*GetControlsGroupByCategory, error)
-	GetControlSubcategories(ctx context.Context, interceptors ...clientv2.RequestInterceptor) (*GetControlSubcategories, error)
-	GetControlSubcategoriesWithFramework(ctx context.Context, where *ControlWhereInput, interceptors ...clientv2.RequestInterceptor) (*GetControlSubcategoriesWithFramework, error)
+	GetControlsGroupBy(ctx context.Context, field ControlGroupByField, first *int64, last *int64, after *string, before *string, where *ControlWhereInput, rowsFirst *int64, rowsAfter *string, rowsOrderBy []*ControlOrder, interceptors ...clientv2.RequestInterceptor) (*GetControlsGroupBy, error)
+	GetSubcontrolsGroupBy(ctx context.Context, field SubcontrolGroupByField, first *int64, last *int64, after *string, before *string, where *SubcontrolWhereInput, rowsFirst *int64, rowsAfter *string, rowsOrderBy []*SubcontrolOrder, interceptors ...clientv2.RequestInterceptor) (*GetSubcontrolsGroupBy, error)
 	GetControlDetails(ctx context.Context, controlID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*GetControlDetails, error)
 	GetControlReports(ctx context.Context, first *int64, last *int64, after *string, before *string, where *ControlWhereInput, orderBy []*ControlReportOrder, interceptors ...clientv2.RequestInterceptor) (*GetControlReports, error)
 	CreateBulkControlImplementation(ctx context.Context, input []*CreateControlImplementationInput, interceptors ...clientv2.RequestInterceptor) (*CreateBulkControlImplementation, error)
@@ -20400,202 +20397,432 @@ func (t *CreateControlsByCloneReturnID_CreateControlsByClone) GetControls() []*C
 	return t.Controls
 }
 
-type GetControlCategoriesWithFramework_ControlCategoriesByFramework_Node struct {
-	Name               string  `json:"name" graphql:"name"`
-	ReferenceFramework *string `json:"referenceFramework,omitempty" graphql:"referenceFramework"`
-}
-
-func (t *GetControlCategoriesWithFramework_ControlCategoriesByFramework_Node) GetName() string {
-	if t == nil {
-		t = &GetControlCategoriesWithFramework_ControlCategoriesByFramework_Node{}
-	}
-	return t.Name
-}
-func (t *GetControlCategoriesWithFramework_ControlCategoriesByFramework_Node) GetReferenceFramework() *string {
-	if t == nil {
-		t = &GetControlCategoriesWithFramework_ControlCategoriesByFramework_Node{}
-	}
-	return t.ReferenceFramework
-}
-
-type GetControlCategoriesWithFramework_ControlCategoriesByFramework struct {
-	Node GetControlCategoriesWithFramework_ControlCategoriesByFramework_Node `json:"node" graphql:"node"`
-}
-
-func (t *GetControlCategoriesWithFramework_ControlCategoriesByFramework) GetNode() *GetControlCategoriesWithFramework_ControlCategoriesByFramework_Node {
-	if t == nil {
-		t = &GetControlCategoriesWithFramework_ControlCategoriesByFramework{}
-	}
-	return &t.Node
-}
-
-type GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_Edges_Node struct {
-	ID                 string  `json:"id" graphql:"id"`
-	OwnerID            *string `json:"ownerID,omitempty" graphql:"ownerID"`
-	RefCode            string  `json:"refCode" graphql:"refCode"`
-	ReferenceFramework *string `json:"referenceFramework,omitempty" graphql:"referenceFramework"`
-}
-
-func (t *GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_Edges_Node) GetID() string {
-	if t == nil {
-		t = &GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_Edges_Node{}
-	}
-	return t.ID
-}
-func (t *GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_Edges_Node) GetOwnerID() *string {
-	if t == nil {
-		t = &GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_Edges_Node{}
-	}
-	return t.OwnerID
-}
-func (t *GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_Edges_Node) GetRefCode() string {
-	if t == nil {
-		t = &GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_Edges_Node{}
-	}
-	return t.RefCode
-}
-func (t *GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_Edges_Node) GetReferenceFramework() *string {
-	if t == nil {
-		t = &GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_Edges_Node{}
-	}
-	return t.ReferenceFramework
-}
-
-type GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_Edges struct {
-	Node *GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_Edges_Node `json:"node,omitempty" graphql:"node"`
-}
-
-func (t *GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_Edges) GetNode() *GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_Edges_Node {
-	if t == nil {
-		t = &GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_Edges{}
-	}
-	return t.Node
-}
-
-type GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_PageInfo struct {
+type GetControlsGroupBy_ControlsGroupBy_PageInfo struct {
 	EndCursor       *string `json:"endCursor,omitempty" graphql:"endCursor"`
 	HasNextPage     bool    `json:"hasNextPage" graphql:"hasNextPage"`
 	HasPreviousPage bool    `json:"hasPreviousPage" graphql:"hasPreviousPage"`
 	StartCursor     *string `json:"startCursor,omitempty" graphql:"startCursor"`
 }
 
-func (t *GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_PageInfo) GetEndCursor() *string {
+func (t *GetControlsGroupBy_ControlsGroupBy_PageInfo) GetEndCursor() *string {
 	if t == nil {
-		t = &GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_PageInfo{}
+		t = &GetControlsGroupBy_ControlsGroupBy_PageInfo{}
 	}
 	return t.EndCursor
 }
-func (t *GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_PageInfo) GetHasNextPage() bool {
+func (t *GetControlsGroupBy_ControlsGroupBy_PageInfo) GetHasNextPage() bool {
 	if t == nil {
-		t = &GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_PageInfo{}
+		t = &GetControlsGroupBy_ControlsGroupBy_PageInfo{}
 	}
 	return t.HasNextPage
 }
-func (t *GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_PageInfo) GetHasPreviousPage() bool {
+func (t *GetControlsGroupBy_ControlsGroupBy_PageInfo) GetHasPreviousPage() bool {
 	if t == nil {
-		t = &GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_PageInfo{}
+		t = &GetControlsGroupBy_ControlsGroupBy_PageInfo{}
 	}
 	return t.HasPreviousPage
 }
-func (t *GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_PageInfo) GetStartCursor() *string {
+func (t *GetControlsGroupBy_ControlsGroupBy_PageInfo) GetStartCursor() *string {
 	if t == nil {
-		t = &GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_PageInfo{}
+		t = &GetControlsGroupBy_ControlsGroupBy_PageInfo{}
 	}
 	return t.StartCursor
 }
 
-type GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls struct {
-	Edges      []*GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_Edges `json:"edges,omitempty" graphql:"edges"`
-	PageInfo   GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_PageInfo `json:"pageInfo" graphql:"pageInfo"`
-	TotalCount int64                                                                           `json:"totalCount" graphql:"totalCount"`
+type GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_PageInfo struct {
+	EndCursor       *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage     bool    `json:"hasNextPage" graphql:"hasNextPage"`
+	HasPreviousPage bool    `json:"hasPreviousPage" graphql:"hasPreviousPage"`
+	StartCursor     *string `json:"startCursor,omitempty" graphql:"startCursor"`
 }
 
-func (t *GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls) GetEdges() []*GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_Edges {
+func (t *GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_PageInfo) GetEndCursor() *string {
 	if t == nil {
-		t = &GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls{}
+		t = &GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_PageInfo{}
+	}
+	return t.HasNextPage
+}
+func (t *GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_PageInfo) GetHasPreviousPage() bool {
+	if t == nil {
+		t = &GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_PageInfo{}
+	}
+	return t.HasPreviousPage
+}
+func (t *GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_PageInfo) GetStartCursor() *string {
+	if t == nil {
+		t = &GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_PageInfo{}
+	}
+	return t.StartCursor
+}
+
+type GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges_Node struct {
+	Category           *string `json:"category,omitempty" graphql:"category"`
+	ID                 string  `json:"id" graphql:"id"`
+	OwnerID            *string `json:"ownerID,omitempty" graphql:"ownerID"`
+	RefCode            string  `json:"refCode" graphql:"refCode"`
+	ReferenceFramework *string `json:"referenceFramework,omitempty" graphql:"referenceFramework"`
+	Subcategory        *string `json:"subcategory,omitempty" graphql:"subcategory"`
+}
+
+func (t *GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges_Node) GetCategory() *string {
+	if t == nil {
+		t = &GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges_Node{}
+	}
+	return t.Category
+}
+func (t *GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges_Node) GetOwnerID() *string {
+	if t == nil {
+		t = &GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges_Node{}
+	}
+	return t.OwnerID
+}
+func (t *GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges_Node) GetRefCode() string {
+	if t == nil {
+		t = &GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges_Node{}
+	}
+	return t.RefCode
+}
+func (t *GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges_Node) GetReferenceFramework() *string {
+	if t == nil {
+		t = &GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges_Node{}
+	}
+	return t.ReferenceFramework
+}
+func (t *GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges_Node) GetSubcategory() *string {
+	if t == nil {
+		t = &GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges_Node{}
+	}
+	return t.Subcategory
+}
+
+type GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges struct {
+	Node *GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges) GetNode() *GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges_Node {
+	if t == nil {
+		t = &GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges{}
+	}
+	return t.Node
+}
+
+type GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls struct {
+	Edges      []*GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges `json:"edges,omitempty" graphql:"edges"`
+	PageInfo   GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                                                           `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls) GetEdges() []*GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_Edges {
+	if t == nil {
+		t = &GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls{}
 	}
 	return t.Edges
 }
-func (t *GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls) GetPageInfo() *GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls_PageInfo {
+func (t *GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls) GetPageInfo() *GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls_PageInfo {
 	if t == nil {
-		t = &GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls{}
+		t = &GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls{}
 	}
 	return &t.PageInfo
 }
-func (t *GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls) GetTotalCount() int64 {
+func (t *GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls) GetTotalCount() int64 {
 	if t == nil {
-		t = &GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls{}
+		t = &GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls{}
 	}
 	return t.TotalCount
 }
 
-type GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node struct {
-	Category string                                                                 `json:"category" graphql:"category"`
-	Controls GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls `json:"controls" graphql:"controls"`
+type GetControlsGroupBy_ControlsGroupBy_Edges_Node struct {
+	Controls GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls `json:"controls" graphql:"controls"`
+	Count    int64                                                  `json:"count" graphql:"count"`
+	Key      *string                                                `json:"key,omitempty" graphql:"key"`
 }
 
-func (t *GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node) GetCategory() string {
+func (t *GetControlsGroupBy_ControlsGroupBy_Edges_Node) GetControls() *GetControlsGroupBy_ControlsGroupBy_Edges_Node_Controls {
 	if t == nil {
-		t = &GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node{}
-	}
-	return t.Category
-}
-func (t *GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node) GetControls() *GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node_Controls {
-	if t == nil {
-		t = &GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node{}
+		t = &GetControlsGroupBy_ControlsGroupBy_Edges_Node{}
 	}
 	return &t.Controls
 }
-
-type GetControlsGroupByCategory_ControlsGroupByCategory_Edges struct {
-	Node GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node `json:"node" graphql:"node"`
+func (t *GetControlsGroupBy_ControlsGroupBy_Edges_Node) GetCount() int64 {
+	if t == nil {
+		t = &GetControlsGroupBy_ControlsGroupBy_Edges_Node{}
+	}
+	return t.Count
+}
+func (t *GetControlsGroupBy_ControlsGroupBy_Edges_Node) GetKey() *string {
+	if t == nil {
+		t = &GetControlsGroupBy_ControlsGroupBy_Edges_Node{}
+	}
+	return t.Key
 }
 
-func (t *GetControlsGroupByCategory_ControlsGroupByCategory_Edges) GetNode() *GetControlsGroupByCategory_ControlsGroupByCategory_Edges_Node {
+type GetControlsGroupBy_ControlsGroupBy_Edges struct {
+	Cursor string                                        `json:"cursor" graphql:"cursor"`
+	Node   GetControlsGroupBy_ControlsGroupBy_Edges_Node `json:"node" graphql:"node"`
+}
+
+func (t *GetControlsGroupBy_ControlsGroupBy_Edges) GetCursor() string {
 	if t == nil {
-		t = &GetControlsGroupByCategory_ControlsGroupByCategory_Edges{}
+		t = &GetControlsGroupBy_ControlsGroupBy_Edges{}
+	}
+	return t.Cursor
+}
+func (t *GetControlsGroupBy_ControlsGroupBy_Edges) GetNode() *GetControlsGroupBy_ControlsGroupBy_Edges_Node {
+	if t == nil {
+		t = &GetControlsGroupBy_ControlsGroupBy_Edges{}
 	}
 	return &t.Node
 }
 
-type GetControlsGroupByCategory_ControlsGroupByCategory struct {
-	Edges []*GetControlsGroupByCategory_ControlsGroupByCategory_Edges `json:"edges" graphql:"edges"`
+type GetControlsGroupBy_ControlsGroupBy struct {
+	Edges      []*GetControlsGroupBy_ControlsGroupBy_Edges `json:"edges" graphql:"edges"`
+	PageInfo   GetControlsGroupBy_ControlsGroupBy_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                                       `json:"totalCount" graphql:"totalCount"`
 }
 
-func (t *GetControlsGroupByCategory_ControlsGroupByCategory) GetEdges() []*GetControlsGroupByCategory_ControlsGroupByCategory_Edges {
+func (t *GetControlsGroupBy_ControlsGroupBy) GetEdges() []*GetControlsGroupBy_ControlsGroupBy_Edges {
 	if t == nil {
-		t = &GetControlsGroupByCategory_ControlsGroupByCategory{}
+		t = &GetControlsGroupBy_ControlsGroupBy{}
 	}
 	return t.Edges
 }
-
-type GetControlSubcategoriesWithFramework_ControlSubcategoriesByFramework_Node struct {
-	Name               string  `json:"name" graphql:"name"`
-	ReferenceFramework *string `json:"referenceFramework,omitempty" graphql:"referenceFramework"`
-}
-
-func (t *GetControlSubcategoriesWithFramework_ControlSubcategoriesByFramework_Node) GetName() string {
+func (t *GetControlsGroupBy_ControlsGroupBy) GetPageInfo() *GetControlsGroupBy_ControlsGroupBy_PageInfo {
 	if t == nil {
-		t = &GetControlSubcategoriesWithFramework_ControlSubcategoriesByFramework_Node{}
+		t = &GetControlsGroupBy_ControlsGroupBy{}
 	}
-	return t.Name
+	return &t.PageInfo
 }
-func (t *GetControlSubcategoriesWithFramework_ControlSubcategoriesByFramework_Node) GetReferenceFramework() *string {
+func (t *GetControlsGroupBy_ControlsGroupBy) GetTotalCount() int64 {
 	if t == nil {
-		t = &GetControlSubcategoriesWithFramework_ControlSubcategoriesByFramework_Node{}
+		t = &GetControlsGroupBy_ControlsGroupBy{}
+	}
+	return t.TotalCount
+}
+
+type GetSubcontrolsGroupBy_SubcontrolsGroupBy_PageInfo struct {
+	EndCursor       *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage     bool    `json:"hasNextPage" graphql:"hasNextPage"`
+	HasPreviousPage bool    `json:"hasPreviousPage" graphql:"hasPreviousPage"`
+	StartCursor     *string `json:"startCursor,omitempty" graphql:"startCursor"`
+}
+
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_PageInfo) GetEndCursor() *string {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_PageInfo{}
+	}
+	return t.HasNextPage
+}
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_PageInfo) GetHasPreviousPage() bool {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_PageInfo{}
+	}
+	return t.HasPreviousPage
+}
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_PageInfo) GetStartCursor() *string {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_PageInfo{}
+	}
+	return t.StartCursor
+}
+
+type GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_PageInfo struct {
+	EndCursor       *string `json:"endCursor,omitempty" graphql:"endCursor"`
+	HasNextPage     bool    `json:"hasNextPage" graphql:"hasNextPage"`
+	HasPreviousPage bool    `json:"hasPreviousPage" graphql:"hasPreviousPage"`
+	StartCursor     *string `json:"startCursor,omitempty" graphql:"startCursor"`
+}
+
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_PageInfo) GetEndCursor() *string {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_PageInfo{}
+	}
+	return t.EndCursor
+}
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_PageInfo) GetHasNextPage() bool {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_PageInfo{}
+	}
+	return t.HasNextPage
+}
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_PageInfo) GetHasPreviousPage() bool {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_PageInfo{}
+	}
+	return t.HasPreviousPage
+}
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_PageInfo) GetStartCursor() *string {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_PageInfo{}
+	}
+	return t.StartCursor
+}
+
+type GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges_Node struct {
+	Category           *string `json:"category,omitempty" graphql:"category"`
+	ID                 string  `json:"id" graphql:"id"`
+	OwnerID            *string `json:"ownerID,omitempty" graphql:"ownerID"`
+	RefCode            string  `json:"refCode" graphql:"refCode"`
+	ReferenceFramework *string `json:"referenceFramework,omitempty" graphql:"referenceFramework"`
+	Subcategory        *string `json:"subcategory,omitempty" graphql:"subcategory"`
+}
+
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges_Node) GetCategory() *string {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges_Node{}
+	}
+	return t.Category
+}
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges_Node) GetID() string {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges_Node{}
+	}
+	return t.ID
+}
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges_Node) GetOwnerID() *string {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges_Node{}
+	}
+	return t.OwnerID
+}
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges_Node) GetRefCode() string {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges_Node{}
+	}
+	return t.RefCode
+}
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges_Node) GetReferenceFramework() *string {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges_Node{}
 	}
 	return t.ReferenceFramework
 }
-
-type GetControlSubcategoriesWithFramework_ControlSubcategoriesByFramework struct {
-	Node GetControlSubcategoriesWithFramework_ControlSubcategoriesByFramework_Node `json:"node" graphql:"node"`
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges_Node) GetSubcategory() *string {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges_Node{}
+	}
+	return t.Subcategory
 }
 
-func (t *GetControlSubcategoriesWithFramework_ControlSubcategoriesByFramework) GetNode() *GetControlSubcategoriesWithFramework_ControlSubcategoriesByFramework_Node {
+type GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges struct {
+	Node *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges_Node `json:"node,omitempty" graphql:"node"`
+}
+
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges) GetNode() *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges_Node {
 	if t == nil {
-		t = &GetControlSubcategoriesWithFramework_ControlSubcategoriesByFramework{}
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges{}
+	}
+	return t.Node
+}
+
+type GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols struct {
+	Edges      []*GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges `json:"edges,omitempty" graphql:"edges"`
+	PageInfo   GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                                                                    `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols) GetEdges() []*GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_Edges {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols{}
+	}
+	return t.Edges
+}
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols) GetPageInfo() *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols_PageInfo {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols{}
+	}
+	return &t.PageInfo
+}
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols{}
+	}
+	return t.TotalCount
+}
+
+type GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node struct {
+	Count       int64                                                           `json:"count" graphql:"count"`
+	Key         *string                                                         `json:"key,omitempty" graphql:"key"`
+	Subcontrols GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols `json:"subcontrols" graphql:"subcontrols"`
+}
+
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node) GetCount() int64 {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node{}
+	}
+	return t.Count
+}
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node) GetKey() *string {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node{}
+	}
+	return t.Key
+}
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node) GetSubcontrols() *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node_Subcontrols {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node{}
+	}
+	return &t.Subcontrols
+}
+
+type GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges struct {
+	Cursor string                                              `json:"cursor" graphql:"cursor"`
+	Node   GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node `json:"node" graphql:"node"`
+}
+
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges) GetCursor() string {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges{}
+	}
+	return t.Cursor
+}
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges) GetNode() *GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges_Node {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges{}
 	}
 	return &t.Node
+}
+
+type GetSubcontrolsGroupBy_SubcontrolsGroupBy struct {
+	Edges      []*GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges `json:"edges" graphql:"edges"`
+	PageInfo   GetSubcontrolsGroupBy_SubcontrolsGroupBy_PageInfo `json:"pageInfo" graphql:"pageInfo"`
+	TotalCount int64                                             `json:"totalCount" graphql:"totalCount"`
+}
+
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy) GetEdges() []*GetSubcontrolsGroupBy_SubcontrolsGroupBy_Edges {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy{}
+	}
+	return t.Edges
+}
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy) GetPageInfo() *GetSubcontrolsGroupBy_SubcontrolsGroupBy_PageInfo {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy{}
+	}
+	return &t.PageInfo
+}
+func (t *GetSubcontrolsGroupBy_SubcontrolsGroupBy) GetTotalCount() int64 {
+	if t == nil {
+		t = &GetSubcontrolsGroupBy_SubcontrolsGroupBy{}
+	}
+	return t.TotalCount
 }
 
 type GetControlDetails_Control_ControlOwner struct {
@@ -138903,59 +139130,26 @@ func (t *CreateControlsByCloneReturnID) GetCreateControlsByClone() *CreateContro
 	return &t.CreateControlsByClone
 }
 
-type GetControlCategories struct {
-	ControlCategories []string `json:"controlCategories,omitempty" graphql:"controlCategories"`
+type GetControlsGroupBy struct {
+	ControlsGroupBy GetControlsGroupBy_ControlsGroupBy `json:"controlsGroupBy" graphql:"controlsGroupBy"`
 }
 
-func (t *GetControlCategories) GetControlCategories() []string {
+func (t *GetControlsGroupBy) GetControlsGroupBy() *GetControlsGroupBy_ControlsGroupBy {
 	if t == nil {
-		t = &GetControlCategories{}
+		t = &GetControlsGroupBy{}
 	}
-	return t.ControlCategories
+	return &t.ControlsGroupBy
 }
 
-type GetControlCategoriesWithFramework struct {
-	ControlCategoriesByFramework []*GetControlCategoriesWithFramework_ControlCategoriesByFramework `json:"controlCategoriesByFramework,omitempty" graphql:"controlCategoriesByFramework"`
+type GetSubcontrolsGroupBy struct {
+	SubcontrolsGroupBy GetSubcontrolsGroupBy_SubcontrolsGroupBy `json:"subcontrolsGroupBy" graphql:"subcontrolsGroupBy"`
 }
 
-func (t *GetControlCategoriesWithFramework) GetControlCategoriesByFramework() []*GetControlCategoriesWithFramework_ControlCategoriesByFramework {
+func (t *GetSubcontrolsGroupBy) GetSubcontrolsGroupBy() *GetSubcontrolsGroupBy_SubcontrolsGroupBy {
 	if t == nil {
-		t = &GetControlCategoriesWithFramework{}
+		t = &GetSubcontrolsGroupBy{}
 	}
-	return t.ControlCategoriesByFramework
-}
-
-type GetControlsGroupByCategory struct {
-	ControlsGroupByCategory GetControlsGroupByCategory_ControlsGroupByCategory `json:"controlsGroupByCategory" graphql:"controlsGroupByCategory"`
-}
-
-func (t *GetControlsGroupByCategory) GetControlsGroupByCategory() *GetControlsGroupByCategory_ControlsGroupByCategory {
-	if t == nil {
-		t = &GetControlsGroupByCategory{}
-	}
-	return &t.ControlsGroupByCategory
-}
-
-type GetControlSubcategories struct {
-	ControlSubcategories []string `json:"controlSubcategories,omitempty" graphql:"controlSubcategories"`
-}
-
-func (t *GetControlSubcategories) GetControlSubcategories() []string {
-	if t == nil {
-		t = &GetControlSubcategories{}
-	}
-	return t.ControlSubcategories
-}
-
-type GetControlSubcategoriesWithFramework struct {
-	ControlSubcategoriesByFramework []*GetControlSubcategoriesWithFramework_ControlSubcategoriesByFramework `json:"controlSubcategoriesByFramework,omitempty" graphql:"controlSubcategoriesByFramework"`
-}
-
-func (t *GetControlSubcategoriesWithFramework) GetControlSubcategoriesByFramework() []*GetControlSubcategoriesWithFramework_ControlSubcategoriesByFramework {
-	if t == nil {
-		t = &GetControlSubcategoriesWithFramework{}
-	}
-	return t.ControlSubcategoriesByFramework
+	return &t.SubcontrolsGroupBy
 }
 
 type GetControlDetails struct {
@@ -150853,73 +151047,37 @@ func (c *Client) CreateControlsByCloneReturnID(ctx context.Context, input CloneC
 	return &res, nil
 }
 
-const GetControlCategoriesDocument = `query GetControlCategories {
-	controlCategories
-}
-`
-
-func (c *Client) GetControlCategories(ctx context.Context, interceptors ...clientv2.RequestInterceptor) (*GetControlCategories, error) {
-	vars := map[string]any{}
-
-	var res GetControlCategories
-	if err := c.Client.Post(ctx, "GetControlCategories", GetControlCategoriesDocument, &res, vars, interceptors...); err != nil {
-		if c.Client.ParseDataWhenErrors {
-			return &res, err
+const GetControlsGroupByDocument = `query GetControlsGroupBy ($field: ControlGroupByField!, $first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: ControlWhereInput, $rowsFirst: Int, $rowsAfter: Cursor, $rowsOrderBy: [ControlOrder!]) {
+	controlsGroupBy(field: $field, first: $first, last: $last, after: $after, before: $before, where: $where) {
+		totalCount
+		pageInfo {
+			startCursor
+			endCursor
+			hasPreviousPage
+			hasNextPage
 		}
-
-		return nil, err
-	}
-
-	return &res, nil
-}
-
-const GetControlCategoriesWithFrameworkDocument = `query GetControlCategoriesWithFramework ($where: ControlWhereInput) {
-	controlCategoriesByFramework(where: $where) {
-		node {
-			name
-			referenceFramework
-		}
-	}
-}
-`
-
-func (c *Client) GetControlCategoriesWithFramework(ctx context.Context, where *ControlWhereInput, interceptors ...clientv2.RequestInterceptor) (*GetControlCategoriesWithFramework, error) {
-	vars := map[string]any{
-		"where": where,
-	}
-
-	var res GetControlCategoriesWithFramework
-	if err := c.Client.Post(ctx, "GetControlCategoriesWithFramework", GetControlCategoriesWithFrameworkDocument, &res, vars, interceptors...); err != nil {
-		if c.Client.ParseDataWhenErrors {
-			return &res, err
-		}
-
-		return nil, err
-	}
-
-	return &res, nil
-}
-
-const GetControlsGroupByCategoryDocument = `query GetControlsGroupByCategory ($first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: ControlWhereInput, $orderBy: [ControlOrder!], $category: String) {
-	controlsGroupByCategory(first: $first, last: $last, after: $after, before: $before, where: $where, orderBy: $orderBy, category: $category) {
 		edges {
+			cursor
 			node {
-				category
-				controls {
+				key
+				count
+				controls(first: $rowsFirst, after: $rowsAfter, orderBy: $rowsOrderBy) {
+					totalCount
+					pageInfo {
+						startCursor
+						endCursor
+						hasPreviousPage
+						hasNextPage
+					}
 					edges {
 						node {
 							id
 							refCode
+							category
+							subcategory
 							referenceFramework
 							ownerID
 						}
-					}
-					totalCount
-					pageInfo {
-						endCursor
-						hasNextPage
-						hasPreviousPage
-						startCursor
 					}
 				}
 			}
@@ -150928,19 +151086,21 @@ const GetControlsGroupByCategoryDocument = `query GetControlsGroupByCategory ($f
 }
 `
 
-func (c *Client) GetControlsGroupByCategory(ctx context.Context, first *int64, last *int64, after *string, before *string, where *ControlWhereInput, orderBy []*ControlOrder, category *string, interceptors ...clientv2.RequestInterceptor) (*GetControlsGroupByCategory, error) {
+func (c *Client) GetControlsGroupBy(ctx context.Context, field ControlGroupByField, first *int64, last *int64, after *string, before *string, where *ControlWhereInput, rowsFirst *int64, rowsAfter *string, rowsOrderBy []*ControlOrder, interceptors ...clientv2.RequestInterceptor) (*GetControlsGroupBy, error) {
 	vars := map[string]any{
-		"first":    first,
-		"last":     last,
-		"after":    after,
-		"before":   before,
-		"where":    where,
-		"orderBy":  orderBy,
-		"category": category,
+		"field":       field,
+		"first":       first,
+		"last":        last,
+		"after":       after,
+		"before":      before,
+		"where":       where,
+		"rowsFirst":   rowsFirst,
+		"rowsAfter":   rowsAfter,
+		"rowsOrderBy": rowsOrderBy,
 	}
 
-	var res GetControlsGroupByCategory
-	if err := c.Client.Post(ctx, "GetControlsGroupByCategory", GetControlsGroupByCategoryDocument, &res, vars, interceptors...); err != nil {
+	var res GetControlsGroupBy
+	if err := c.Client.Post(ctx, "GetControlsGroupBy", GetControlsGroupByDocument, &res, vars, interceptors...); err != nil {
 		if c.Client.ParseDataWhenErrors {
 			return &res, err
 		}
@@ -150951,43 +151111,60 @@ func (c *Client) GetControlsGroupByCategory(ctx context.Context, first *int64, l
 	return &res, nil
 }
 
-const GetControlSubcategoriesDocument = `query GetControlSubcategories {
-	controlSubcategories
+const GetSubcontrolsGroupByDocument = `query GetSubcontrolsGroupBy ($field: SubcontrolGroupByField!, $first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: SubcontrolWhereInput, $rowsFirst: Int, $rowsAfter: Cursor, $rowsOrderBy: [SubcontrolOrder!]) {
+	subcontrolsGroupBy(field: $field, first: $first, last: $last, after: $after, before: $before, where: $where) {
+		totalCount
+		pageInfo {
+			startCursor
+			endCursor
+			hasPreviousPage
+			hasNextPage
+		}
+		edges {
+			cursor
+			node {
+				key
+				count
+				subcontrols(first: $rowsFirst, after: $rowsAfter, orderBy: $rowsOrderBy) {
+					totalCount
+					pageInfo {
+						startCursor
+						endCursor
+						hasPreviousPage
+						hasNextPage
+					}
+					edges {
+						node {
+							id
+							refCode
+							category
+							subcategory
+							referenceFramework
+							ownerID
+						}
+					}
+				}
+			}
+		}
+	}
 }
 `
 
-func (c *Client) GetControlSubcategories(ctx context.Context, interceptors ...clientv2.RequestInterceptor) (*GetControlSubcategories, error) {
-	vars := map[string]any{}
-
-	var res GetControlSubcategories
-	if err := c.Client.Post(ctx, "GetControlSubcategories", GetControlSubcategoriesDocument, &res, vars, interceptors...); err != nil {
-		if c.Client.ParseDataWhenErrors {
-			return &res, err
-		}
-
-		return nil, err
-	}
-
-	return &res, nil
-}
-
-const GetControlSubcategoriesWithFrameworkDocument = `query GetControlSubcategoriesWithFramework ($where: ControlWhereInput) {
-	controlSubcategoriesByFramework(where: $where) {
-		node {
-			name
-			referenceFramework
-		}
-	}
-}
-`
-
-func (c *Client) GetControlSubcategoriesWithFramework(ctx context.Context, where *ControlWhereInput, interceptors ...clientv2.RequestInterceptor) (*GetControlSubcategoriesWithFramework, error) {
+func (c *Client) GetSubcontrolsGroupBy(ctx context.Context, field SubcontrolGroupByField, first *int64, last *int64, after *string, before *string, where *SubcontrolWhereInput, rowsFirst *int64, rowsAfter *string, rowsOrderBy []*SubcontrolOrder, interceptors ...clientv2.RequestInterceptor) (*GetSubcontrolsGroupBy, error) {
 	vars := map[string]any{
-		"where": where,
+		"field":       field,
+		"first":       first,
+		"last":        last,
+		"after":       after,
+		"before":      before,
+		"where":       where,
+		"rowsFirst":   rowsFirst,
+		"rowsAfter":   rowsAfter,
+		"rowsOrderBy": rowsOrderBy,
 	}
 
-	var res GetControlSubcategoriesWithFramework
-	if err := c.Client.Post(ctx, "GetControlSubcategoriesWithFramework", GetControlSubcategoriesWithFrameworkDocument, &res, vars, interceptors...); err != nil {
+	var res GetSubcontrolsGroupBy
+	if err := c.Client.Post(ctx, "GetSubcontrolsGroupBy", GetSubcontrolsGroupByDocument, &res, vars, interceptors...); err != nil {
 		if c.Client.ParseDataWhenErrors {
 			return &res, err
 		}
@@ -183405,11 +183582,8 @@ var DocumentOperationNames = map[string]string{
 	CloneBulkCSVControlDocument:                  "CloneBulkCSVControl",
 	CreateControlsByCloneDocument:                "CreateControlsByClone",
 	CreateControlsByCloneReturnIDDocument:        "CreateControlsByCloneReturnID",
-	GetControlCategoriesDocument:                 "GetControlCategories",
-	GetControlCategoriesWithFrameworkDocument:    "GetControlCategoriesWithFramework",
-	GetControlsGroupByCategoryDocument:           "GetControlsGroupByCategory",
-	GetControlSubcategoriesDocument:              "GetControlSubcategories",
-	GetControlSubcategoriesWithFrameworkDocument: "GetControlSubcategoriesWithFramework",
+	GetControlsGroupByDocument:                   "GetControlsGroupBy",
+	GetSubcontrolsGroupByDocument:                "GetSubcontrolsGroupBy",
 	GetControlDetailsDocument:                    "GetControlDetails",
 	GetControlReportsDocument:                    "GetControlReports",
 	CreateBulkControlImplementationDocument:      "CreateBulkControlImplementation",
