@@ -24,6 +24,7 @@ mutation CreateBulkCSVIdentityHolder ($input: Upload!) {
 			internalOwnerIdentityHolderID
 			internalOwnerUserID
 			isActive
+			isOpenlaneUser
 			location
 			managedBy
 			metadata
@@ -71,6 +72,7 @@ mutation CreateBulkIdentityHolder ($input: [CreateIdentityHolderInput!]) {
 			internalOwnerIdentityHolderID
 			internalOwnerUserID
 			isActive
+			isOpenlaneUser
 			location
 			managedBy
 			metadata
@@ -118,6 +120,7 @@ mutation CreateIdentityHolder ($input: CreateIdentityHolderInput!) {
 			internalOwnerIdentityHolderID
 			internalOwnerUserID
 			isActive
+			isOpenlaneUser
 			location
 			managedBy
 			metadata
@@ -178,6 +181,7 @@ query GetAllIdentityHolders ($first: Int, $last: Int, $after: Cursor, $before: C
 				internalOwnerIdentityHolderID
 				internalOwnerUserID
 				isActive
+				isOpenlaneUser
 				location
 				managedBy
 				metadata
@@ -249,6 +253,7 @@ query GetIdentityHolderByID ($identityHolderId: ID!) {
 		internalOwnerIdentityHolderID
 		internalOwnerUserID
 		isActive
+		isOpenlaneUser
 		location
 		managedBy
 		metadata
@@ -387,6 +392,7 @@ query GetIdentityHolders ($first: Int, $last: Int, $after: Cursor, $before: Curs
 				internalOwnerIdentityHolderID
 				internalOwnerUserID
 				isActive
+				isOpenlaneUser
 				location
 				managedBy
 				metadata
@@ -445,6 +451,7 @@ mutation UpdateIdentityHolder ($updateIdentityHolderId: ID!, $input: UpdateIdent
 			internalOwnerIdentityHolderID
 			internalOwnerUserID
 			isActive
+			isOpenlaneUser
 			location
 			managedBy
 			metadata
