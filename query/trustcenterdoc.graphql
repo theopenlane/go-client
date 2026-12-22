@@ -1,210 +1,189 @@
-mutation CreateTrustCenterDoc($input: CreateTrustCenterDocInput!, $trustCenterDocFile: Upload!) {
-  createTrustCenterDoc(input: $input, trustCenterDocFile: $trustCenterDocFile) {
-    trustCenterDoc {
-      id
-      createdAt
-      updatedAt
-      createdBy
-      updatedBy
-      tags
-      trustCenterID
-      title
-      trustCenterDocKindName
-      fileID
-      visibility
-      standardID
-      standard {
-        id
-        name
-        shortName
-      }
-      file {
-        id
-        md5Hash
-        downloadURL
-      }
-      originalFileID
-      originalFile {
-        id
-        md5Hash
-        downloadURL
-        providedFileName
-      }
-    }
-  }
+mutation CreateTrustCenterDoc ($input: CreateTrustCenterDocInput!, $trustCenterDocFile: Upload!) {
+	createTrustCenterDoc(input: $input, trustCenterDocFile: $trustCenterDocFile) {
+		trustCenterDoc {
+			id
+			createdAt
+			updatedAt
+			createdBy
+			updatedBy
+			tags
+			trustCenterID
+			title
+			trustCenterDocKindName
+			fileID
+			visibility
+			standardID
+			standard {
+				id
+				name
+				shortName
+			}
+			file {
+				id
+				md5Hash
+				downloadURL
+			}
+			originalFileID
+			originalFile {
+				id
+				md5Hash
+				downloadURL
+				providedFileName
+			}
+		}
+	}
 }
-
-mutation DeleteTrustCenterDoc($deleteTrustCenterDocId: ID!) {
-  deleteTrustCenterDoc(id: $deleteTrustCenterDocId) {
-    deletedID
-  }
+mutation DeleteTrustCenterDoc ($deleteTrustCenterDocId: ID!) {
+	deleteTrustCenterDoc(id: $deleteTrustCenterDocId) {
+		deletedID
+	}
 }
-
-query GetAllTrustCenterDocs($first: Int, $last: Int, $after: Cursor, $before: Cursor, $orderBy: [TrustCenterDocOrder!]) {
-  trustCenterDocs(
-    first: $first
-    last: $last
-    after: $after
-    before: $before
-    orderBy: $orderBy
-  ) {
-    totalCount
-    pageInfo {
-      startCursor
-      endCursor
-      hasPreviousPage
-      hasNextPage
-    }
-    edges {
-      node {
-        id
-        createdAt
-        updatedAt
-        createdBy
-        updatedBy
-        tags
-        trustCenterID
-        title
-        trustCenterDocKindName
-        fileID
-        visibility
-        file {
-          id
-          md5Hash
-          downloadURL
-        }
-        originalFileID
-        originalFile {
-          id
-          md5Hash
-          downloadURL
-          providedFileName
-        }
-      }
-    }
-  }
+query GetAllTrustCenterDocs ($first: Int, $last: Int, $after: Cursor, $before: Cursor, $orderBy: [TrustCenterDocOrder!]) {
+	trustCenterDocs(first: $first, last: $last, after: $after, before: $before, orderBy: $orderBy) {
+		totalCount
+		pageInfo {
+			startCursor
+			endCursor
+			hasPreviousPage
+			hasNextPage
+		}
+		edges {
+			node {
+				id
+				createdAt
+				updatedAt
+				createdBy
+				updatedBy
+				tags
+				trustCenterID
+				title
+				trustCenterDocKindName
+				fileID
+				visibility
+				file {
+					id
+					md5Hash
+					downloadURL
+				}
+				originalFileID
+				originalFile {
+					id
+					md5Hash
+					downloadURL
+					providedFileName
+				}
+			}
+		}
+	}
 }
-
-query GetTrustCenterDocByID($trustCenterDocId: ID!) {
-  trustCenterDoc(id: $trustCenterDocId) {
-    id
-    createdAt
-    updatedAt
-    createdBy
-    updatedBy
-    tags
-    trustCenterID
-    title
-    trustCenterDocKindID
-    trustCenterDocKindName
-    fileID
-    visibility
-    watermarkingEnabled
-    watermarkStatus
-    standardID
-    standard {
-      id
-      name
-      shortName
-    }
-    file {
-      id
-      md5Hash
-      downloadURL
-    }
-    originalFileID
-    originalFile {
-      id
-      md5Hash
-      downloadURL
-      providedFileName
-    }
-  }
+query GetTrustCenterDocByID ($trustCenterDocId: ID!) {
+	trustCenterDoc(id: $trustCenterDocId) {
+		agreementRequired
+		approvalMethod
+		id
+		createdAt
+		updatedAt
+		createdBy
+		updatedBy
+		tags
+		trustCenterID
+		title
+		trustCenterDocKindID
+		trustCenterDocKindName
+		fileID
+		visibility
+		watermarkingEnabled
+		watermarkStatus
+		standardID
+		standard {
+			id
+			name
+			shortName
+		}
+		file {
+			id
+			md5Hash
+			downloadURL
+		}
+		originalFileID
+		originalFile {
+			id
+			md5Hash
+			downloadURL
+			providedFileName
+		}
+	}
 }
-
-query GetTrustCenterDocs($first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: TrustCenterDocWhereInput, $orderBy: [TrustCenterDocOrder!]) {
-  trustCenterDocs(
-    first: $first
-    last: $last
-    after: $after
-    before: $before
-    where: $where
-    orderBy: $orderBy
-  ) {
-    totalCount
-    pageInfo {
-      startCursor
-      endCursor
-      hasPreviousPage
-      hasNextPage
-    }
-    edges {
-      node {
-        id
-        createdAt
-        updatedAt
-        createdBy
-        updatedBy
-        tags
-        trustCenterID
-        title
-        trustCenterDocKindName
-        fileID
-        visibility
-        file {
-          id
-          md5Hash
-          downloadURL
-        }
-        originalFileID
-        originalFile {
-          id
-          md5Hash
-          downloadURL
-          providedFileName
-        }
-      }
-    }
-  }
+query GetTrustCenterDocs ($first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: TrustCenterDocWhereInput, $orderBy: [TrustCenterDocOrder!]) {
+	trustCenterDocs(first: $first, last: $last, after: $after, before: $before, where: $where, orderBy: $orderBy) {
+		totalCount
+		pageInfo {
+			startCursor
+			endCursor
+			hasPreviousPage
+			hasNextPage
+		}
+		edges {
+			node {
+				id
+				createdAt
+				updatedAt
+				createdBy
+				updatedBy
+				tags
+				trustCenterID
+				title
+				trustCenterDocKindName
+				fileID
+				visibility
+				file {
+					id
+					md5Hash
+					downloadURL
+				}
+				originalFileID
+				originalFile {
+					id
+					md5Hash
+					downloadURL
+					providedFileName
+				}
+			}
+		}
+	}
 }
-
-mutation UpdateTrustCenterDoc($updateTrustCenterDocId: ID!, $input: UpdateTrustCenterDocInput!, $trustCenterDocFile: Upload, $watermarkedTrustCenterDocFile: Upload) {
-  updateTrustCenterDoc(
-    id: $updateTrustCenterDocId
-    input: $input
-    trustCenterDocFile: $trustCenterDocFile
-    watermarkedTrustCenterDocFile: $watermarkedTrustCenterDocFile
-  ) {
-    trustCenterDoc {
-      id
-      createdAt
-      updatedAt
-      createdBy
-      updatedBy
-      tags
-      trustCenterID
-      title
-      trustCenterDocKindName
-      fileID
-      visibility
-      standardID
-      standard {
-        id
-        name
-        shortName
-      }
-      file {
-        id
-        md5Hash
-        downloadURL
-      }
-      originalFileID
-      originalFile {
-        id
-        md5Hash
-        downloadURL
-        providedFileName
-      }
-    }
-  }
+mutation UpdateTrustCenterDoc ($updateTrustCenterDocId: ID!, $input: UpdateTrustCenterDocInput!, $trustCenterDocFile: Upload, $watermarkedTrustCenterDocFile: Upload) {
+	updateTrustCenterDoc(id: $updateTrustCenterDocId, input: $input, trustCenterDocFile: $trustCenterDocFile, watermarkedTrustCenterDocFile: $watermarkedTrustCenterDocFile) {
+		trustCenterDoc {
+			id
+			createdAt
+			updatedAt
+			createdBy
+			updatedBy
+			tags
+			trustCenterID
+			title
+			trustCenterDocKindName
+			fileID
+			visibility
+			standardID
+			standard {
+				id
+				name
+				shortName
+			}
+			file {
+				id
+				md5Hash
+				downloadURL
+			}
+			originalFileID
+			originalFile {
+				id
+				md5Hash
+				downloadURL
+				providedFileName
+			}
+		}
+	}
 }
