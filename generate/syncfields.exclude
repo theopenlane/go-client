@@ -6,3 +6,5 @@ systemInternalID
 systemOwned
 sourceDefinitionVersion
 ownerID
+acmeChallenge*
+expectedAcmeChallengeValue
