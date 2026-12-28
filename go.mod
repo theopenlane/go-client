@@ -10,7 +10,7 @@ require (
 	github.com/theopenlane/core/common v1.2.8
 	github.com/theopenlane/entx v0.39.3
 	github.com/theopenlane/httpsling v0.3.0
-	github.com/theopenlane/iam v0.43.3
+	github.com/theopenlane/iam v0.43.7
 	github.com/theopenlane/utils v0.7.6
 	github.com/vektah/gqlparser/v2 v2.5.67
 	golang.org/x/oauth2 v0.38.0
