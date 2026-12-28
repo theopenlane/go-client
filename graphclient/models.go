@@ -41202,8 +41202,6 @@ type UpdateAPITokenInput struct {
 	// when the token was revoked
 	RevokedAt      *time.Time `json:"revokedAt,omitempty"`
 	ClearRevokedAt *bool      `json:"clearRevokedAt,omitempty"`
-	OwnerID        *string    `json:"ownerID,omitempty"`
-	ClearOwner     *bool      `json:"clearOwner,omitempty"`
 }
 
 // UpdateAccessGrantInput is used for update AccessGrant object.
@@ -41474,8 +41472,6 @@ type UpdateAssessmentPolicyInput struct {
 	AddIntegrationRunIDs    []string `json:"addIntegrationRunIDs,omitempty"`
 	RemoveIntegrationRunIDs []string `json:"removeIntegrationRunIDs,omitempty"`
 	ClearIntegrationRuns    *bool    `json:"clearIntegrationRuns,omitempty"`
-	OwnerID                 *string  `json:"ownerID,omitempty"`
-	ClearOwner              *bool    `json:"clearOwner,omitempty"`
 }
 
 // UpdateAssetInput is used for update Asset object.
@@ -41906,8 +41902,6 @@ type UpdateContactInput struct {
 	AddIntegrationRunIDs    []string         `json:"addIntegrationRunIDs,omitempty"`
 	RemoveIntegrationRunIDs []string         `json:"removeIntegrationRunIDs,omitempty"`
 	ClearIntegrationRuns    *bool            `json:"clearIntegrationRuns,omitempty"`
-	OwnerID                 *string          `json:"ownerID,omitempty"`
-	ClearOwner              *bool            `json:"clearOwner,omitempty"`
 	AddEntityIDs            []string         `json:"addEntityIDs,omitempty"`
 	RemoveEntityIDs         []string         `json:"removeEntityIDs,omitempty"`
 	ClearEntities           *bool            `json:"clearEntities,omitempty"`
@@ -42345,8 +42339,6 @@ type UpdateCustomDomainInput struct {
 	// the ID of the trust center the domain belongs to, if applicable
 	TrustCenterID        *string `json:"trustCenterID,omitempty"`
 	ClearTrustCenterID   *bool   `json:"clearTrustCenterID,omitempty"`
-	OwnerID              *string `json:"ownerID,omitempty"`
-	ClearOwner           *bool   `json:"clearOwner,omitempty"`
 	DNSVerificationID    *string `json:"dnsVerificationID,omitempty"`
 	ClearDNSVerification *bool   `json:"clearDNSVerification,omitempty"`
 }
@@ -42375,8 +42367,6 @@ type UpdateCustomTypeEnumInput struct {
 	AddIntegrationRunIDs    []string `json:"addIntegrationRunIDs,omitempty"`
 	RemoveIntegrationRunIDs []string `json:"removeIntegrationRunIDs,omitempty"`
 	ClearIntegrationRuns    *bool    `json:"clearIntegrationRuns,omitempty"`
-	OwnerID                 *string  `json:"ownerID,omitempty"`
-	ClearOwner              *bool    `json:"clearOwner,omitempty"`
 	AddTaskIDs              []string `json:"addTaskIDs,omitempty"`
 	RemoveTaskIDs           []string `json:"removeTaskIDs,omitempty"`
 	ClearTasks              *bool    `json:"clearTasks,omitempty"`
@@ -42436,8 +42426,6 @@ type UpdateDNSVerificationInput struct {
 	// Reason of the ACME status, for giving the user diagnostic info
 	AcmeChallengeStatusReason      *string  `json:"acmeChallengeStatusReason,omitempty"`
 	ClearAcmeChallengeStatusReason *bool    `json:"clearAcmeChallengeStatusReason,omitempty"`
-	OwnerID                        *string  `json:"ownerID,omitempty"`
-	ClearOwner                     *bool    `json:"clearOwner,omitempty"`
 	AddCustomDomainIDs             []string `json:"addCustomDomainIDs,omitempty"`
 	RemoveCustomDomainIDs          []string `json:"removeCustomDomainIDs,omitempty"`
 	ClearCustomDomains             *bool    `json:"clearCustomDomains,omitempty"`
@@ -42597,8 +42585,6 @@ type UpdateDirectoryGroupInput struct {
 	AddIntegrationRunIDs       []string `json:"addIntegrationRunIDs,omitempty"`
 	RemoveIntegrationRunIDs    []string `json:"removeIntegrationRunIDs,omitempty"`
 	ClearIntegrationRuns       *bool    `json:"clearIntegrationRuns,omitempty"`
-	OwnerID                    *string  `json:"ownerID,omitempty"`
-	ClearOwner                 *bool    `json:"clearOwner,omitempty"`
 	EnvironmentID              *string  `json:"environmentID,omitempty"`
 	ClearEnvironment           *bool    `json:"clearEnvironment,omitempty"`
 	ScopeID                    *string  `json:"scopeID,omitempty"`
@@ -42639,8 +42625,6 @@ type UpdateDirectoryMembershipInput struct {
 	AddIntegrationRunIDs       []string       `json:"addIntegrationRunIDs,omitempty"`
 	RemoveIntegrationRunIDs    []string       `json:"removeIntegrationRunIDs,omitempty"`
 	ClearIntegrationRuns       *bool          `json:"clearIntegrationRuns,omitempty"`
-	OwnerID                    *string        `json:"ownerID,omitempty"`
-	ClearOwner                 *bool          `json:"clearOwner,omitempty"`
 	EnvironmentID              *string        `json:"environmentID,omitempty"`
 	ClearEnvironment           *bool          `json:"clearEnvironment,omitempty"`
 	ScopeID                    *string        `json:"scopeID,omitempty"`
@@ -43096,8 +43080,6 @@ type UpdateEntityTypeInput struct {
 	ClearSystemInternalID *bool   `json:"clearSystemInternalID,omitempty"`
 	// the name of the entity
 	Name            *string  `json:"name,omitempty"`
-	OwnerID         *string  `json:"ownerID,omitempty"`
-	ClearOwner      *bool    `json:"clearOwner,omitempty"`
 	AddEntityIDs    []string `json:"addEntityIDs,omitempty"`
 	RemoveEntityIDs []string `json:"removeEntityIDs,omitempty"`
 	ClearEntities   *bool    `json:"clearEntities,omitempty"`
@@ -43260,8 +43242,6 @@ type UpdateExportInput struct {
 	// metadata for the export record
 	ExportMetadata      *string  `json:"exportMetadata,omitempty"`
 	ClearExportMetadata *bool    `json:"clearExportMetadata,omitempty"`
-	OwnerID             *string  `json:"ownerID,omitempty"`
-	ClearOwner          *bool    `json:"clearOwner,omitempty"`
 	AddEventIDs         []string `json:"addEventIDs,omitempty"`
 	RemoveEventIDs      []string `json:"removeEventIDs,omitempty"`
 	ClearEvents         *bool    `json:"clearEvents,omitempty"`
@@ -43418,8 +43398,6 @@ type UpdateFindingControlInput struct {
 	// timestamp when the mapping was first observed
 	DiscoveredAt      *models.DateTime `json:"discoveredAt,omitempty"`
 	ClearDiscoveredAt *bool            `json:"clearDiscoveredAt,omitempty"`
-	OwnerID           *string          `json:"ownerID,omitempty"`
-	ClearOwner        *bool            `json:"clearOwner,omitempty"`
 }
 
 // UpdateFindingInput is used for update Finding object.
@@ -43704,8 +43682,6 @@ type UpdateGroupInput struct {
 	AddIntegrationRunIDs                       []string                      `json:"addIntegrationRunIDs,omitempty"`
 	RemoveIntegrationRunIDs                    []string                      `json:"removeIntegrationRunIDs,omitempty"`
 	ClearIntegrationRuns                       *bool                         `json:"clearIntegrationRuns,omitempty"`
-	OwnerID                                    *string                       `json:"ownerID,omitempty"`
-	ClearOwner                                 *bool                         `json:"clearOwner,omitempty"`
 	AddProgramEditorIDs                        []string                      `json:"addProgramEditorIDs,omitempty"`
 	RemoveProgramEditorIDs                     []string                      `json:"removeProgramEditorIDs,omitempty"`
 	ClearProgramEditors                        *bool                         `json:"clearProgramEditors,omitempty"`
@@ -43841,8 +43817,6 @@ type UpdateGroupInput struct {
 	AddRemediationBlockedGroupIDs              []string                      `json:"addRemediationBlockedGroupIDs,omitempty"`
 	RemoveRemediationBlockedGroupIDs           []string                      `json:"removeRemediationBlockedGroupIDs,omitempty"`
 	ClearRemediationBlockedGroups              *bool                         `json:"clearRemediationBlockedGroups,omitempty"`
-	SettingID                                  *string                       `json:"settingID,omitempty"`
-	ClearSetting                               *bool                         `json:"clearSetting,omitempty"`
 	AddEventIDs                                []string                      `json:"addEventIDs,omitempty"`
 	RemoveEventIDs                             []string                      `json:"removeEventIDs,omitempty"`
 	ClearEvents                                *bool                         `json:"clearEvents,omitempty"`
@@ -43891,10 +43865,8 @@ type UpdateGroupSettingInput struct {
 	SyncToSlack      *bool `json:"syncToSlack,omitempty"`
 	ClearSyncToSlack *bool `json:"clearSyncToSlack,omitempty"`
 	// whether to sync group members to github groups
-	SyncToGithub      *bool   `json:"syncToGithub,omitempty"`
-	ClearSyncToGithub *bool   `json:"clearSyncToGithub,omitempty"`
-	GroupID           *string `json:"groupID,omitempty"`
-	ClearGroup        *bool   `json:"clearGroup,omitempty"`
+	SyncToGithub      *bool `json:"syncToGithub,omitempty"`
+	ClearSyncToGithub *bool `json:"clearSyncToGithub,omitempty"`
 }
 
 // UpdateHushInput is used for update Hush object.
@@ -43922,8 +43894,6 @@ type UpdateHushInput struct {
 	// when the token expires
 	ExpiresAt            *time.Time `json:"expiresAt,omitempty"`
 	ClearExpiresAt       *bool      `json:"clearExpiresAt,omitempty"`
-	OwnerID              *string    `json:"ownerID,omitempty"`
-	ClearOwner           *bool      `json:"clearOwner,omitempty"`
 	AddIntegrationIDs    []string   `json:"addIntegrationIDs,omitempty"`
 	RemoveIntegrationIDs []string   `json:"removeIntegrationIDs,omitempty"`
 	ClearIntegrations    *bool      `json:"clearIntegrations,omitempty"`
@@ -44174,8 +44144,6 @@ type UpdateInternalPolicyInput struct {
 	AddIntegrationRunIDs           []string                `json:"addIntegrationRunIDs,omitempty"`
 	RemoveIntegrationRunIDs        []string                `json:"removeIntegrationRunIDs,omitempty"`
 	ClearIntegrationRuns           *bool                   `json:"clearIntegrationRuns,omitempty"`
-	OwnerID                        *string                 `json:"ownerID,omitempty"`
-	ClearOwner                     *bool                   `json:"clearOwner,omitempty"`
 	AddBlockedGroupIDs             []string                `json:"addBlockedGroupIDs,omitempty"`
 	RemoveBlockedGroupIDs          []string                `json:"removeBlockedGroupIDs,omitempty"`
 	ClearBlockedGroups             *bool                   `json:"clearBlockedGroups,omitempty"`
@@ -44270,8 +44238,6 @@ type UpdateInviteInput struct {
 	// when accepted, grants the member an SSO exemption so they are not redirected through the organization's SSO login flow
 	SsoExempt      *bool    `json:"ssoExempt,omitempty"`
 	ClearSSOExempt *bool    `json:"clearSSOExempt,omitempty"`
-	OwnerID        *string  `json:"ownerID,omitempty"`
-	ClearOwner     *bool    `json:"clearOwner,omitempty"`
 	AddEventIDs    []string `json:"addEventIDs,omitempty"`
 	RemoveEventIDs []string `json:"removeEventIDs,omitempty"`
 	ClearEvents    *bool    `json:"clearEvents,omitempty"`
@@ -44322,8 +44288,6 @@ type UpdateMappedControlInput struct {
 	AddIntegrationRunIDs    []string             `json:"addIntegrationRunIDs,omitempty"`
 	RemoveIntegrationRunIDs []string             `json:"removeIntegrationRunIDs,omitempty"`
 	ClearIntegrationRuns    *bool                `json:"clearIntegrationRuns,omitempty"`
-	OwnerID                 *string              `json:"ownerID,omitempty"`
-	ClearOwner              *bool                `json:"clearOwner,omitempty"`
 	AddBlockedGroupIDs      []string             `json:"addBlockedGroupIDs,omitempty"`
 	RemoveBlockedGroupIDs   []string             `json:"removeBlockedGroupIDs,omitempty"`
 	ClearBlockedGroups      *bool                `json:"clearBlockedGroups,omitempty"`
@@ -44455,8 +44419,6 @@ type UpdateNotificationInput struct {
 	// the time the notification was read
 	ReadAt      *models.DateTime `json:"readAt,omitempty"`
 	ClearReadAt *bool            `json:"clearReadAt,omitempty"`
-	OwnerID     *string          `json:"ownerID,omitempty"`
-	ClearOwner  *bool            `json:"clearOwner,omitempty"`
 }
 
 // UpdateNotificationPreferenceInput is used for update NotificationPreference object.
@@ -44515,8 +44477,6 @@ type UpdateNotificationPreferenceInput struct {
 	// additional preference metadata
 	Metadata                  map[string]any `json:"metadata,omitempty"`
 	ClearMetadata             *bool          `json:"clearMetadata,omitempty"`
-	OwnerID                   *string        `json:"ownerID,omitempty"`
-	ClearOwner                *bool          `json:"clearOwner,omitempty"`
 	NotificationTemplateID    *string        `json:"notificationTemplateID,omitempty"`
 	ClearNotificationTemplate *bool          `json:"clearNotificationTemplate,omitempty"`
 }
@@ -44607,8 +44567,6 @@ type UpdateOauthGrantInput struct {
 	// the reason the grant was revoked
 	RevokedReason      *string `json:"revokedReason,omitempty"`
 	ClearRevokedReason *bool   `json:"clearRevokedReason,omitempty"`
-	OwnerID            *string `json:"ownerID,omitempty"`
-	ClearOwner         *bool   `json:"clearOwner,omitempty"`
 }
 
 // UpdateOrgMembershipInput is used for update OrgMembership object.
@@ -44652,10 +44610,8 @@ type UpdateOrganizationBrandingSettingInput struct {
 	TextColor      *string `json:"textColor,omitempty"`
 	ClearTextColor *bool   `json:"clearTextColor,omitempty"`
 	// the font family of the Organization
-	FontFamily        *string `json:"fontFamily,omitempty"`
-	ClearFontFamily   *bool   `json:"clearFontFamily,omitempty"`
-	OrganizationID    *string `json:"organizationID,omitempty"`
-	ClearOrganization *bool   `json:"clearOrganization,omitempty"`
+	FontFamily      *string `json:"fontFamily,omitempty"`
+	ClearFontFamily *bool   `json:"clearFontFamily,omitempty"`
 }
 
 // UpdateOrganizationInput is used for update Organization object.
@@ -44922,13 +44878,9 @@ type UpdateOrganizationInput struct {
 	AddWorkflowManagerIDs                      []string                        `json:"addWorkflowManagerIDs,omitempty"`
 	RemoveWorkflowManagerIDs                   []string                        `json:"removeWorkflowManagerIDs,omitempty"`
 	ClearWorkflowManager                       *bool                           `json:"clearWorkflowManager,omitempty"`
-	SettingID                                  *string                         `json:"settingID,omitempty"`
-	ClearSetting                               *bool                           `json:"clearSetting,omitempty"`
 	AddPersonalAccessTokenIDs                  []string                        `json:"addPersonalAccessTokenIDs,omitempty"`
 	RemovePersonalAccessTokenIDs               []string                        `json:"removePersonalAccessTokenIDs,omitempty"`
 	ClearPersonalAccessTokens                  *bool                           `json:"clearPersonalAccessTokens,omitempty"`
-	BrandingSettingID                          *string                         `json:"brandingSettingID,omitempty"`
-	ClearBrandingSetting                       *bool                           `json:"clearBrandingSetting,omitempty"`
 	AddFileIDs                                 []string                        `json:"addFileIDs,omitempty"`
 	RemoveFileIDs                              []string                        `json:"removeFileIDs,omitempty"`
 	ClearFiles                                 *bool                           `json:"clearFiles,omitempty"`
@@ -45040,8 +44992,6 @@ type UpdateOrganizationSettingInput struct {
 	// when will this organization be deleted? usually this is after org has not added a payment method after n period
 	PendingDeletionAt      *models.DateTime `json:"pendingDeletionAt,omitempty"`
 	ClearPendingDeletionAt *bool            `json:"clearPendingDeletionAt,omitempty"`
-	OrganizationID         *string          `json:"organizationID,omitempty"`
-	ClearOrganization      *bool            `json:"clearOrganization,omitempty"`
 	AddFileIDs             []string         `json:"addFileIDs,omitempty"`
 	RemoveFileIDs          []string         `json:"removeFileIDs,omitempty"`
 	ClearFiles             *bool            `json:"clearFiles,omitempty"`
@@ -45403,8 +45353,6 @@ type UpdateProcedureInput struct {
 	AddIntegrationRunIDs        []string                `json:"addIntegrationRunIDs,omitempty"`
 	RemoveIntegrationRunIDs     []string                `json:"removeIntegrationRunIDs,omitempty"`
 	ClearIntegrationRuns        *bool                   `json:"clearIntegrationRuns,omitempty"`
-	OwnerID                     *string                 `json:"ownerID,omitempty"`
-	ClearOwner                  *bool                   `json:"clearOwner,omitempty"`
 	AddBlockedGroupIDs          []string                `json:"addBlockedGroupIDs,omitempty"`
 	RemoveBlockedGroupIDs       []string                `json:"removeBlockedGroupIDs,omitempty"`
 	ClearBlockedGroups          *bool                   `json:"clearBlockedGroups,omitempty"`
@@ -45523,8 +45471,6 @@ type UpdateProgramInput struct {
 	AddIntegrationRunIDs      []string                     `json:"addIntegrationRunIDs,omitempty"`
 	RemoveIntegrationRunIDs   []string                     `json:"removeIntegrationRunIDs,omitempty"`
 	ClearIntegrationRuns      *bool                        `json:"clearIntegrationRuns,omitempty"`
-	OwnerID                   *string                      `json:"ownerID,omitempty"`
-	ClearOwner                *bool                        `json:"clearOwner,omitempty"`
 	AddBlockedGroupIDs        []string                     `json:"addBlockedGroupIDs,omitempty"`
 	RemoveBlockedGroupIDs     []string                     `json:"removeBlockedGroupIDs,omitempty"`
 	ClearBlockedGroups        *bool                        `json:"clearBlockedGroups,omitempty"`
@@ -45764,8 +45710,6 @@ type UpdateReportInput struct {
 	Status                *enums.ReportStatus     `json:"status,omitempty"`
 	Visibility            *enums.ReportVisibility `json:"visibility,omitempty"`
 	ClearVisibility       *bool                   `json:"clearVisibility,omitempty"`
-	OwnerID               *string                 `json:"ownerID,omitempty"`
-	ClearOwner            *bool                   `json:"clearOwner,omitempty"`
 	AddBlockedGroupIDs    []string                `json:"addBlockedGroupIDs,omitempty"`
 	RemoveBlockedGroupIDs []string                `json:"removeBlockedGroupIDs,omitempty"`
 	ClearBlockedGroups    *bool                   `json:"clearBlockedGroups,omitempty"`
@@ -46163,8 +46107,6 @@ type UpdateSLADefinitionInput struct {
 	ClearTags  *bool    `json:"clearTags,omitempty"`
 	// remediation service level agreement in days for the severity level
 	SLADays               *int64   `json:"slaDays,omitempty"`
-	OwnerID               *string  `json:"ownerID,omitempty"`
-	ClearOwner            *bool    `json:"clearOwner,omitempty"`
 	AddBlockedGroupIDs    []string `json:"addBlockedGroupIDs,omitempty"`
 	RemoveBlockedGroupIDs []string `json:"removeBlockedGroupIDs,omitempty"`
 	ClearBlockedGroups    *bool    `json:"clearBlockedGroups,omitempty"`
@@ -46310,8 +46252,6 @@ type UpdateShareLinkInput struct {
 	// when the share link was revoked
 	RevokedAt      *time.Time `json:"revokedAt,omitempty"`
 	ClearRevokedAt *bool      `json:"clearRevokedAt,omitempty"`
-	OwnerID        *string    `json:"ownerID,omitempty"`
-	ClearOwner     *bool      `json:"clearOwner,omitempty"`
 }
 
 // UpdateStandardInput is used for update Standard object.
@@ -46369,8 +46309,6 @@ type UpdateStandardInput struct {
 	// version of the standard
 	Version                        *string             `json:"version,omitempty"`
 	ClearVersion                   *bool               `json:"clearVersion,omitempty"`
-	OwnerID                        *string             `json:"ownerID,omitempty"`
-	ClearOwner                     *bool               `json:"clearOwner,omitempty"`
 	AddControlIDs                  []string            `json:"addControlIDs,omitempty"`
 	RemoveControlIDs               []string            `json:"removeControlIDs,omitempty"`
 	ClearControls                  *bool               `json:"clearControls,omitempty"`
@@ -46627,8 +46565,6 @@ type UpdateSubscriberInput struct {
 	ClearPhoneNumber *bool   `json:"clearPhoneNumber,omitempty"`
 	// indicates if the subscriber has unsubscribed from communications
 	Unsubscribed            *bool    `json:"unsubscribed,omitempty"`
-	OwnerID                 *string  `json:"ownerID,omitempty"`
-	ClearOwner              *bool    `json:"clearOwner,omitempty"`
 	AddEventIDs             []string `json:"addEventIDs,omitempty"`
 	RemoveEventIDs          []string `json:"removeEventIDs,omitempty"`
 	ClearEvents             *bool    `json:"clearEvents,omitempty"`
@@ -46735,8 +46671,6 @@ type UpdateTagDefinitionInput struct {
 	AddIntegrationRunIDs    []string `json:"addIntegrationRunIDs,omitempty"`
 	RemoveIntegrationRunIDs []string `json:"removeIntegrationRunIDs,omitempty"`
 	ClearIntegrationRuns    *bool    `json:"clearIntegrationRuns,omitempty"`
-	OwnerID                 *string  `json:"ownerID,omitempty"`
-	ClearOwner              *bool    `json:"clearOwner,omitempty"`
 }
 
 // UpdateTaskInput is used for update Task object.
@@ -47060,8 +46994,6 @@ type UpdateTrustCenterInput struct {
 	// External URL for the trust center subprocessors
 	SubprocessorURL                  *string  `json:"subprocessorURL,omitempty"`
 	ClearSubprocessorURL             *bool    `json:"clearSubprocessorURL,omitempty"`
-	OwnerID                          *string  `json:"ownerID,omitempty"`
-	ClearOwner                       *bool    `json:"clearOwner,omitempty"`
 	AddBlockedGroupIDs               []string `json:"addBlockedGroupIDs,omitempty"`
 	RemoveBlockedGroupIDs            []string `json:"removeBlockedGroupIDs,omitempty"`
 	ClearBlockedGroups               *bool    `json:"clearBlockedGroups,omitempty"`
@@ -47373,7 +47305,6 @@ type UpdateUserInput struct {
 	AddTfaSettingIDs               []string `json:"addTfaSettingIDs,omitempty"`
 	RemoveTfaSettingIDs            []string `json:"removeTfaSettingIDs,omitempty"`
 	ClearTfaSettings               *bool    `json:"clearTfaSettings,omitempty"`
-	SettingID                      *string  `json:"settingID,omitempty"`
 	AddSubscriberIDs               []string `json:"addSubscriberIDs,omitempty"`
 	RemoveSubscriberIDs            []string `json:"removeSubscriberIDs,omitempty"`
 	ClearSubscribers               *bool    `json:"clearSubscribers,omitempty"`
@@ -47466,8 +47397,6 @@ type UpdateUserSettingInput struct {
 	// whether the user has two factor authentication enabled
 	IsTfaEnabled      *bool   `json:"isTfaEnabled,omitempty"`
 	ClearIsTfaEnabled *bool   `json:"clearIsTfaEnabled,omitempty"`
-	UserID            *string `json:"userID,omitempty"`
-	ClearUser         *bool   `json:"clearUser,omitempty"`
 	DefaultOrgID      *string `json:"defaultOrgID,omitempty"`
 	ClearDefaultOrg   *bool   `json:"clearDefaultOrg,omitempty"`
 }
@@ -47524,8 +47453,6 @@ type UpdateVendorScoringConfigInput struct {
 	ScoringMode *enums.VendorScoringMode `json:"scoringMode,omitempty"`
 	// org-custom risk rating threshold overrides; system defaults from models.DefaultRiskThresholds are merged at read time via RiskThresholdsConfig.All()
 	RiskThresholds           *models.RiskThresholdsConfig `json:"riskThresholds,omitempty"`
-	OwnerID                  *string                      `json:"ownerID,omitempty"`
-	ClearOwner               *bool                        `json:"clearOwner,omitempty"`
 	AddVendorRiskScoreIDs    []string                     `json:"addVendorRiskScoreIDs,omitempty"`
 	RemoveVendorRiskScoreIDs []string                     `json:"removeVendorRiskScoreIDs,omitempty"`
 	ClearVendorRiskScores    *bool                        `json:"clearVendorRiskScores,omitempty"`
