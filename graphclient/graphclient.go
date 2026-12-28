@@ -283,9 +283,6 @@ type GraphClient interface {
 	UpdateGroupSetting(ctx context.Context, updateGroupSettingID string, input UpdateGroupSettingInput, interceptors ...clientv2.RequestInterceptor) (*UpdateGroupSetting, error)
 	CreateHush(ctx context.Context, input CreateHushInput, interceptors ...clientv2.RequestInterceptor) (*CreateHush, error)
 	DeleteHush(ctx context.Context, deleteHushID string, interceptors ...clientv2.RequestInterceptor) (*DeleteHush, error)
-	GetAllHushes(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*HushOrder, interceptors ...clientv2.RequestInterceptor) (*GetAllHushes, error)
-	GetHushByID(ctx context.Context, hushID string, interceptors ...clientv2.RequestInterceptor) (*GetHushByID, error)
-	GetHushes(ctx context.Context, first *int64, last *int64, after *string, before *string, where *HushWhereInput, orderBy []*HushOrder, interceptors ...clientv2.RequestInterceptor) (*GetHushes, error)
 	UpdateHush(ctx context.Context, updateHushID string, input UpdateHushInput, interceptors ...clientv2.RequestInterceptor) (*UpdateHush, error)
 	CreateBulkCSVIdentityHolder(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*CreateBulkCSVIdentityHolder, error)
 	CreateBulkIdentityHolder(ctx context.Context, input []*CreateIdentityHolderInput, interceptors ...clientv2.RequestInterceptor) (*CreateBulkIdentityHolder, error)
@@ -25932,36 +25929,14 @@ func (t *GetAllCustomDomains_CustomDomains_PageInfo) GetStartCursor() *string {
 }
 
 type GetAllCustomDomains_CustomDomains_Edges_Node_DNSVerification struct {
-	AcmeChallengePath           *string                     `json:"acmeChallengePath,omitempty" graphql:"acmeChallengePath"`
-	AcmeChallengeStatus         enums.SSLVerificationStatus `json:"acmeChallengeStatus" graphql:"acmeChallengeStatus"`
-	AcmeChallengeStatusReason   *string                     `json:"acmeChallengeStatusReason,omitempty" graphql:"acmeChallengeStatusReason"`
 	CloudflareHostnameID        string                      `json:"cloudflareHostnameID" graphql:"cloudflareHostnameID"`
 	DNSTxtRecord                string                      `json:"dnsTxtRecord" graphql:"dnsTxtRecord"`
 	DNSTxtValue                 string                      `json:"dnsTxtValue" graphql:"dnsTxtValue"`
 	DNSVerificationStatus       enums.DNSVerificationStatus `json:"dnsVerificationStatus" graphql:"dnsVerificationStatus"`
 	DNSVerificationStatusReason *string                     `json:"dnsVerificationStatusReason,omitempty" graphql:"dnsVerificationStatusReason"`
-	ExpectedAcmeChallengeValue  *string                     `json:"expectedAcmeChallengeValue,omitempty" graphql:"expectedAcmeChallengeValue"`
 	ID                          string                      `json:"id" graphql:"id"`
 }
 
-func (t *GetAllCustomDomains_CustomDomains_Edges_Node_DNSVerification) GetAcmeChallengePath() *string {
-	if t == nil {
-		t = &GetAllCustomDomains_CustomDomains_Edges_Node_DNSVerification{}
-	}
-	return t.AcmeChallengePath
-}
-func (t *GetAllCustomDomains_CustomDomains_Edges_Node_DNSVerification) GetAcmeChallengeStatus() *enums.SSLVerificationStatus {
-	if t == nil {
-		t = &GetAllCustomDomains_CustomDomains_Edges_Node_DNSVerification{}
-	}
-	return &t.AcmeChallengeStatus
-}
-func (t *GetAllCustomDomains_CustomDomains_Edges_Node_DNSVerification) GetAcmeChallengeStatusReason() *string {
-	if t == nil {
-		t = &GetAllCustomDomains_CustomDomains_Edges_Node_DNSVerification{}
-	}
-	return t.AcmeChallengeStatusReason
-}
 func (t *GetAllCustomDomains_CustomDomains_Edges_Node_DNSVerification) GetCloudflareHostnameID() string {
 	if t == nil {
 		t = &GetAllCustomDomains_CustomDomains_Edges_Node_DNSVerification{}
@@ -25991,12 +25966,6 @@ func (t *GetAllCustomDomains_CustomDomains_Edges_Node_DNSVerification) GetDNSVer
 		t = &GetAllCustomDomains_CustomDomains_Edges_Node_DNSVerification{}
 	}
 	return t.DNSVerificationStatusReason
-}
-func (t *GetAllCustomDomains_CustomDomains_Edges_Node_DNSVerification) GetExpectedAcmeChallengeValue() *string {
-	if t == nil {
-		t = &GetAllCustomDomains_CustomDomains_Edges_Node_DNSVerification{}
-	}
-	return t.ExpectedAcmeChallengeValue
 }
 func (t *GetAllCustomDomains_CustomDomains_Edges_Node_DNSVerification) GetID() string {
 	if t == nil {
@@ -26162,36 +26131,14 @@ func (t *GetAllCustomDomains_CustomDomains) GetTotalCount() int64 {
 }
 
 type GetCustomDomainByID_CustomDomain_DNSVerification struct {
-	AcmeChallengePath           *string                     `json:"acmeChallengePath,omitempty" graphql:"acmeChallengePath"`
-	AcmeChallengeStatus         enums.SSLVerificationStatus `json:"acmeChallengeStatus" graphql:"acmeChallengeStatus"`
-	AcmeChallengeStatusReason   *string                     `json:"acmeChallengeStatusReason,omitempty" graphql:"acmeChallengeStatusReason"`
 	CloudflareHostnameID        string                      `json:"cloudflareHostnameID" graphql:"cloudflareHostnameID"`
 	DNSTxtRecord                string                      `json:"dnsTxtRecord" graphql:"dnsTxtRecord"`
 	DNSTxtValue                 string                      `json:"dnsTxtValue" graphql:"dnsTxtValue"`
 	DNSVerificationStatus       enums.DNSVerificationStatus `json:"dnsVerificationStatus" graphql:"dnsVerificationStatus"`
 	DNSVerificationStatusReason *string                     `json:"dnsVerificationStatusReason,omitempty" graphql:"dnsVerificationStatusReason"`
-	ExpectedAcmeChallengeValue  *string                     `json:"expectedAcmeChallengeValue,omitempty" graphql:"expectedAcmeChallengeValue"`
 	ID                          string                      `json:"id" graphql:"id"`
 }
 
-func (t *GetCustomDomainByID_CustomDomain_DNSVerification) GetAcmeChallengePath() *string {
-	if t == nil {
-		t = &GetCustomDomainByID_CustomDomain_DNSVerification{}
-	}
-	return t.AcmeChallengePath
-}
-func (t *GetCustomDomainByID_CustomDomain_DNSVerification) GetAcmeChallengeStatus() *enums.SSLVerificationStatus {
-	if t == nil {
-		t = &GetCustomDomainByID_CustomDomain_DNSVerification{}
-	}
-	return &t.AcmeChallengeStatus
-}
-func (t *GetCustomDomainByID_CustomDomain_DNSVerification) GetAcmeChallengeStatusReason() *string {
-	if t == nil {
-		t = &GetCustomDomainByID_CustomDomain_DNSVerification{}
-	}
-	return t.AcmeChallengeStatusReason
-}
 func (t *GetCustomDomainByID_CustomDomain_DNSVerification) GetCloudflareHostnameID() string {
 	if t == nil {
 		t = &GetCustomDomainByID_CustomDomain_DNSVerification{}
@@ -26221,12 +26168,6 @@ func (t *GetCustomDomainByID_CustomDomain_DNSVerification) GetDNSVerificationSta
 		t = &GetCustomDomainByID_CustomDomain_DNSVerification{}
 	}
 	return t.DNSVerificationStatusReason
-}
-func (t *GetCustomDomainByID_CustomDomain_DNSVerification) GetExpectedAcmeChallengeValue() *string {
-	if t == nil {
-		t = &GetCustomDomainByID_CustomDomain_DNSVerification{}
-	}
-	return t.ExpectedAcmeChallengeValue
 }
 func (t *GetCustomDomainByID_CustomDomain_DNSVerification) GetID() string {
 	if t == nil {
@@ -26402,36 +26343,14 @@ func (t *GetCustomDomains_CustomDomains_PageInfo) GetStartCursor() *string {
 }
 
 type GetCustomDomains_CustomDomains_Edges_Node_DNSVerification struct {
-	AcmeChallengePath           *string                     `json:"acmeChallengePath,omitempty" graphql:"acmeChallengePath"`
-	AcmeChallengeStatus         enums.SSLVerificationStatus `json:"acmeChallengeStatus" graphql:"acmeChallengeStatus"`
-	AcmeChallengeStatusReason   *string                     `json:"acmeChallengeStatusReason,omitempty" graphql:"acmeChallengeStatusReason"`
 	CloudflareHostnameID        string                      `json:"cloudflareHostnameID" graphql:"cloudflareHostnameID"`
 	DNSTxtRecord                string                      `json:"dnsTxtRecord" graphql:"dnsTxtRecord"`
 	DNSTxtValue                 string                      `json:"dnsTxtValue" graphql:"dnsTxtValue"`
 	DNSVerificationStatus       enums.DNSVerificationStatus `json:"dnsVerificationStatus" graphql:"dnsVerificationStatus"`
 	DNSVerificationStatusReason *string                     `json:"dnsVerificationStatusReason,omitempty" graphql:"dnsVerificationStatusReason"`
-	ExpectedAcmeChallengeValue  *string                     `json:"expectedAcmeChallengeValue,omitempty" graphql:"expectedAcmeChallengeValue"`
 	ID                          string                      `json:"id" graphql:"id"`
 }
 
-func (t *GetCustomDomains_CustomDomains_Edges_Node_DNSVerification) GetAcmeChallengePath() *string {
-	if t == nil {
-		t = &GetCustomDomains_CustomDomains_Edges_Node_DNSVerification{}
-	}
-	return t.AcmeChallengePath
-}
-func (t *GetCustomDomains_CustomDomains_Edges_Node_DNSVerification) GetAcmeChallengeStatus() *enums.SSLVerificationStatus {
-	if t == nil {
-		t = &GetCustomDomains_CustomDomains_Edges_Node_DNSVerification{}
-	}
-	return &t.AcmeChallengeStatus
-}
-func (t *GetCustomDomains_CustomDomains_Edges_Node_DNSVerification) GetAcmeChallengeStatusReason() *string {
-	if t == nil {
-		t = &GetCustomDomains_CustomDomains_Edges_Node_DNSVerification{}
-	}
-	return t.AcmeChallengeStatusReason
-}
 func (t *GetCustomDomains_CustomDomains_Edges_Node_DNSVerification) GetCloudflareHostnameID() string {
 	if t == nil {
 		t = &GetCustomDomains_CustomDomains_Edges_Node_DNSVerification{}
@@ -26461,12 +26380,6 @@ func (t *GetCustomDomains_CustomDomains_Edges_Node_DNSVerification) GetDNSVerifi
 		t = &GetCustomDomains_CustomDomains_Edges_Node_DNSVerification{}
 	}
 	return t.DNSVerificationStatusReason
-}
-func (t *GetCustomDomains_CustomDomains_Edges_Node_DNSVerification) GetExpectedAcmeChallengeValue() *string {
-	if t == nil {
-		t = &GetCustomDomains_CustomDomains_Edges_Node_DNSVerification{}
-	}
-	return t.ExpectedAcmeChallengeValue
 }
 func (t *GetCustomDomains_CustomDomains_Edges_Node_DNSVerification) GetID() string {
 	if t == nil {
@@ -53505,110 +53418,15 @@ func (t *UpdateGroupSetting_UpdateGroupSetting) GetGroupSetting() *UpdateGroupSe
 	return &t.GroupSetting
 }
 
-type CreateHush_CreateHush_Hush struct {
-	CreatedAt   *time.Time     `json:"createdAt,omitempty" graphql:"createdAt"`
-	CreatedBy   *string        `json:"createdBy,omitempty" graphql:"createdBy"`
-	Description *string        `json:"description,omitempty" graphql:"description"`
-	ExpiresAt   *time.Time     `json:"expiresAt,omitempty" graphql:"expiresAt"`
-	ID          string         `json:"id" graphql:"id"`
-	Kind        *string        `json:"kind,omitempty" graphql:"kind"`
-	LastUsedAt  *time.Time     `json:"lastUsedAt,omitempty" graphql:"lastUsedAt"`
-	Metadata    map[string]any `json:"metadata,omitempty" graphql:"metadata"`
-	Name        string         `json:"name" graphql:"name"`
-	OwnerID     *string        `json:"ownerID,omitempty" graphql:"ownerID"`
-	SecretName  *string        `json:"secretName,omitempty" graphql:"secretName"`
-	UpdatedAt   *time.Time     `json:"updatedAt,omitempty" graphql:"updatedAt"`
-	UpdatedBy   *string        `json:"updatedBy,omitempty" graphql:"updatedBy"`
-}
-
-func (t *CreateHush_CreateHush_Hush) GetCreatedAt() *time.Time {
-	if t == nil {
-		t = &CreateHush_CreateHush_Hush{}
-	}
-	return t.CreatedAt
-}
-func (t *CreateHush_CreateHush_Hush) GetCreatedBy() *string {
-	if t == nil {
-		t = &CreateHush_CreateHush_Hush{}
-	}
-	return t.CreatedBy
-}
-func (t *CreateHush_CreateHush_Hush) GetDescription() *string {
-	if t == nil {
-		t = &CreateHush_CreateHush_Hush{}
-	}
-	return t.Description
-}
-func (t *CreateHush_CreateHush_Hush) GetExpiresAt() *time.Time {
-	if t == nil {
-		t = &CreateHush_CreateHush_Hush{}
-	}
-	return t.ExpiresAt
-}
-func (t *CreateHush_CreateHush_Hush) GetID() string {
-	if t == nil {
-		t = &CreateHush_CreateHush_Hush{}
-	}
-	return t.ID
-}
-func (t *CreateHush_CreateHush_Hush) GetKind() *string {
-	if t == nil {
-		t = &CreateHush_CreateHush_Hush{}
-	}
-	return t.Kind
-}
-func (t *CreateHush_CreateHush_Hush) GetLastUsedAt() *time.Time {
-	if t == nil {
-		t = &CreateHush_CreateHush_Hush{}
-	}
-	return t.LastUsedAt
-}
-func (t *CreateHush_CreateHush_Hush) GetMetadata() map[string]any {
-	if t == nil {
-		t = &CreateHush_CreateHush_Hush{}
-	}
-	return t.Metadata
-}
-func (t *CreateHush_CreateHush_Hush) GetName() string {
-	if t == nil {
-		t = &CreateHush_CreateHush_Hush{}
-	}
-	return t.Name
-}
-func (t *CreateHush_CreateHush_Hush) GetOwnerID() *string {
-	if t == nil {
-		t = &CreateHush_CreateHush_Hush{}
-	}
-	return t.OwnerID
-}
-func (t *CreateHush_CreateHush_Hush) GetSecretName() *string {
-	if t == nil {
-		t = &CreateHush_CreateHush_Hush{}
-	}
-	return t.SecretName
-}
-func (t *CreateHush_CreateHush_Hush) GetUpdatedAt() *time.Time {
-	if t == nil {
-		t = &CreateHush_CreateHush_Hush{}
-	}
-	return t.UpdatedAt
-}
-func (t *CreateHush_CreateHush_Hush) GetUpdatedBy() *string {
-	if t == nil {
-		t = &CreateHush_CreateHush_Hush{}
-	}
-	return t.UpdatedBy
-}
-
 type CreateHush_CreateHush struct {
-	Hush CreateHush_CreateHush_Hush `json:"hush" graphql:"hush"`
+	CreatedID string `json:"createdID" graphql:"createdID"`
 }
 
-func (t *CreateHush_CreateHush) GetHush() *CreateHush_CreateHush_Hush {
+func (t *CreateHush_CreateHush) GetCreatedID() string {
 	if t == nil {
 		t = &CreateHush_CreateHush{}
 	}
-	return &t.Hush
+	return t.CreatedID
 }
 
 type DeleteHush_DeleteHush struct {
@@ -53622,489 +53440,15 @@ func (t *DeleteHush_DeleteHush) GetDeletedID() string {
 	return t.DeletedID
 }
 
-type GetAllHushes_Hushes_PageInfo struct {
-	EndCursor       *string `json:"endCursor,omitempty" graphql:"endCursor"`
-	HasNextPage     bool    `json:"hasNextPage" graphql:"hasNextPage"`
-	HasPreviousPage bool    `json:"hasPreviousPage" graphql:"hasPreviousPage"`
-	StartCursor     *string `json:"startCursor,omitempty" graphql:"startCursor"`
-}
-
-func (t *GetAllHushes_Hushes_PageInfo) GetEndCursor() *string {
-	if t == nil {
-		t = &GetAllHushes_Hushes_PageInfo{}
-	}
-	return t.EndCursor
-}
-func (t *GetAllHushes_Hushes_PageInfo) GetHasNextPage() bool {
-	if t == nil {
-		t = &GetAllHushes_Hushes_PageInfo{}
-	}
-	return t.HasNextPage
-}
-func (t *GetAllHushes_Hushes_PageInfo) GetHasPreviousPage() bool {
-	if t == nil {
-		t = &GetAllHushes_Hushes_PageInfo{}
-	}
-	return t.HasPreviousPage
-}
-func (t *GetAllHushes_Hushes_PageInfo) GetStartCursor() *string {
-	if t == nil {
-		t = &GetAllHushes_Hushes_PageInfo{}
-	}
-	return t.StartCursor
-}
-
-type GetAllHushes_Hushes_Edges_Node struct {
-	CreatedAt   *time.Time `json:"createdAt,omitempty" graphql:"createdAt"`
-	CreatedBy   *string    `json:"createdBy,omitempty" graphql:"createdBy"`
-	Description *string    `json:"description,omitempty" graphql:"description"`
-	ID          string     `json:"id" graphql:"id"`
-	Kind        *string    `json:"kind,omitempty" graphql:"kind"`
-	Name        string     `json:"name" graphql:"name"`
-	OwnerID     *string    `json:"ownerID,omitempty" graphql:"ownerID"`
-	SecretName  *string    `json:"secretName,omitempty" graphql:"secretName"`
-	UpdatedAt   *time.Time `json:"updatedAt,omitempty" graphql:"updatedAt"`
-	UpdatedBy   *string    `json:"updatedBy,omitempty" graphql:"updatedBy"`
-}
-
-func (t *GetAllHushes_Hushes_Edges_Node) GetCreatedAt() *time.Time {
-	if t == nil {
-		t = &GetAllHushes_Hushes_Edges_Node{}
-	}
-	return t.CreatedAt
-}
-func (t *GetAllHushes_Hushes_Edges_Node) GetCreatedBy() *string {
-	if t == nil {
-		t = &GetAllHushes_Hushes_Edges_Node{}
-	}
-	return t.CreatedBy
-}
-func (t *GetAllHushes_Hushes_Edges_Node) GetDescription() *string {
-	if t == nil {
-		t = &GetAllHushes_Hushes_Edges_Node{}
-	}
-	return t.Description
-}
-func (t *GetAllHushes_Hushes_Edges_Node) GetID() string {
-	if t == nil {
-		t = &GetAllHushes_Hushes_Edges_Node{}
-	}
-	return t.ID
-}
-func (t *GetAllHushes_Hushes_Edges_Node) GetKind() *string {
-	if t == nil {
-		t = &GetAllHushes_Hushes_Edges_Node{}
-	}
-	return t.Kind
-}
-func (t *GetAllHushes_Hushes_Edges_Node) GetName() string {
-	if t == nil {
-		t = &GetAllHushes_Hushes_Edges_Node{}
-	}
-	return t.Name
-}
-func (t *GetAllHushes_Hushes_Edges_Node) GetOwnerID() *string {
-	if t == nil {
-		t = &GetAllHushes_Hushes_Edges_Node{}
-	}
-	return t.OwnerID
-}
-func (t *GetAllHushes_Hushes_Edges_Node) GetSecretName() *string {
-	if t == nil {
-		t = &GetAllHushes_Hushes_Edges_Node{}
-	}
-	return t.SecretName
-}
-func (t *GetAllHushes_Hushes_Edges_Node) GetUpdatedAt() *time.Time {
-	if t == nil {
-		t = &GetAllHushes_Hushes_Edges_Node{}
-	}
-	return t.UpdatedAt
-}
-func (t *GetAllHushes_Hushes_Edges_Node) GetUpdatedBy() *string {
-	if t == nil {
-		t = &GetAllHushes_Hushes_Edges_Node{}
-	}
-	return t.UpdatedBy
-}
-
-type GetAllHushes_Hushes_Edges struct {
-	Node *GetAllHushes_Hushes_Edges_Node `json:"node,omitempty" graphql:"node"`
-}
-
-func (t *GetAllHushes_Hushes_Edges) GetNode() *GetAllHushes_Hushes_Edges_Node {
-	if t == nil {
-		t = &GetAllHushes_Hushes_Edges{}
-	}
-	return t.Node
-}
-
-type GetAllHushes_Hushes struct {
-	Edges      []*GetAllHushes_Hushes_Edges `json:"edges,omitempty" graphql:"edges"`
-	PageInfo   GetAllHushes_Hushes_PageInfo `json:"pageInfo" graphql:"pageInfo"`
-	TotalCount int64                        `json:"totalCount" graphql:"totalCount"`
-}
-
-func (t *GetAllHushes_Hushes) GetEdges() []*GetAllHushes_Hushes_Edges {
-	if t == nil {
-		t = &GetAllHushes_Hushes{}
-	}
-	return t.Edges
-}
-func (t *GetAllHushes_Hushes) GetPageInfo() *GetAllHushes_Hushes_PageInfo {
-	if t == nil {
-		t = &GetAllHushes_Hushes{}
-	}
-	return &t.PageInfo
-}
-func (t *GetAllHushes_Hushes) GetTotalCount() int64 {
-	if t == nil {
-		t = &GetAllHushes_Hushes{}
-	}
-	return t.TotalCount
-}
-
-type GetHushByID_Hush struct {
-	CreatedAt   *time.Time     `json:"createdAt,omitempty" graphql:"createdAt"`
-	CreatedBy   *string        `json:"createdBy,omitempty" graphql:"createdBy"`
-	Description *string        `json:"description,omitempty" graphql:"description"`
-	ExpiresAt   *time.Time     `json:"expiresAt,omitempty" graphql:"expiresAt"`
-	ID          string         `json:"id" graphql:"id"`
-	Kind        *string        `json:"kind,omitempty" graphql:"kind"`
-	LastUsedAt  *time.Time     `json:"lastUsedAt,omitempty" graphql:"lastUsedAt"`
-	Metadata    map[string]any `json:"metadata,omitempty" graphql:"metadata"`
-	Name        string         `json:"name" graphql:"name"`
-	OwnerID     *string        `json:"ownerID,omitempty" graphql:"ownerID"`
-	SecretName  *string        `json:"secretName,omitempty" graphql:"secretName"`
-	UpdatedAt   *time.Time     `json:"updatedAt,omitempty" graphql:"updatedAt"`
-	UpdatedBy   *string        `json:"updatedBy,omitempty" graphql:"updatedBy"`
-}
-
-func (t *GetHushByID_Hush) GetCreatedAt() *time.Time {
-	if t == nil {
-		t = &GetHushByID_Hush{}
-	}
-	return t.CreatedAt
-}
-func (t *GetHushByID_Hush) GetCreatedBy() *string {
-	if t == nil {
-		t = &GetHushByID_Hush{}
-	}
-	return t.CreatedBy
-}
-func (t *GetHushByID_Hush) GetDescription() *string {
-	if t == nil {
-		t = &GetHushByID_Hush{}
-	}
-	return t.Description
-}
-func (t *GetHushByID_Hush) GetExpiresAt() *time.Time {
-	if t == nil {
-		t = &GetHushByID_Hush{}
-	}
-	return t.ExpiresAt
-}
-func (t *GetHushByID_Hush) GetID() string {
-	if t == nil {
-		t = &GetHushByID_Hush{}
-	}
-	return t.ID
-}
-func (t *GetHushByID_Hush) GetKind() *string {
-	if t == nil {
-		t = &GetHushByID_Hush{}
-	}
-	return t.Kind
-}
-func (t *GetHushByID_Hush) GetLastUsedAt() *time.Time {
-	if t == nil {
-		t = &GetHushByID_Hush{}
-	}
-	return t.LastUsedAt
-}
-func (t *GetHushByID_Hush) GetMetadata() map[string]any {
-	if t == nil {
-		t = &GetHushByID_Hush{}
-	}
-	return t.Metadata
-}
-func (t *GetHushByID_Hush) GetName() string {
-	if t == nil {
-		t = &GetHushByID_Hush{}
-	}
-	return t.Name
-}
-func (t *GetHushByID_Hush) GetOwnerID() *string {
-	if t == nil {
-		t = &GetHushByID_Hush{}
-	}
-	return t.OwnerID
-}
-func (t *GetHushByID_Hush) GetSecretName() *string {
-	if t == nil {
-		t = &GetHushByID_Hush{}
-	}
-	return t.SecretName
-}
-func (t *GetHushByID_Hush) GetUpdatedAt() *time.Time {
-	if t == nil {
-		t = &GetHushByID_Hush{}
-	}
-	return t.UpdatedAt
-}
-func (t *GetHushByID_Hush) GetUpdatedBy() *string {
-	if t == nil {
-		t = &GetHushByID_Hush{}
-	}
-	return t.UpdatedBy
-}
-
-type GetHushes_Hushes_PageInfo struct {
-	EndCursor       *string `json:"endCursor,omitempty" graphql:"endCursor"`
-	HasNextPage     bool    `json:"hasNextPage" graphql:"hasNextPage"`
-	HasPreviousPage bool    `json:"hasPreviousPage" graphql:"hasPreviousPage"`
-	StartCursor     *string `json:"startCursor,omitempty" graphql:"startCursor"`
-}
-
-func (t *GetHushes_Hushes_PageInfo) GetEndCursor() *string {
-	if t == nil {
-		t = &GetHushes_Hushes_PageInfo{}
-	}
-	return t.EndCursor
-}
-func (t *GetHushes_Hushes_PageInfo) GetHasNextPage() bool {
-	if t == nil {
-		t = &GetHushes_Hushes_PageInfo{}
-	}
-	return t.HasNextPage
-}
-func (t *GetHushes_Hushes_PageInfo) GetHasPreviousPage() bool {
-	if t == nil {
-		t = &GetHushes_Hushes_PageInfo{}
-	}
-	return t.HasPreviousPage
-}
-func (t *GetHushes_Hushes_PageInfo) GetStartCursor() *string {
-	if t == nil {
-		t = &GetHushes_Hushes_PageInfo{}
-	}
-	return t.StartCursor
-}
-
-type GetHushes_Hushes_Edges_Node struct {
-	CreatedAt   *time.Time `json:"createdAt,omitempty" graphql:"createdAt"`
-	CreatedBy   *string    `json:"createdBy,omitempty" graphql:"createdBy"`
-	Description *string    `json:"description,omitempty" graphql:"description"`
-	ID          string     `json:"id" graphql:"id"`
-	Kind        *string    `json:"kind,omitempty" graphql:"kind"`
-	Name        string     `json:"name" graphql:"name"`
-	OwnerID     *string    `json:"ownerID,omitempty" graphql:"ownerID"`
-	SecretName  *string    `json:"secretName,omitempty" graphql:"secretName"`
-	UpdatedAt   *time.Time `json:"updatedAt,omitempty" graphql:"updatedAt"`
-	UpdatedBy   *string    `json:"updatedBy,omitempty" graphql:"updatedBy"`
-}
-
-func (t *GetHushes_Hushes_Edges_Node) GetCreatedAt() *time.Time {
-	if t == nil {
-		t = &GetHushes_Hushes_Edges_Node{}
-	}
-	return t.CreatedAt
-}
-func (t *GetHushes_Hushes_Edges_Node) GetCreatedBy() *string {
-	if t == nil {
-		t = &GetHushes_Hushes_Edges_Node{}
-	}
-	return t.CreatedBy
-}
-func (t *GetHushes_Hushes_Edges_Node) GetDescription() *string {
-	if t == nil {
-		t = &GetHushes_Hushes_Edges_Node{}
-	}
-	return t.Description
-}
-func (t *GetHushes_Hushes_Edges_Node) GetID() string {
-	if t == nil {
-		t = &GetHushes_Hushes_Edges_Node{}
-	}
-	return t.ID
-}
-func (t *GetHushes_Hushes_Edges_Node) GetKind() *string {
-	if t == nil {
-		t = &GetHushes_Hushes_Edges_Node{}
-	}
-	return t.Kind
-}
-func (t *GetHushes_Hushes_Edges_Node) GetName() string {
-	if t == nil {
-		t = &GetHushes_Hushes_Edges_Node{}
-	}
-	return t.Name
-}
-func (t *GetHushes_Hushes_Edges_Node) GetOwnerID() *string {
-	if t == nil {
-		t = &GetHushes_Hushes_Edges_Node{}
-	}
-	return t.OwnerID
-}
-func (t *GetHushes_Hushes_Edges_Node) GetSecretName() *string {
-	if t == nil {
-		t = &GetHushes_Hushes_Edges_Node{}
-	}
-	return t.SecretName
-}
-func (t *GetHushes_Hushes_Edges_Node) GetUpdatedAt() *time.Time {
-	if t == nil {
-		t = &GetHushes_Hushes_Edges_Node{}
-	}
-	return t.UpdatedAt
-}
-func (t *GetHushes_Hushes_Edges_Node) GetUpdatedBy() *string {
-	if t == nil {
-		t = &GetHushes_Hushes_Edges_Node{}
-	}
-	return t.UpdatedBy
-}
-
-type GetHushes_Hushes_Edges struct {
-	Node *GetHushes_Hushes_Edges_Node `json:"node,omitempty" graphql:"node"`
-}
-
-func (t *GetHushes_Hushes_Edges) GetNode() *GetHushes_Hushes_Edges_Node {
-	if t == nil {
-		t = &GetHushes_Hushes_Edges{}
-	}
-	return t.Node
-}
-
-type GetHushes_Hushes struct {
-	Edges      []*GetHushes_Hushes_Edges `json:"edges,omitempty" graphql:"edges"`
-	PageInfo   GetHushes_Hushes_PageInfo `json:"pageInfo" graphql:"pageInfo"`
-	TotalCount int64                     `json:"totalCount" graphql:"totalCount"`
-}
-
-func (t *GetHushes_Hushes) GetEdges() []*GetHushes_Hushes_Edges {
-	if t == nil {
-		t = &GetHushes_Hushes{}
-	}
-	return t.Edges
-}
-func (t *GetHushes_Hushes) GetPageInfo() *GetHushes_Hushes_PageInfo {
-	if t == nil {
-		t = &GetHushes_Hushes{}
-	}
-	return &t.PageInfo
-}
-func (t *GetHushes_Hushes) GetTotalCount() int64 {
-	if t == nil {
-		t = &GetHushes_Hushes{}
-	}
-	return t.TotalCount
-}
-
-type UpdateHush_UpdateHush_Hush struct {
-	CreatedAt   *time.Time     `json:"createdAt,omitempty" graphql:"createdAt"`
-	CreatedBy   *string        `json:"createdBy,omitempty" graphql:"createdBy"`
-	Description *string        `json:"description,omitempty" graphql:"description"`
-	ExpiresAt   *time.Time     `json:"expiresAt,omitempty" graphql:"expiresAt"`
-	ID          string         `json:"id" graphql:"id"`
-	Kind        *string        `json:"kind,omitempty" graphql:"kind"`
-	LastUsedAt  *time.Time     `json:"lastUsedAt,omitempty" graphql:"lastUsedAt"`
-	Metadata    map[string]any `json:"metadata,omitempty" graphql:"metadata"`
-	Name        string         `json:"name" graphql:"name"`
-	OwnerID     *string        `json:"ownerID,omitempty" graphql:"ownerID"`
-	SecretName  *string        `json:"secretName,omitempty" graphql:"secretName"`
-	UpdatedAt   *time.Time     `json:"updatedAt,omitempty" graphql:"updatedAt"`
-	UpdatedBy   *string        `json:"updatedBy,omitempty" graphql:"updatedBy"`
-}
-
-func (t *UpdateHush_UpdateHush_Hush) GetCreatedAt() *time.Time {
-	if t == nil {
-		t = &UpdateHush_UpdateHush_Hush{}
-	}
-	return t.CreatedAt
-}
-func (t *UpdateHush_UpdateHush_Hush) GetCreatedBy() *string {
-	if t == nil {
-		t = &UpdateHush_UpdateHush_Hush{}
-	}
-	return t.CreatedBy
-}
-func (t *UpdateHush_UpdateHush_Hush) GetDescription() *string {
-	if t == nil {
-		t = &UpdateHush_UpdateHush_Hush{}
-	}
-	return t.Description
-}
-func (t *UpdateHush_UpdateHush_Hush) GetExpiresAt() *time.Time {
-	if t == nil {
-		t = &UpdateHush_UpdateHush_Hush{}
-	}
-	return t.ExpiresAt
-}
-func (t *UpdateHush_UpdateHush_Hush) GetID() string {
-	if t == nil {
-		t = &UpdateHush_UpdateHush_Hush{}
-	}
-	return t.ID
-}
-func (t *UpdateHush_UpdateHush_Hush) GetKind() *string {
-	if t == nil {
-		t = &UpdateHush_UpdateHush_Hush{}
-	}
-	return t.Kind
-}
-func (t *UpdateHush_UpdateHush_Hush) GetLastUsedAt() *time.Time {
-	if t == nil {
-		t = &UpdateHush_UpdateHush_Hush{}
-	}
-	return t.LastUsedAt
-}
-func (t *UpdateHush_UpdateHush_Hush) GetMetadata() map[string]any {
-	if t == nil {
-		t = &UpdateHush_UpdateHush_Hush{}
-	}
-	return t.Metadata
-}
-func (t *UpdateHush_UpdateHush_Hush) GetName() string {
-	if t == nil {
-		t = &UpdateHush_UpdateHush_Hush{}
-	}
-	return t.Name
-}
-func (t *UpdateHush_UpdateHush_Hush) GetOwnerID() *string {
-	if t == nil {
-		t = &UpdateHush_UpdateHush_Hush{}
-	}
-	return t.OwnerID
-}
-func (t *UpdateHush_UpdateHush_Hush) GetSecretName() *string {
-	if t == nil {
-		t = &UpdateHush_UpdateHush_Hush{}
-	}
-	return t.SecretName
-}
-func (t *UpdateHush_UpdateHush_Hush) GetUpdatedAt() *time.Time {
-	if t == nil {
-		t = &UpdateHush_UpdateHush_Hush{}
-	}
-	return t.UpdatedAt
-}
-func (t *UpdateHush_UpdateHush_Hush) GetUpdatedBy() *string {
-	if t == nil {
-		t = &UpdateHush_UpdateHush_Hush{}
-	}
-	return t.UpdatedBy
-}
-
 type UpdateHush_UpdateHush struct {
-	Hush UpdateHush_UpdateHush_Hush `json:"hush" graphql:"hush"`
+	UpdatedID string `json:"updatedID" graphql:"updatedID"`
 }
 
-func (t *UpdateHush_UpdateHush) GetHush() *UpdateHush_UpdateHush_Hush {
+func (t *UpdateHush_UpdateHush) GetUpdatedID() string {
 	if t == nil {
 		t = &UpdateHush_UpdateHush{}
 	}
-	return &t.Hush
+	return t.UpdatedID
 }
 
 type CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder_IdentityHolders struct {
@@ -54131,6 +53475,7 @@ type CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder_IdentityHolders str
 	InternalOwnerIdentityHolderID *string                  `json:"internalOwnerIdentityHolderID,omitempty" graphql:"internalOwnerIdentityHolderID"`
 	InternalOwnerUserID           *string                  `json:"internalOwnerUserID,omitempty" graphql:"internalOwnerUserID"`
 	IsActive                      bool                     `json:"isActive" graphql:"isActive"`
+	IsOpenlaneUser                *bool                    `json:"isOpenlaneUser,omitempty" graphql:"isOpenlaneUser"`
 	Location                      *string                  `json:"location,omitempty" graphql:"location"`
 	ManagedBy                     *string                  `json:"managedBy,omitempty" graphql:"managedBy"`
 	Metadata                      map[string]any           `json:"metadata,omitempty" graphql:"metadata"`
@@ -54289,6 +53634,12 @@ func (t *CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder_IdentityHolders
 	}
 	return t.IsActive
 }
+func (t *CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder_IdentityHolders) GetIsOpenlaneUser() *bool {
+	if t == nil {
+		t = &CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder_IdentityHolders{}
+	}
+	return t.IsOpenlaneUser
+}
 func (t *CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder_IdentityHolders) GetLocation() *string {
 	if t == nil {
 		t = &CreateBulkCSVIdentityHolder_CreateBulkCSVIdentityHolder_IdentityHolders{}
@@ -54433,6 +53784,7 @@ type CreateBulkIdentityHolder_CreateBulkIdentityHolder_IdentityHolders struct {
 	InternalOwnerIdentityHolderID *string                  `json:"internalOwnerIdentityHolderID,omitempty" graphql:"internalOwnerIdentityHolderID"`
 	InternalOwnerUserID           *string                  `json:"internalOwnerUserID,omitempty" graphql:"internalOwnerUserID"`
 	IsActive                      bool                     `json:"isActive" graphql:"isActive"`
+	IsOpenlaneUser                *bool                    `json:"isOpenlaneUser,omitempty" graphql:"isOpenlaneUser"`
 	Location                      *string                  `json:"location,omitempty" graphql:"location"`
 	ManagedBy                     *string                  `json:"managedBy,omitempty" graphql:"managedBy"`
 	Metadata                      map[string]any           `json:"metadata,omitempty" graphql:"metadata"`
@@ -54591,6 +53943,12 @@ func (t *CreateBulkIdentityHolder_CreateBulkIdentityHolder_IdentityHolders) GetI
 	}
 	return t.IsActive
 }
+func (t *CreateBulkIdentityHolder_CreateBulkIdentityHolder_IdentityHolders) GetIsOpenlaneUser() *bool {
+	if t == nil {
+		t = &CreateBulkIdentityHolder_CreateBulkIdentityHolder_IdentityHolders{}
+	}
+	return t.IsOpenlaneUser
+}
 func (t *CreateBulkIdentityHolder_CreateBulkIdentityHolder_IdentityHolders) GetLocation() *string {
 	if t == nil {
 		t = &CreateBulkIdentityHolder_CreateBulkIdentityHolder_IdentityHolders{}
@@ -54735,6 +54093,7 @@ type CreateIdentityHolder_CreateIdentityHolder_IdentityHolder struct {
 	InternalOwnerIdentityHolderID *string                  `json:"internalOwnerIdentityHolderID,omitempty" graphql:"internalOwnerIdentityHolderID"`
 	InternalOwnerUserID           *string                  `json:"internalOwnerUserID,omitempty" graphql:"internalOwnerUserID"`
 	IsActive                      bool                     `json:"isActive" graphql:"isActive"`
+	IsOpenlaneUser                *bool                    `json:"isOpenlaneUser,omitempty" graphql:"isOpenlaneUser"`
 	Location                      *string                  `json:"location,omitempty" graphql:"location"`
 	ManagedBy                     *string                  `json:"managedBy,omitempty" graphql:"managedBy"`
 	Metadata                      map[string]any           `json:"metadata,omitempty" graphql:"metadata"`
@@ -54892,6 +54251,12 @@ func (t *CreateIdentityHolder_CreateIdentityHolder_IdentityHolder) GetIsActive()
 		t = &CreateIdentityHolder_CreateIdentityHolder_IdentityHolder{}
 	}
 	return t.IsActive
+}
+func (t *CreateIdentityHolder_CreateIdentityHolder_IdentityHolder) GetIsOpenlaneUser() *bool {
+	if t == nil {
+		t = &CreateIdentityHolder_CreateIdentityHolder_IdentityHolder{}
+	}
+	return t.IsOpenlaneUser
 }
 func (t *CreateIdentityHolder_CreateIdentityHolder_IdentityHolder) GetLocation() *string {
 	if t == nil {
@@ -55218,6 +54583,7 @@ type GetAllIdentityHolders_IdentityHolders_Edges_Node struct {
 	InternalOwnerIdentityHolderID *string                                                            `json:"internalOwnerIdentityHolderID,omitempty" graphql:"internalOwnerIdentityHolderID"`
 	InternalOwnerUserID           *string                                                            `json:"internalOwnerUserID,omitempty" graphql:"internalOwnerUserID"`
 	IsActive                      bool                                                               `json:"isActive" graphql:"isActive"`
+	IsOpenlaneUser                *bool                                                              `json:"isOpenlaneUser,omitempty" graphql:"isOpenlaneUser"`
 	Location                      *string                                                            `json:"location,omitempty" graphql:"location"`
 	ManagedBy                     *string                                                            `json:"managedBy,omitempty" graphql:"managedBy"`
 	Metadata                      map[string]any                                                     `json:"metadata,omitempty" graphql:"metadata"`
@@ -55387,6 +54753,12 @@ func (t *GetAllIdentityHolders_IdentityHolders_Edges_Node) GetIsActive() bool {
 		t = &GetAllIdentityHolders_IdentityHolders_Edges_Node{}
 	}
 	return t.IsActive
+}
+func (t *GetAllIdentityHolders_IdentityHolders_Edges_Node) GetIsOpenlaneUser() *bool {
+	if t == nil {
+		t = &GetAllIdentityHolders_IdentityHolders_Edges_Node{}
+	}
+	return t.IsOpenlaneUser
 }
 func (t *GetAllIdentityHolders_IdentityHolders_Edges_Node) GetLocation() *string {
 	if t == nil {
@@ -55695,6 +55067,7 @@ type GetIdentityHolderByID_IdentityHolder struct {
 	InternalOwnerIdentityHolderID *string                                                `json:"internalOwnerIdentityHolderID,omitempty" graphql:"internalOwnerIdentityHolderID"`
 	InternalOwnerUserID           *string                                                `json:"internalOwnerUserID,omitempty" graphql:"internalOwnerUserID"`
 	IsActive                      bool                                                   `json:"isActive" graphql:"isActive"`
+	IsOpenlaneUser                *bool                                                  `json:"isOpenlaneUser,omitempty" graphql:"isOpenlaneUser"`
 	Location                      *string                                                `json:"location,omitempty" graphql:"location"`
 	ManagedBy                     *string                                                `json:"managedBy,omitempty" graphql:"managedBy"`
 	Metadata                      map[string]any                                         `json:"metadata,omitempty" graphql:"metadata"`
@@ -55864,6 +55237,12 @@ func (t *GetIdentityHolderByID_IdentityHolder) GetIsActive() bool {
 		t = &GetIdentityHolderByID_IdentityHolder{}
 	}
 	return t.IsActive
+}
+func (t *GetIdentityHolderByID_IdentityHolder) GetIsOpenlaneUser() *bool {
+	if t == nil {
+		t = &GetIdentityHolderByID_IdentityHolder{}
+	}
+	return t.IsOpenlaneUser
 }
 func (t *GetIdentityHolderByID_IdentityHolder) GetLocation() *string {
 	if t == nil {
@@ -56469,6 +55848,7 @@ type GetIdentityHolders_IdentityHolders_Edges_Node struct {
 	InternalOwnerIdentityHolderID *string                                                 `json:"internalOwnerIdentityHolderID,omitempty" graphql:"internalOwnerIdentityHolderID"`
 	InternalOwnerUserID           *string                                                 `json:"internalOwnerUserID,omitempty" graphql:"internalOwnerUserID"`
 	IsActive                      bool                                                    `json:"isActive" graphql:"isActive"`
+	IsOpenlaneUser                *bool                                                   `json:"isOpenlaneUser,omitempty" graphql:"isOpenlaneUser"`
 	Location                      *string                                                 `json:"location,omitempty" graphql:"location"`
 	ManagedBy                     *string                                                 `json:"managedBy,omitempty" graphql:"managedBy"`
 	Metadata                      map[string]any                                          `json:"metadata,omitempty" graphql:"metadata"`
@@ -56632,6 +56012,12 @@ func (t *GetIdentityHolders_IdentityHolders_Edges_Node) GetIsActive() bool {
 		t = &GetIdentityHolders_IdentityHolders_Edges_Node{}
 	}
 	return t.IsActive
+}
+func (t *GetIdentityHolders_IdentityHolders_Edges_Node) GetIsOpenlaneUser() *bool {
+	if t == nil {
+		t = &GetIdentityHolders_IdentityHolders_Edges_Node{}
+	}
+	return t.IsOpenlaneUser
 }
 func (t *GetIdentityHolders_IdentityHolders_Edges_Node) GetLocation() *string {
 	if t == nil {
@@ -56802,6 +56188,7 @@ type UpdateIdentityHolder_UpdateIdentityHolder_IdentityHolder struct {
 	InternalOwnerIdentityHolderID *string                  `json:"internalOwnerIdentityHolderID,omitempty" graphql:"internalOwnerIdentityHolderID"`
 	InternalOwnerUserID           *string                  `json:"internalOwnerUserID,omitempty" graphql:"internalOwnerUserID"`
 	IsActive                      bool                     `json:"isActive" graphql:"isActive"`
+	IsOpenlaneUser                *bool                    `json:"isOpenlaneUser,omitempty" graphql:"isOpenlaneUser"`
 	Location                      *string                  `json:"location,omitempty" graphql:"location"`
 	ManagedBy                     *string                  `json:"managedBy,omitempty" graphql:"managedBy"`
 	Metadata                      map[string]any           `json:"metadata,omitempty" graphql:"metadata"`
@@ -56959,6 +56346,12 @@ func (t *UpdateIdentityHolder_UpdateIdentityHolder_IdentityHolder) GetIsActive()
 		t = &UpdateIdentityHolder_UpdateIdentityHolder_IdentityHolder{}
 	}
 	return t.IsActive
+}
+func (t *UpdateIdentityHolder_UpdateIdentityHolder_IdentityHolder) GetIsOpenlaneUser() *bool {
+	if t == nil {
+		t = &UpdateIdentityHolder_UpdateIdentityHolder_IdentityHolder{}
+	}
+	return t.IsOpenlaneUser
 }
 func (t *UpdateIdentityHolder_UpdateIdentityHolder_IdentityHolder) GetLocation() *string {
 	if t == nil {
@@ -71043,6 +70436,7 @@ type GetOrganizationBrandingSettingByID_OrganizationBrandingSetting struct {
 	OrganizationID           *string                                                                      `json:"organizationID,omitempty" graphql:"organizationID"`
 	PrimaryColor             *string                                                                      `json:"primaryColor,omitempty" graphql:"primaryColor"`
 	RemoveAssessmentBranding *bool                                                                        `json:"removeAssessmentBranding,omitempty" graphql:"removeAssessmentBranding"`
+	RemoveShareLinkBranding  *bool                                                                        `json:"removeShareLinkBranding,omitempty" graphql:"removeShareLinkBranding"`
 	SecondaryColor           *string                                                                      `json:"secondaryColor,omitempty" graphql:"secondaryColor"`
 	Tags                     []string                                                                     `json:"tags,omitempty" graphql:"tags"`
 	TextColor                *string                                                                      `json:"textColor,omitempty" graphql:"textColor"`
@@ -71104,6 +70498,12 @@ func (t *GetOrganizationBrandingSettingByID_OrganizationBrandingSetting) GetRemo
 		t = &GetOrganizationBrandingSettingByID_OrganizationBrandingSetting{}
 	}
 	return t.RemoveAssessmentBranding
+}
+func (t *GetOrganizationBrandingSettingByID_OrganizationBrandingSetting) GetRemoveShareLinkBranding() *bool {
+	if t == nil {
+		t = &GetOrganizationBrandingSettingByID_OrganizationBrandingSetting{}
+	}
+	return t.RemoveShareLinkBranding
 }
 func (t *GetOrganizationBrandingSettingByID_OrganizationBrandingSetting) GetSecondaryColor() *string {
 	if t == nil {
@@ -71319,6 +70719,7 @@ type UpdateOrganizationBrandingSetting_UpdateOrganizationBrandingSetting_Organiz
 	OrganizationID           *string                                                                                                       `json:"organizationID,omitempty" graphql:"organizationID"`
 	PrimaryColor             *string                                                                                                       `json:"primaryColor,omitempty" graphql:"primaryColor"`
 	RemoveAssessmentBranding *bool                                                                                                         `json:"removeAssessmentBranding,omitempty" graphql:"removeAssessmentBranding"`
+	RemoveShareLinkBranding  *bool                                                                                                         `json:"removeShareLinkBranding,omitempty" graphql:"removeShareLinkBranding"`
 	SecondaryColor           *string                                                                                                       `json:"secondaryColor,omitempty" graphql:"secondaryColor"`
 	Tags                     []string                                                                                                      `json:"tags,omitempty" graphql:"tags"`
 	TextColor                *string                                                                                                       `json:"textColor,omitempty" graphql:"textColor"`
@@ -71380,6 +70781,12 @@ func (t *UpdateOrganizationBrandingSetting_UpdateOrganizationBrandingSetting_Org
 		t = &UpdateOrganizationBrandingSetting_UpdateOrganizationBrandingSetting_OrganizationBrandingSetting{}
 	}
 	return t.RemoveAssessmentBranding
+}
+func (t *UpdateOrganizationBrandingSetting_UpdateOrganizationBrandingSetting_OrganizationBrandingSetting) GetRemoveShareLinkBranding() *bool {
+	if t == nil {
+		t = &UpdateOrganizationBrandingSetting_UpdateOrganizationBrandingSetting_OrganizationBrandingSetting{}
+	}
+	return t.RemoveShareLinkBranding
 }
 func (t *UpdateOrganizationBrandingSetting_UpdateOrganizationBrandingSetting_OrganizationBrandingSetting) GetSecondaryColor() *string {
 	if t == nil {
@@ -98606,6 +98013,7 @@ type CreateShareLink_CreateShareLink_ShareLink struct {
 	ID              string                                          `json:"id" graphql:"id"`
 	LandingPage     *bool                                           `json:"landingPage,omitempty" graphql:"landingPage"`
 	MaxUses         *int64                                          `json:"maxUses,omitempty" graphql:"maxUses"`
+	Message         *string                                         `json:"message,omitempty" graphql:"message"`
 	Name            *string                                         `json:"name,omitempty" graphql:"name"`
 	OwnerID         *string                                         `json:"ownerID,omitempty" graphql:"ownerID"`
 	RecipientEmails []string                                        `json:"recipientEmails,omitempty" graphql:"recipientEmails"`
@@ -98658,6 +98066,12 @@ func (t *CreateShareLink_CreateShareLink_ShareLink) GetMaxUses() *int64 {
 		t = &CreateShareLink_CreateShareLink_ShareLink{}
 	}
 	return t.MaxUses
+}
+func (t *CreateShareLink_CreateShareLink_ShareLink) GetMessage() *string {
+	if t == nil {
+		t = &CreateShareLink_CreateShareLink_ShareLink{}
+	}
+	return t.Message
 }
 func (t *CreateShareLink_CreateShareLink_ShareLink) GetName() *string {
 	if t == nil {
@@ -98775,6 +98189,7 @@ type GetAllShareLinks_ShareLinks_Edges_Node struct {
 	ID              string     `json:"id" graphql:"id"`
 	LandingPage     *bool      `json:"landingPage,omitempty" graphql:"landingPage"`
 	MaxUses         *int64     `json:"maxUses,omitempty" graphql:"maxUses"`
+	Message         *string    `json:"message,omitempty" graphql:"message"`
 	Name            *string    `json:"name,omitempty" graphql:"name"`
 	OwnerID         *string    `json:"ownerID,omitempty" graphql:"ownerID"`
 	RecipientEmails []string   `json:"recipientEmails,omitempty" graphql:"recipientEmails"`
@@ -98821,6 +98236,12 @@ func (t *GetAllShareLinks_ShareLinks_Edges_Node) GetMaxUses() *int64 {
 		t = &GetAllShareLinks_ShareLinks_Edges_Node{}
 	}
 	return t.MaxUses
+}
+func (t *GetAllShareLinks_ShareLinks_Edges_Node) GetMessage() *string {
+	if t == nil {
+		t = &GetAllShareLinks_ShareLinks_Edges_Node{}
+	}
+	return t.Message
 }
 func (t *GetAllShareLinks_ShareLinks_Edges_Node) GetName() *string {
 	if t == nil {
@@ -99029,6 +98450,7 @@ type GetShareLinkByID_ShareLink struct {
 	ID                    string                                           `json:"id" graphql:"id"`
 	LandingPage           *bool                                            `json:"landingPage,omitempty" graphql:"landingPage"`
 	MaxUses               *int64                                           `json:"maxUses,omitempty" graphql:"maxUses"`
+	Message               *string                                          `json:"message,omitempty" graphql:"message"`
 	Name                  *string                                          `json:"name,omitempty" graphql:"name"`
 	OwnerID               *string                                          `json:"ownerID,omitempty" graphql:"ownerID"`
 	RecipientEmails       []string                                         `json:"recipientEmails,omitempty" graphql:"recipientEmails"`
@@ -99082,6 +98504,12 @@ func (t *GetShareLinkByID_ShareLink) GetMaxUses() *int64 {
 		t = &GetShareLinkByID_ShareLink{}
 	}
 	return t.MaxUses
+}
+func (t *GetShareLinkByID_ShareLink) GetMessage() *string {
+	if t == nil {
+		t = &GetShareLinkByID_ShareLink{}
+	}
+	return t.Message
 }
 func (t *GetShareLinkByID_ShareLink) GetName() *string {
 	if t == nil {
@@ -99183,6 +98611,7 @@ type GetShareLinks_ShareLinks_Edges_Node struct {
 	ID              string     `json:"id" graphql:"id"`
 	LandingPage     *bool      `json:"landingPage,omitempty" graphql:"landingPage"`
 	MaxUses         *int64     `json:"maxUses,omitempty" graphql:"maxUses"`
+	Message         *string    `json:"message,omitempty" graphql:"message"`
 	Name            *string    `json:"name,omitempty" graphql:"name"`
 	OwnerID         *string    `json:"ownerID,omitempty" graphql:"ownerID"`
 	RecipientEmails []string   `json:"recipientEmails,omitempty" graphql:"recipientEmails"`
@@ -99229,6 +98658,12 @@ func (t *GetShareLinks_ShareLinks_Edges_Node) GetMaxUses() *int64 {
 		t = &GetShareLinks_ShareLinks_Edges_Node{}
 	}
 	return t.MaxUses
+}
+func (t *GetShareLinks_ShareLinks_Edges_Node) GetMessage() *string {
+	if t == nil {
+		t = &GetShareLinks_ShareLinks_Edges_Node{}
+	}
+	return t.Message
 }
 func (t *GetShareLinks_ShareLinks_Edges_Node) GetName() *string {
 	if t == nil {
@@ -99328,6 +98763,7 @@ type UpdateShareLink_UpdateShareLink_ShareLink struct {
 	ID              string     `json:"id" graphql:"id"`
 	LandingPage     *bool      `json:"landingPage,omitempty" graphql:"landingPage"`
 	MaxUses         *int64     `json:"maxUses,omitempty" graphql:"maxUses"`
+	Message         *string    `json:"message,omitempty" graphql:"message"`
 	Name            *string    `json:"name,omitempty" graphql:"name"`
 	OwnerID         *string    `json:"ownerID,omitempty" graphql:"ownerID"`
 	RecipientEmails []string   `json:"recipientEmails,omitempty" graphql:"recipientEmails"`
@@ -99373,6 +98809,12 @@ func (t *UpdateShareLink_UpdateShareLink_ShareLink) GetMaxUses() *int64 {
 		t = &UpdateShareLink_UpdateShareLink_ShareLink{}
 	}
 	return t.MaxUses
+}
+func (t *UpdateShareLink_UpdateShareLink_ShareLink) GetMessage() *string {
+	if t == nil {
+		t = &UpdateShareLink_UpdateShareLink_ShareLink{}
+	}
+	return t.Message
 }
 func (t *UpdateShareLink_UpdateShareLink_ShareLink) GetName() *string {
 	if t == nil {
@@ -113864,36 +113306,14 @@ func (t *GetTrustCenterByID_TrustCenter_CustomDomain) GetDNSVerificationID() *st
 }
 
 type GetTrustCenterByID_TrustCenter_PreviewDomain_DNSVerification struct {
-	AcmeChallengePath           *string                     `json:"acmeChallengePath,omitempty" graphql:"acmeChallengePath"`
-	AcmeChallengeStatus         enums.SSLVerificationStatus `json:"acmeChallengeStatus" graphql:"acmeChallengeStatus"`
-	AcmeChallengeStatusReason   *string                     `json:"acmeChallengeStatusReason,omitempty" graphql:"acmeChallengeStatusReason"`
 	CloudflareHostnameID        string                      `json:"cloudflareHostnameID" graphql:"cloudflareHostnameID"`
 	DNSTxtRecord                string                      `json:"dnsTxtRecord" graphql:"dnsTxtRecord"`
 	DNSTxtValue                 string                      `json:"dnsTxtValue" graphql:"dnsTxtValue"`
 	DNSVerificationStatus       enums.DNSVerificationStatus `json:"dnsVerificationStatus" graphql:"dnsVerificationStatus"`
 	DNSVerificationStatusReason *string                     `json:"dnsVerificationStatusReason,omitempty" graphql:"dnsVerificationStatusReason"`
-	ExpectedAcmeChallengeValue  *string                     `json:"expectedAcmeChallengeValue,omitempty" graphql:"expectedAcmeChallengeValue"`
 	ID                          string                      `json:"id" graphql:"id"`
 }
 
-func (t *GetTrustCenterByID_TrustCenter_PreviewDomain_DNSVerification) GetAcmeChallengePath() *string {
-	if t == nil {
-		t = &GetTrustCenterByID_TrustCenter_PreviewDomain_DNSVerification{}
-	}
-	return t.AcmeChallengePath
-}
-func (t *GetTrustCenterByID_TrustCenter_PreviewDomain_DNSVerification) GetAcmeChallengeStatus() *enums.SSLVerificationStatus {
-	if t == nil {
-		t = &GetTrustCenterByID_TrustCenter_PreviewDomain_DNSVerification{}
-	}
-	return &t.AcmeChallengeStatus
-}
-func (t *GetTrustCenterByID_TrustCenter_PreviewDomain_DNSVerification) GetAcmeChallengeStatusReason() *string {
-	if t == nil {
-		t = &GetTrustCenterByID_TrustCenter_PreviewDomain_DNSVerification{}
-	}
-	return t.AcmeChallengeStatusReason
-}
 func (t *GetTrustCenterByID_TrustCenter_PreviewDomain_DNSVerification) GetCloudflareHostnameID() string {
 	if t == nil {
 		t = &GetTrustCenterByID_TrustCenter_PreviewDomain_DNSVerification{}
@@ -113923,12 +113343,6 @@ func (t *GetTrustCenterByID_TrustCenter_PreviewDomain_DNSVerification) GetDNSVer
 		t = &GetTrustCenterByID_TrustCenter_PreviewDomain_DNSVerification{}
 	}
 	return t.DNSVerificationStatusReason
-}
-func (t *GetTrustCenterByID_TrustCenter_PreviewDomain_DNSVerification) GetExpectedAcmeChallengeValue() *string {
-	if t == nil {
-		t = &GetTrustCenterByID_TrustCenter_PreviewDomain_DNSVerification{}
-	}
-	return t.ExpectedAcmeChallengeValue
 }
 func (t *GetTrustCenterByID_TrustCenter_PreviewDomain_DNSVerification) GetID() string {
 	if t == nil {
@@ -116774,6 +116188,8 @@ func (t *GetTrustCenterDocByID_TrustCenterDoc_OriginalFile) GetProvidedFileName(
 }
 
 type GetTrustCenterDocByID_TrustCenterDoc struct {
+	AgreementRequired      bool                                               `json:"agreementRequired" graphql:"agreementRequired"`
+	ApprovalMethod         enums.AccessGrantApprovalMethod                    `json:"approvalMethod" graphql:"approvalMethod"`
 	CreatedAt              *time.Time                                         `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy              *string                                            `json:"createdBy,omitempty" graphql:"createdBy"`
 	File                   *GetTrustCenterDocByID_TrustCenterDoc_File         `json:"file,omitempty" graphql:"file"`
@@ -116795,6 +116211,18 @@ type GetTrustCenterDocByID_TrustCenterDoc struct {
 	WatermarkingEnabled    *bool                                              `json:"watermarkingEnabled,omitempty" graphql:"watermarkingEnabled"`
 }
 
+func (t *GetTrustCenterDocByID_TrustCenterDoc) GetAgreementRequired() bool {
+	if t == nil {
+		t = &GetTrustCenterDocByID_TrustCenterDoc{}
+	}
+	return t.AgreementRequired
+}
+func (t *GetTrustCenterDocByID_TrustCenterDoc) GetApprovalMethod() *enums.AccessGrantApprovalMethod {
+	if t == nil {
+		t = &GetTrustCenterDocByID_TrustCenterDoc{}
+	}
+	return &t.ApprovalMethod
+}
 func (t *GetTrustCenterDocByID_TrustCenterDoc) GetCreatedAt() *time.Time {
 	if t == nil {
 		t = &GetTrustCenterDocByID_TrustCenterDoc{}
@@ -119667,6 +119095,7 @@ func (t *UpdateTrustCenterNda_UpdateTrustCenterNda) GetTemplate() *UpdateTrustCe
 }
 
 type CreateBulkCSVTrustCenterNDARequest_CreateBulkCSVTrustCenterNDARequest_TrustCenterNDARequests struct {
+	AccessGrantID    *string                                 `json:"accessGrantID,omitempty" graphql:"accessGrantID"`
 	AccessLevel      *enums.TrustCenterNDARequestAccessLevel `json:"accessLevel,omitempty" graphql:"accessLevel"`
 	ApprovedAt       *models.DateTime                        `json:"approvedAt,omitempty" graphql:"approvedAt"`
 	ApprovedByUserID *string                                 `json:"approvedByUserID,omitempty" graphql:"approvedByUserID"`
@@ -119689,6 +119118,12 @@ type CreateBulkCSVTrustCenterNDARequest_CreateBulkCSVTrustCenterNDARequest_Trust
 	UpdatedBy        *string                                 `json:"updatedBy,omitempty" graphql:"updatedBy"`
 }
 
+func (t *CreateBulkCSVTrustCenterNDARequest_CreateBulkCSVTrustCenterNDARequest_TrustCenterNDARequests) GetAccessGrantID() *string {
+	if t == nil {
+		t = &CreateBulkCSVTrustCenterNDARequest_CreateBulkCSVTrustCenterNDARequest_TrustCenterNDARequests{}
+	}
+	return t.AccessGrantID
+}
 func (t *CreateBulkCSVTrustCenterNDARequest_CreateBulkCSVTrustCenterNDARequest_TrustCenterNDARequests) GetAccessLevel() *enums.TrustCenterNDARequestAccessLevel {
 	if t == nil {
 		t = &CreateBulkCSVTrustCenterNDARequest_CreateBulkCSVTrustCenterNDARequest_TrustCenterNDARequests{}
@@ -119822,6 +119257,7 @@ func (t *CreateBulkCSVTrustCenterNDARequest_CreateBulkCSVTrustCenterNDARequest) 
 }
 
 type CreateBulkTrustCenterNDARequest_CreateBulkTrustCenterNDARequest_TrustCenterNDARequests struct {
+	AccessGrantID    *string                                 `json:"accessGrantID,omitempty" graphql:"accessGrantID"`
 	AccessLevel      *enums.TrustCenterNDARequestAccessLevel `json:"accessLevel,omitempty" graphql:"accessLevel"`
 	ApprovedAt       *models.DateTime                        `json:"approvedAt,omitempty" graphql:"approvedAt"`
 	ApprovedByUserID *string                                 `json:"approvedByUserID,omitempty" graphql:"approvedByUserID"`
@@ -119844,6 +119280,12 @@ type CreateBulkTrustCenterNDARequest_CreateBulkTrustCenterNDARequest_TrustCenter
 	UpdatedBy        *string                                 `json:"updatedBy,omitempty" graphql:"updatedBy"`
 }
 
+func (t *CreateBulkTrustCenterNDARequest_CreateBulkTrustCenterNDARequest_TrustCenterNDARequests) GetAccessGrantID() *string {
+	if t == nil {
+		t = &CreateBulkTrustCenterNDARequest_CreateBulkTrustCenterNDARequest_TrustCenterNDARequests{}
+	}
+	return t.AccessGrantID
+}
 func (t *CreateBulkTrustCenterNDARequest_CreateBulkTrustCenterNDARequest_TrustCenterNDARequests) GetAccessLevel() *enums.TrustCenterNDARequestAccessLevel {
 	if t == nil {
 		t = &CreateBulkTrustCenterNDARequest_CreateBulkTrustCenterNDARequest_TrustCenterNDARequests{}
@@ -119977,6 +119419,7 @@ func (t *CreateBulkTrustCenterNDARequest_CreateBulkTrustCenterNDARequest) GetTru
 }
 
 type CreateTrustCenterNDARequest_CreateTrustCenterNDARequest_TrustCenterNDARequest struct {
+	AccessGrantID    *string                                 `json:"accessGrantID,omitempty" graphql:"accessGrantID"`
 	AccessLevel      *enums.TrustCenterNDARequestAccessLevel `json:"accessLevel,omitempty" graphql:"accessLevel"`
 	ApprovedAt       *models.DateTime                        `json:"approvedAt,omitempty" graphql:"approvedAt"`
 	ApprovedByUserID *string                                 `json:"approvedByUserID,omitempty" graphql:"approvedByUserID"`
@@ -119999,6 +119442,12 @@ type CreateTrustCenterNDARequest_CreateTrustCenterNDARequest_TrustCenterNDAReque
 	UpdatedBy        *string                                 `json:"updatedBy,omitempty" graphql:"updatedBy"`
 }
 
+func (t *CreateTrustCenterNDARequest_CreateTrustCenterNDARequest_TrustCenterNDARequest) GetAccessGrantID() *string {
+	if t == nil {
+		t = &CreateTrustCenterNDARequest_CreateTrustCenterNDARequest_TrustCenterNDARequest{}
+	}
+	return t.AccessGrantID
+}
 func (t *CreateTrustCenterNDARequest_CreateTrustCenterNDARequest_TrustCenterNDARequest) GetAccessLevel() *enums.TrustCenterNDARequestAccessLevel {
 	if t == nil {
 		t = &CreateTrustCenterNDARequest_CreateTrustCenterNDARequest_TrustCenterNDARequest{}
@@ -120175,6 +119624,7 @@ func (t *GetAllTrustCenterNDARequests_TrustCenterNdaRequests_PageInfo) GetStartC
 }
 
 type GetAllTrustCenterNDARequests_TrustCenterNdaRequests_Edges_Node struct {
+	AccessGrantID    *string                                 `json:"accessGrantID,omitempty" graphql:"accessGrantID"`
 	AccessLevel      *enums.TrustCenterNDARequestAccessLevel `json:"accessLevel,omitempty" graphql:"accessLevel"`
 	ApprovedAt       *models.DateTime                        `json:"approvedAt,omitempty" graphql:"approvedAt"`
 	ApprovedByUserID *string                                 `json:"approvedByUserID,omitempty" graphql:"approvedByUserID"`
@@ -120197,6 +119647,12 @@ type GetAllTrustCenterNDARequests_TrustCenterNdaRequests_Edges_Node struct {
 	UpdatedBy        *string                                 `json:"updatedBy,omitempty" graphql:"updatedBy"`
 }
 
+func (t *GetAllTrustCenterNDARequests_TrustCenterNdaRequests_Edges_Node) GetAccessGrantID() *string {
+	if t == nil {
+		t = &GetAllTrustCenterNDARequests_TrustCenterNdaRequests_Edges_Node{}
+	}
+	return t.AccessGrantID
+}
 func (t *GetAllTrustCenterNDARequests_TrustCenterNdaRequests_Edges_Node) GetAccessLevel() *enums.TrustCenterNDARequestAccessLevel {
 	if t == nil {
 		t = &GetAllTrustCenterNDARequests_TrustCenterNdaRequests_Edges_Node{}
@@ -120355,6 +119811,7 @@ func (t *GetAllTrustCenterNDARequests_TrustCenterNdaRequests) GetTotalCount() in
 }
 
 type GetTrustCenterNDARequestByID_TrustCenterNDARequest struct {
+	AccessGrantID    *string                                 `json:"accessGrantID,omitempty" graphql:"accessGrantID"`
 	AccessLevel      *enums.TrustCenterNDARequestAccessLevel `json:"accessLevel,omitempty" graphql:"accessLevel"`
 	ApprovedAt       *models.DateTime                        `json:"approvedAt,omitempty" graphql:"approvedAt"`
 	ApprovedByUserID *string                                 `json:"approvedByUserID,omitempty" graphql:"approvedByUserID"`
@@ -120377,6 +119834,12 @@ type GetTrustCenterNDARequestByID_TrustCenterNDARequest struct {
 	UpdatedBy        *string                                 `json:"updatedBy,omitempty" graphql:"updatedBy"`
 }
 
+func (t *GetTrustCenterNDARequestByID_TrustCenterNDARequest) GetAccessGrantID() *string {
+	if t == nil {
+		t = &GetTrustCenterNDARequestByID_TrustCenterNDARequest{}
+	}
+	return t.AccessGrantID
+}
 func (t *GetTrustCenterNDARequestByID_TrustCenterNDARequest) GetAccessLevel() *enums.TrustCenterNDARequestAccessLevel {
 	if t == nil {
 		t = &GetTrustCenterNDARequestByID_TrustCenterNDARequest{}
@@ -120531,6 +119994,7 @@ func (t *GetTrustCenterNDARequests_TrustCenterNdaRequests_PageInfo) GetStartCurs
 }
 
 type GetTrustCenterNDARequests_TrustCenterNdaRequests_Edges_Node struct {
+	AccessGrantID    *string                                 `json:"accessGrantID,omitempty" graphql:"accessGrantID"`
 	AccessLevel      *enums.TrustCenterNDARequestAccessLevel `json:"accessLevel,omitempty" graphql:"accessLevel"`
 	ApprovedAt       *models.DateTime                        `json:"approvedAt,omitempty" graphql:"approvedAt"`
 	ApprovedByUserID *string                                 `json:"approvedByUserID,omitempty" graphql:"approvedByUserID"`
@@ -120553,6 +120017,12 @@ type GetTrustCenterNDARequests_TrustCenterNdaRequests_Edges_Node struct {
 	UpdatedBy        *string                                 `json:"updatedBy,omitempty" graphql:"updatedBy"`
 }
 
+func (t *GetTrustCenterNDARequests_TrustCenterNdaRequests_Edges_Node) GetAccessGrantID() *string {
+	if t == nil {
+		t = &GetTrustCenterNDARequests_TrustCenterNdaRequests_Edges_Node{}
+	}
+	return t.AccessGrantID
+}
 func (t *GetTrustCenterNDARequests_TrustCenterNdaRequests_Edges_Node) GetAccessLevel() *enums.TrustCenterNDARequestAccessLevel {
 	if t == nil {
 		t = &GetTrustCenterNDARequests_TrustCenterNdaRequests_Edges_Node{}
@@ -120711,6 +120181,7 @@ func (t *GetTrustCenterNDARequests_TrustCenterNdaRequests) GetTotalCount() int64
 }
 
 type UpdateTrustCenterNDARequest_UpdateTrustCenterNDARequest_TrustCenterNDARequest struct {
+	AccessGrantID    *string                                 `json:"accessGrantID,omitempty" graphql:"accessGrantID"`
 	AccessLevel      *enums.TrustCenterNDARequestAccessLevel `json:"accessLevel,omitempty" graphql:"accessLevel"`
 	ApprovedAt       *models.DateTime                        `json:"approvedAt,omitempty" graphql:"approvedAt"`
 	ApprovedByUserID *string                                 `json:"approvedByUserID,omitempty" graphql:"approvedByUserID"`
@@ -120733,6 +120204,12 @@ type UpdateTrustCenterNDARequest_UpdateTrustCenterNDARequest_TrustCenterNDAReque
 	UpdatedBy        *string                                 `json:"updatedBy,omitempty" graphql:"updatedBy"`
 }
 
+func (t *UpdateTrustCenterNDARequest_UpdateTrustCenterNDARequest_TrustCenterNDARequest) GetAccessGrantID() *string {
+	if t == nil {
+		t = &UpdateTrustCenterNDARequest_UpdateTrustCenterNDARequest_TrustCenterNDARequest{}
+	}
+	return t.AccessGrantID
+}
 func (t *UpdateTrustCenterNDARequest_UpdateTrustCenterNDARequest_TrustCenterNDARequest) GetAccessLevel() *enums.TrustCenterNDARequestAccessLevel {
 	if t == nil {
 		t = &UpdateTrustCenterNDARequest_UpdateTrustCenterNDARequest_TrustCenterNDARequest{}
@@ -121463,6 +120940,8 @@ func (t *GetAllTrustCenterSettings_TrustCenterSettings) GetTotalCount() int64 {
 
 type GetTrustCenterSettingByID_TrustCenterSetting struct {
 	AccentColor                           *string                       `json:"accentColor,omitempty" graphql:"accentColor"`
+	AccessApprovalRules                   *string                       `json:"accessApprovalRules,omitempty" graphql:"accessApprovalRules"`
+	AccessApproverGroupID                 *string                       `json:"accessApproverGroupID,omitempty" graphql:"accessApproverGroupID"`
 	AllowSubscribers                      *bool                         `json:"allowSubscribers,omitempty" graphql:"allowSubscribers"`
 	AutoApprovalRules                     *string                       `json:"autoApprovalRules,omitempty" graphql:"autoApprovalRules"`
 	BackgroundColor                       *string                       `json:"backgroundColor,omitempty" graphql:"backgroundColor"`
@@ -121506,6 +120985,18 @@ func (t *GetTrustCenterSettingByID_TrustCenterSetting) GetAccentColor() *string 
 		t = &GetTrustCenterSettingByID_TrustCenterSetting{}
 	}
 	return t.AccentColor
+}
+func (t *GetTrustCenterSettingByID_TrustCenterSetting) GetAccessApprovalRules() *string {
+	if t == nil {
+		t = &GetTrustCenterSettingByID_TrustCenterSetting{}
+	}
+	return t.AccessApprovalRules
+}
+func (t *GetTrustCenterSettingByID_TrustCenterSetting) GetAccessApproverGroupID() *string {
+	if t == nil {
+		t = &GetTrustCenterSettingByID_TrustCenterSetting{}
+	}
+	return t.AccessApproverGroupID
 }
 func (t *GetTrustCenterSettingByID_TrustCenterSetting) GetAllowSubscribers() *bool {
 	if t == nil {
@@ -141161,39 +140652,6 @@ func (t *DeleteHush) GetDeleteHush() *DeleteHush_DeleteHush {
 	return &t.DeleteHush
 }
 
-type GetAllHushes struct {
-	Hushes GetAllHushes_Hushes `json:"hushes" graphql:"hushes"`
-}
-
-func (t *GetAllHushes) GetHushes() *GetAllHushes_Hushes {
-	if t == nil {
-		t = &GetAllHushes{}
-	}
-	return &t.Hushes
-}
-
-type GetHushByID struct {
-	Hush GetHushByID_Hush `json:"hush" graphql:"hush"`
-}
-
-func (t *GetHushByID) GetHush() *GetHushByID_Hush {
-	if t == nil {
-		t = &GetHushByID{}
-	}
-	return &t.Hush
-}
-
-type GetHushes struct {
-	Hushes GetHushes_Hushes `json:"hushes" graphql:"hushes"`
-}
-
-func (t *GetHushes) GetHushes() *GetHushes_Hushes {
-	if t == nil {
-		t = &GetHushes{}
-	}
-	return &t.Hushes
-}
-
 type UpdateHush struct {
 	UpdateHush UpdateHush_UpdateHush `json:"updateHush" graphql:"updateHush"`
 }
@@ -152499,10 +151957,6 @@ const GetAllCustomDomainsDocument = `query GetAllCustomDomains ($first: Int, $la
 					dnsTxtValue
 					dnsVerificationStatus
 					dnsVerificationStatusReason
-					acmeChallengePath
-					expectedAcmeChallengeValue
-					acmeChallengeStatus
-					acmeChallengeStatusReason
 					cloudflareHostnameID
 				}
 				domainType
@@ -152556,10 +152010,6 @@ const GetCustomDomainByIDDocument = `query GetCustomDomainByID ($customDomainId:
 			dnsTxtValue
 			dnsVerificationStatus
 			dnsVerificationStatusReason
-			acmeChallengePath
-			expectedAcmeChallengeValue
-			acmeChallengeStatus
-			acmeChallengeStatusReason
 			cloudflareHostnameID
 		}
 		domainType
@@ -152618,10 +152068,6 @@ const GetCustomDomainsDocument = `query GetCustomDomains ($first: Int, $last: In
 					dnsTxtValue
 					dnsVerificationStatus
 					dnsVerificationStatusReason
-					acmeChallengePath
-					expectedAcmeChallengeValue
-					acmeChallengeStatus
-					acmeChallengeStatusReason
 					cloudflareHostnameID
 				}
 				domainType
@@ -160316,21 +159762,7 @@ func (c *Client) UpdateGroupSetting(ctx context.Context, updateGroupSettingID st
 
 const CreateHushDocument = `mutation CreateHush ($input: CreateHushInput!) {
 	createHush(input: $input) {
-		hush {
-			createdAt
-			createdBy
-			description
-			expiresAt
-			id
-			kind
-			metadata
-			lastUsedAt
-			name
-			ownerID
-			secretName
-			updatedAt
-			updatedBy
-		}
+		createdID
 	}
 }
 `
@@ -160376,156 +159808,9 @@ func (c *Client) DeleteHush(ctx context.Context, deleteHushID string, intercepto
 	return &res, nil
 }
 
-const GetAllHushesDocument = `query GetAllHushes ($first: Int, $last: Int, $after: Cursor, $before: Cursor, $orderBy: [HushOrder!]) {
-	hushes(first: $first, last: $last, after: $after, before: $before, orderBy: $orderBy) {
-		totalCount
-		pageInfo {
-			startCursor
-			endCursor
-			hasPreviousPage
-			hasNextPage
-		}
-		edges {
-			node {
-				createdAt
-				createdBy
-				description
-				id
-				kind
-				name
-				ownerID
-				secretName
-				updatedAt
-				updatedBy
-			}
-		}
-	}
-}
-`
-
-func (c *Client) GetAllHushes(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*HushOrder, interceptors ...clientv2.RequestInterceptor) (*GetAllHushes, error) {
-	vars := map[string]any{
-		"first":   first,
-		"last":    last,
-		"after":   after,
-		"before":  before,
-		"orderBy": orderBy,
-	}
-
-	var res GetAllHushes
-	if err := c.Client.Post(ctx, "GetAllHushes", GetAllHushesDocument, &res, vars, interceptors...); err != nil {
-		if c.Client.ParseDataWhenErrors {
-			return &res, err
-		}
-
-		return nil, err
-	}
-
-	return &res, nil
-}
-
-const GetHushByIDDocument = `query GetHushByID ($hushId: ID!) {
-	hush(id: $hushId) {
-		createdAt
-		createdBy
-		description
-		expiresAt
-		id
-		kind
-		metadata
-		lastUsedAt
-		name
-		ownerID
-		secretName
-		updatedAt
-		updatedBy
-	}
-}
-`
-
-func (c *Client) GetHushByID(ctx context.Context, hushID string, interceptors ...clientv2.RequestInterceptor) (*GetHushByID, error) {
-	vars := map[string]any{
-		"hushId": hushID,
-	}
-
-	var res GetHushByID
-	if err := c.Client.Post(ctx, "GetHushByID", GetHushByIDDocument, &res, vars, interceptors...); err != nil {
-		if c.Client.ParseDataWhenErrors {
-			return &res, err
-		}
-
-		return nil, err
-	}
-
-	return &res, nil
-}
-
-const GetHushesDocument = `query GetHushes ($first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: HushWhereInput, $orderBy: [HushOrder!]) {
-	hushes(first: $first, last: $last, after: $after, before: $before, where: $where, orderBy: $orderBy) {
-		totalCount
-		pageInfo {
-			startCursor
-			endCursor
-			hasPreviousPage
-			hasNextPage
-		}
-		edges {
-			node {
-				createdAt
-				createdBy
-				description
-				id
-				kind
-				name
-				ownerID
-				secretName
-				updatedAt
-				updatedBy
-			}
-		}
-	}
-}
-`
-
-func (c *Client) GetHushes(ctx context.Context, first *int64, last *int64, after *string, before *string, where *HushWhereInput, orderBy []*HushOrder, interceptors ...clientv2.RequestInterceptor) (*GetHushes, error) {
-	vars := map[string]any{
-		"first":   first,
-		"last":    last,
-		"after":   after,
-		"before":  before,
-		"where":   where,
-		"orderBy": orderBy,
-	}
-
-	var res GetHushes
-	if err := c.Client.Post(ctx, "GetHushes", GetHushesDocument, &res, vars, interceptors...); err != nil {
-		if c.Client.ParseDataWhenErrors {
-			return &res, err
-		}
-
-		return nil, err
-	}
-
-	return &res, nil
-}
-
 const UpdateHushDocument = `mutation UpdateHush ($updateHushId: ID!, $input: UpdateHushInput!) {
 	updateHush(id: $updateHushId, input: $input) {
-		hush {
-			createdAt
-			createdBy
-			description
-			expiresAt
-			id
-			kind
-			metadata
-			lastUsedAt
-			name
-			ownerID
-			secretName
-			updatedAt
-			updatedBy
-		}
+		updatedID
 	}
 }
 `
@@ -160574,6 +159859,7 @@ const CreateBulkCSVIdentityHolderDocument = `mutation CreateBulkCSVIdentityHolde
 			internalOwnerIdentityHolderID
 			internalOwnerUserID
 			isActive
+			isOpenlaneUser
 			location
 			managedBy
 			metadata
@@ -160640,6 +159926,7 @@ const CreateBulkIdentityHolderDocument = `mutation CreateBulkIdentityHolder ($in
 			internalOwnerIdentityHolderID
 			internalOwnerUserID
 			isActive
+			isOpenlaneUser
 			location
 			managedBy
 			metadata
@@ -160706,6 +159993,7 @@ const CreateIdentityHolderDocument = `mutation CreateIdentityHolder ($input: Cre
 			internalOwnerIdentityHolderID
 			internalOwnerUserID
 			isActive
+			isOpenlaneUser
 			location
 			managedBy
 			metadata
@@ -160804,6 +160092,7 @@ const GetAllIdentityHoldersDocument = `query GetAllIdentityHolders ($first: Int,
 				internalOwnerIdentityHolderID
 				internalOwnerUserID
 				isActive
+				isOpenlaneUser
 				location
 				managedBy
 				metadata
@@ -160898,6 +160187,7 @@ const GetIdentityHolderByIDDocument = `query GetIdentityHolderByID ($identityHol
 		internalOwnerIdentityHolderID
 		internalOwnerUserID
 		isActive
+		isOpenlaneUser
 		location
 		managedBy
 		metadata
@@ -161080,6 +160370,7 @@ const GetIdentityHoldersDocument = `query GetIdentityHolders ($first: Int, $last
 				internalOwnerIdentityHolderID
 				internalOwnerUserID
 				isActive
+				isOpenlaneUser
 				location
 				managedBy
 				metadata
@@ -161162,6 +160453,7 @@ const UpdateIdentityHolderDocument = `mutation UpdateIdentityHolder ($updateIden
 			internalOwnerIdentityHolderID
 			internalOwnerUserID
 			isActive
+			isOpenlaneUser
 			location
 			managedBy
 			metadata
@@ -165245,6 +164537,7 @@ const GetOrganizationBrandingSettingByIDDocument = `query GetOrganizationBrandin
 		organizationID
 		primaryColor
 		removeAssessmentBranding
+		removeShareLinkBranding
 		secondaryColor
 		tags
 		textColor
@@ -165332,6 +164625,7 @@ const UpdateOrganizationBrandingSettingDocument = `mutation UpdateOrganizationBr
 			organizationID
 			primaryColor
 			removeAssessmentBranding
+			removeShareLinkBranding
 			secondaryColor
 			tags
 			textColor
@@ -172005,6 +171299,7 @@ const CreateShareLinkDocument = `mutation CreateShareLink ($input: CreateShareLi
 			id
 			landingPage
 			maxUses
+			message
 			name
 			ownerID
 			recipientEmails
@@ -172085,6 +171380,7 @@ const GetAllShareLinksDocument = `query GetAllShareLinks ($first: Int, $last: In
 				id
 				landingPage
 				maxUses
+				message
 				name
 				ownerID
 				recipientEmails
@@ -172129,6 +171425,7 @@ const GetShareLinkByIDDocument = `query GetShareLinkByID ($shareLinkId: ID!) {
 		id
 		landingPage
 		maxUses
+		message
 		name
 		ownerID
 		recipientEmails
@@ -172196,6 +171493,7 @@ const GetShareLinksDocument = `query GetShareLinks ($first: Int, $last: Int, $af
 				id
 				landingPage
 				maxUses
+				message
 				name
 				ownerID
 				recipientEmails
@@ -172242,6 +171540,7 @@ const UpdateShareLinkDocument = `mutation UpdateShareLink ($updateShareLinkId: I
 			id
 			landingPage
 			maxUses
+			message
 			name
 			ownerID
 			recipientEmails
@@ -176497,10 +175796,6 @@ const GetTrustCenterByIDDocument = `query GetTrustCenterByID ($trustCenterId: ID
 				dnsTxtValue
 				dnsVerificationStatus
 				dnsVerificationStatusReason
-				acmeChallengePath
-				expectedAcmeChallengeValue
-				acmeChallengeStatus
-				acmeChallengeStatusReason
 			}
 		}
 		setting {
@@ -177231,6 +176526,8 @@ func (c *Client) GetAllTrustCenterDocs(ctx context.Context, first *int64, last *
 
 const GetTrustCenterDocByIDDocument = `query GetTrustCenterDocByID ($trustCenterDocId: ID!) {
 	trustCenterDoc(id: $trustCenterDocId) {
+		agreementRequired
+		approvalMethod
 		id
 		createdAt
 		updatedAt
@@ -178288,6 +177585,7 @@ func (c *Client) UpdateTrustCenterNda(ctx context.Context, id string, templateFi
 const CreateBulkCSVTrustCenterNDARequestDocument = `mutation CreateBulkCSVTrustCenterNDARequest ($input: Upload!) {
 	createBulkCSVTrustCenterNDARequest(input: $input) {
 		trustCenterNDARequests {
+			accessGrantID
 			accessLevel
 			approvedAt
 			autoApproved
@@ -178333,6 +177631,7 @@ func (c *Client) CreateBulkCSVTrustCenterNDARequest(ctx context.Context, input g
 const CreateBulkTrustCenterNDARequestDocument = `mutation CreateBulkTrustCenterNDARequest ($input: [CreateTrustCenterNDARequestInput!]) {
 	createBulkTrustCenterNDARequest(input: $input) {
 		trustCenterNDARequests {
+			accessGrantID
 			accessLevel
 			autoApproved
 			approvedAt
@@ -178378,6 +177677,7 @@ func (c *Client) CreateBulkTrustCenterNDARequest(ctx context.Context, input []*C
 const CreateTrustCenterNDARequestDocument = `mutation CreateTrustCenterNDARequest ($input: CreateTrustCenterNDARequestInput!) {
 	createTrustCenterNDARequest(input: $input) {
 		trustCenterNDARequest {
+			accessGrantID
 			accessLevel
 			approvedByUserID
 			autoApproved
@@ -178455,6 +177755,7 @@ const GetAllTrustCenterNDARequestsDocument = `query GetAllTrustCenterNDARequests
 		}
 		edges {
 			node {
+				accessGrantID
 				accessLevel
 				companyName
 				createdAt
@@ -178504,6 +177805,7 @@ func (c *Client) GetAllTrustCenterNDARequests(ctx context.Context, first *int64,
 
 const GetTrustCenterNDARequestByIDDocument = `query GetTrustCenterNDARequestByID ($trustCenterNDARequestId: ID!) {
 	trustCenterNDARequest(id: $trustCenterNDARequestId) {
+		accessGrantID
 		accessLevel
 		companyName
 		createdAt
@@ -178556,6 +177858,7 @@ const GetTrustCenterNDARequestsDocument = `query GetTrustCenterNDARequests ($fir
 		}
 		edges {
 			node {
+				accessGrantID
 				accessLevel
 				companyName
 				createdAt
@@ -178607,6 +177910,7 @@ func (c *Client) GetTrustCenterNDARequests(ctx context.Context, first *int64, la
 const UpdateTrustCenterNDARequestDocument = `mutation UpdateTrustCenterNDARequest ($updateTrustCenterNDARequestId: ID!, $input: UpdateTrustCenterNDARequestInput!) {
 	updateTrustCenterNDARequest(id: $updateTrustCenterNDARequestId, input: $input) {
 		trustCenterNDARequest {
+			accessGrantID
 			accessLevel
 			companyName
 			createdAt
@@ -178834,6 +178138,8 @@ func (c *Client) GetAllTrustCenterSettings(ctx context.Context, first *int64, la
 const GetTrustCenterSettingByIDDocument = `query GetTrustCenterSettingByID ($trustCenterSettingId: ID!) {
 	trustCenterSetting(id: $trustCenterSettingId) {
 		accentColor
+		accessApprovalRules
+		accessApproverGroupID
 		allowSubscribers
 		autoApprovalRules
 		backgroundColor
@@ -183766,9 +183072,6 @@ var DocumentOperationNames = map[string]string{
 	UpdateGroupSettingDocument:                   "UpdateGroupSetting",
 	CreateHushDocument:                           "CreateHush",
 	DeleteHushDocument:                           "DeleteHush",
-	GetAllHushesDocument:                         "GetAllHushes",
-	GetHushByIDDocument:                          "GetHushByID",
-	GetHushesDocument:                            "GetHushes",
 	UpdateHushDocument:                           "UpdateHush",
 	CreateBulkCSVIdentityHolderDocument:          "CreateBulkCSVIdentityHolder",
 	CreateBulkIdentityHolderDocument:             "CreateBulkIdentityHolder",

@@ -164,10 +164,6 @@ query GetTrustCenterByID($trustCenterId: ID!) {
         dnsTxtValue
         dnsVerificationStatus
         dnsVerificationStatusReason
-        acmeChallengePath
-        expectedAcmeChallengeValue
-        acmeChallengeStatus
-        acmeChallengeStatusReason
       }
     }
     setting {

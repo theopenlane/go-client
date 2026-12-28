@@ -97,10 +97,6 @@ query GetAllCustomDomains($first: Int, $last: Int, $after: Cursor, $before: Curs
           dnsTxtValue
           dnsVerificationStatus
           dnsVerificationStatusReason
-          acmeChallengePath
-          expectedAcmeChallengeValue
-          acmeChallengeStatus
-          acmeChallengeStatusReason
           cloudflareHostnameID
         }
         domainType
@@ -132,10 +128,6 @@ query GetCustomDomainByID($customDomainId: ID!) {
       dnsTxtValue
       dnsVerificationStatus
       dnsVerificationStatusReason
-      acmeChallengePath
-      expectedAcmeChallengeValue
-      acmeChallengeStatus
-      acmeChallengeStatusReason
       cloudflareHostnameID
     }
     domainType
@@ -183,10 +175,6 @@ query GetCustomDomains($first: Int, $last: Int, $after: Cursor, $before: Cursor,
           dnsTxtValue
           dnsVerificationStatus
           dnsVerificationStatusReason
-          acmeChallengePath
-          expectedAcmeChallengeValue
-          acmeChallengeStatus
-          acmeChallengeStatusReason
           cloudflareHostnameID
         }
         domainType
