@@ -33799,6 +33799,9 @@ func (t *UpdateDiscussion_UpdateDiscussion) GetDiscussion() *UpdateDiscussion_Up
 }
 
 type CreateDNSVerification_CreateDNSVerification_DNSVerification struct {
+	AcmeChallengePath           *string                     `json:"acmeChallengePath,omitempty" graphql:"acmeChallengePath"`
+	AcmeChallengeStatus         enums.SSLVerificationStatus `json:"acmeChallengeStatus" graphql:"acmeChallengeStatus"`
+	AcmeChallengeStatusReason   *string                     `json:"acmeChallengeStatusReason,omitempty" graphql:"acmeChallengeStatusReason"`
 	CloudflareHostnameID        string                      `json:"cloudflareHostnameID" graphql:"cloudflareHostnameID"`
 	CreatedAt                   *time.Time                  `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                   *string                     `json:"createdBy,omitempty" graphql:"createdBy"`
@@ -33806,6 +33809,7 @@ type CreateDNSVerification_CreateDNSVerification_DNSVerification struct {
 	DNSTxtValue                 string                      `json:"dnsTxtValue" graphql:"dnsTxtValue"`
 	DNSVerificationStatus       enums.DNSVerificationStatus `json:"dnsVerificationStatus" graphql:"dnsVerificationStatus"`
 	DNSVerificationStatusReason *string                     `json:"dnsVerificationStatusReason,omitempty" graphql:"dnsVerificationStatusReason"`
+	ExpectedAcmeChallengeValue  *string                     `json:"expectedAcmeChallengeValue,omitempty" graphql:"expectedAcmeChallengeValue"`
 	ID                          string                      `json:"id" graphql:"id"`
 	OwnerID                     *string                     `json:"ownerID,omitempty" graphql:"ownerID"`
 	Tags                        []string                    `json:"tags,omitempty" graphql:"tags"`
@@ -33813,6 +33817,24 @@ type CreateDNSVerification_CreateDNSVerification_DNSVerification struct {
 	UpdatedBy                   *string                     `json:"updatedBy,omitempty" graphql:"updatedBy"`
 }
 
+func (t *CreateDNSVerification_CreateDNSVerification_DNSVerification) GetAcmeChallengePath() *string {
+	if t == nil {
+		t = &CreateDNSVerification_CreateDNSVerification_DNSVerification{}
+	}
+	return t.AcmeChallengePath
+}
+func (t *CreateDNSVerification_CreateDNSVerification_DNSVerification) GetAcmeChallengeStatus() *enums.SSLVerificationStatus {
+	if t == nil {
+		t = &CreateDNSVerification_CreateDNSVerification_DNSVerification{}
+	}
+	return &t.AcmeChallengeStatus
+}
+func (t *CreateDNSVerification_CreateDNSVerification_DNSVerification) GetAcmeChallengeStatusReason() *string {
+	if t == nil {
+		t = &CreateDNSVerification_CreateDNSVerification_DNSVerification{}
+	}
+	return t.AcmeChallengeStatusReason
+}
 func (t *CreateDNSVerification_CreateDNSVerification_DNSVerification) GetCloudflareHostnameID() string {
 	if t == nil {
 		t = &CreateDNSVerification_CreateDNSVerification_DNSVerification{}
@@ -33854,6 +33876,12 @@ func (t *CreateDNSVerification_CreateDNSVerification_DNSVerification) GetDNSVeri
 		t = &CreateDNSVerification_CreateDNSVerification_DNSVerification{}
 	}
 	return t.DNSVerificationStatusReason
+}
+func (t *CreateDNSVerification_CreateDNSVerification_DNSVerification) GetExpectedAcmeChallengeValue() *string {
+	if t == nil {
+		t = &CreateDNSVerification_CreateDNSVerification_DNSVerification{}
+	}
+	return t.ExpectedAcmeChallengeValue
 }
 func (t *CreateDNSVerification_CreateDNSVerification_DNSVerification) GetID() string {
 	if t == nil {
@@ -33941,6 +33969,9 @@ func (t *GetAllDNSVerifications_DNSVerifications_PageInfo) GetStartCursor() *str
 }
 
 type GetAllDNSVerifications_DNSVerifications_Edges_Node struct {
+	AcmeChallengePath           *string                     `json:"acmeChallengePath,omitempty" graphql:"acmeChallengePath"`
+	AcmeChallengeStatus         enums.SSLVerificationStatus `json:"acmeChallengeStatus" graphql:"acmeChallengeStatus"`
+	AcmeChallengeStatusReason   *string                     `json:"acmeChallengeStatusReason,omitempty" graphql:"acmeChallengeStatusReason"`
 	CloudflareHostnameID        string                      `json:"cloudflareHostnameID" graphql:"cloudflareHostnameID"`
 	CreatedAt                   *time.Time                  `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                   *string                     `json:"createdBy,omitempty" graphql:"createdBy"`
@@ -33948,6 +33979,7 @@ type GetAllDNSVerifications_DNSVerifications_Edges_Node struct {
 	DNSTxtValue                 string                      `json:"dnsTxtValue" graphql:"dnsTxtValue"`
 	DNSVerificationStatus       enums.DNSVerificationStatus `json:"dnsVerificationStatus" graphql:"dnsVerificationStatus"`
 	DNSVerificationStatusReason *string                     `json:"dnsVerificationStatusReason,omitempty" graphql:"dnsVerificationStatusReason"`
+	ExpectedAcmeChallengeValue  *string                     `json:"expectedAcmeChallengeValue,omitempty" graphql:"expectedAcmeChallengeValue"`
 	ID                          string                      `json:"id" graphql:"id"`
 	OwnerID                     *string                     `json:"ownerID,omitempty" graphql:"ownerID"`
 	Tags                        []string                    `json:"tags,omitempty" graphql:"tags"`
@@ -33955,6 +33987,24 @@ type GetAllDNSVerifications_DNSVerifications_Edges_Node struct {
 	UpdatedBy                   *string                     `json:"updatedBy,omitempty" graphql:"updatedBy"`
 }
 
+func (t *GetAllDNSVerifications_DNSVerifications_Edges_Node) GetAcmeChallengePath() *string {
+	if t == nil {
+		t = &GetAllDNSVerifications_DNSVerifications_Edges_Node{}
+	}
+	return t.AcmeChallengePath
+}
+func (t *GetAllDNSVerifications_DNSVerifications_Edges_Node) GetAcmeChallengeStatus() *enums.SSLVerificationStatus {
+	if t == nil {
+		t = &GetAllDNSVerifications_DNSVerifications_Edges_Node{}
+	}
+	return &t.AcmeChallengeStatus
+}
+func (t *GetAllDNSVerifications_DNSVerifications_Edges_Node) GetAcmeChallengeStatusReason() *string {
+	if t == nil {
+		t = &GetAllDNSVerifications_DNSVerifications_Edges_Node{}
+	}
+	return t.AcmeChallengeStatusReason
+}
 func (t *GetAllDNSVerifications_DNSVerifications_Edges_Node) GetCloudflareHostnameID() string {
 	if t == nil {
 		t = &GetAllDNSVerifications_DNSVerifications_Edges_Node{}
@@ -33996,6 +34046,12 @@ func (t *GetAllDNSVerifications_DNSVerifications_Edges_Node) GetDNSVerificationS
 		t = &GetAllDNSVerifications_DNSVerifications_Edges_Node{}
 	}
 	return t.DNSVerificationStatusReason
+}
+func (t *GetAllDNSVerifications_DNSVerifications_Edges_Node) GetExpectedAcmeChallengeValue() *string {
+	if t == nil {
+		t = &GetAllDNSVerifications_DNSVerifications_Edges_Node{}
+	}
+	return t.ExpectedAcmeChallengeValue
 }
 func (t *GetAllDNSVerifications_DNSVerifications_Edges_Node) GetID() string {
 	if t == nil {
@@ -34065,6 +34121,9 @@ func (t *GetAllDNSVerifications_DNSVerifications) GetTotalCount() int64 {
 }
 
 type GetDNSVerificationByID_DNSVerification struct {
+	AcmeChallengePath           *string                     `json:"acmeChallengePath,omitempty" graphql:"acmeChallengePath"`
+	AcmeChallengeStatus         enums.SSLVerificationStatus `json:"acmeChallengeStatus" graphql:"acmeChallengeStatus"`
+	AcmeChallengeStatusReason   *string                     `json:"acmeChallengeStatusReason,omitempty" graphql:"acmeChallengeStatusReason"`
 	CloudflareHostnameID        string                      `json:"cloudflareHostnameID" graphql:"cloudflareHostnameID"`
 	CreatedAt                   *time.Time                  `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                   *string                     `json:"createdBy,omitempty" graphql:"createdBy"`
@@ -34072,6 +34131,7 @@ type GetDNSVerificationByID_DNSVerification struct {
 	DNSTxtValue                 string                      `json:"dnsTxtValue" graphql:"dnsTxtValue"`
 	DNSVerificationStatus       enums.DNSVerificationStatus `json:"dnsVerificationStatus" graphql:"dnsVerificationStatus"`
 	DNSVerificationStatusReason *string                     `json:"dnsVerificationStatusReason,omitempty" graphql:"dnsVerificationStatusReason"`
+	ExpectedAcmeChallengeValue  *string                     `json:"expectedAcmeChallengeValue,omitempty" graphql:"expectedAcmeChallengeValue"`
 	ID                          string                      `json:"id" graphql:"id"`
 	OwnerID                     *string                     `json:"ownerID,omitempty" graphql:"ownerID"`
 	Tags                        []string                    `json:"tags,omitempty" graphql:"tags"`
@@ -34079,6 +34139,24 @@ type GetDNSVerificationByID_DNSVerification struct {
 	UpdatedBy                   *string                     `json:"updatedBy,omitempty" graphql:"updatedBy"`
 }
 
+func (t *GetDNSVerificationByID_DNSVerification) GetAcmeChallengePath() *string {
+	if t == nil {
+		t = &GetDNSVerificationByID_DNSVerification{}
+	}
+	return t.AcmeChallengePath
+}
+func (t *GetDNSVerificationByID_DNSVerification) GetAcmeChallengeStatus() *enums.SSLVerificationStatus {
+	if t == nil {
+		t = &GetDNSVerificationByID_DNSVerification{}
+	}
+	return &t.AcmeChallengeStatus
+}
+func (t *GetDNSVerificationByID_DNSVerification) GetAcmeChallengeStatusReason() *string {
+	if t == nil {
+		t = &GetDNSVerificationByID_DNSVerification{}
+	}
+	return t.AcmeChallengeStatusReason
+}
 func (t *GetDNSVerificationByID_DNSVerification) GetCloudflareHostnameID() string {
 	if t == nil {
 		t = &GetDNSVerificationByID_DNSVerification{}
@@ -34120,6 +34198,12 @@ func (t *GetDNSVerificationByID_DNSVerification) GetDNSVerificationStatusReason(
 		t = &GetDNSVerificationByID_DNSVerification{}
 	}
 	return t.DNSVerificationStatusReason
+}
+func (t *GetDNSVerificationByID_DNSVerification) GetExpectedAcmeChallengeValue() *string {
+	if t == nil {
+		t = &GetDNSVerificationByID_DNSVerification{}
+	}
+	return t.ExpectedAcmeChallengeValue
 }
 func (t *GetDNSVerificationByID_DNSVerification) GetID() string {
 	if t == nil {
@@ -34185,6 +34269,9 @@ func (t *GetDNSVerifications_DNSVerifications_PageInfo) GetStartCursor() *string
 }
 
 type GetDNSVerifications_DNSVerifications_Edges_Node struct {
+	AcmeChallengePath           *string                     `json:"acmeChallengePath,omitempty" graphql:"acmeChallengePath"`
+	AcmeChallengeStatus         enums.SSLVerificationStatus `json:"acmeChallengeStatus" graphql:"acmeChallengeStatus"`
+	AcmeChallengeStatusReason   *string                     `json:"acmeChallengeStatusReason,omitempty" graphql:"acmeChallengeStatusReason"`
 	CloudflareHostnameID        string                      `json:"cloudflareHostnameID" graphql:"cloudflareHostnameID"`
 	CreatedAt                   *time.Time                  `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                   *string                     `json:"createdBy,omitempty" graphql:"createdBy"`
@@ -34192,6 +34279,7 @@ type GetDNSVerifications_DNSVerifications_Edges_Node struct {
 	DNSTxtValue                 string                      `json:"dnsTxtValue" graphql:"dnsTxtValue"`
 	DNSVerificationStatus       enums.DNSVerificationStatus `json:"dnsVerificationStatus" graphql:"dnsVerificationStatus"`
 	DNSVerificationStatusReason *string                     `json:"dnsVerificationStatusReason,omitempty" graphql:"dnsVerificationStatusReason"`
+	ExpectedAcmeChallengeValue  *string                     `json:"expectedAcmeChallengeValue,omitempty" graphql:"expectedAcmeChallengeValue"`
 	ID                          string                      `json:"id" graphql:"id"`
 	OwnerID                     *string                     `json:"ownerID,omitempty" graphql:"ownerID"`
 	Tags                        []string                    `json:"tags,omitempty" graphql:"tags"`
@@ -34199,6 +34287,24 @@ type GetDNSVerifications_DNSVerifications_Edges_Node struct {
 	UpdatedBy                   *string                     `json:"updatedBy,omitempty" graphql:"updatedBy"`
 }
 
+func (t *GetDNSVerifications_DNSVerifications_Edges_Node) GetAcmeChallengePath() *string {
+	if t == nil {
+		t = &GetDNSVerifications_DNSVerifications_Edges_Node{}
+	}
+	return t.AcmeChallengePath
+}
+func (t *GetDNSVerifications_DNSVerifications_Edges_Node) GetAcmeChallengeStatus() *enums.SSLVerificationStatus {
+	if t == nil {
+		t = &GetDNSVerifications_DNSVerifications_Edges_Node{}
+	}
+	return &t.AcmeChallengeStatus
+}
+func (t *GetDNSVerifications_DNSVerifications_Edges_Node) GetAcmeChallengeStatusReason() *string {
+	if t == nil {
+		t = &GetDNSVerifications_DNSVerifications_Edges_Node{}
+	}
+	return t.AcmeChallengeStatusReason
+}
 func (t *GetDNSVerifications_DNSVerifications_Edges_Node) GetCloudflareHostnameID() string {
 	if t == nil {
 		t = &GetDNSVerifications_DNSVerifications_Edges_Node{}
@@ -34240,6 +34346,12 @@ func (t *GetDNSVerifications_DNSVerifications_Edges_Node) GetDNSVerificationStat
 		t = &GetDNSVerifications_DNSVerifications_Edges_Node{}
 	}
 	return t.DNSVerificationStatusReason
+}
+func (t *GetDNSVerifications_DNSVerifications_Edges_Node) GetExpectedAcmeChallengeValue() *string {
+	if t == nil {
+		t = &GetDNSVerifications_DNSVerifications_Edges_Node{}
+	}
+	return t.ExpectedAcmeChallengeValue
 }
 func (t *GetDNSVerifications_DNSVerifications_Edges_Node) GetID() string {
 	if t == nil {
@@ -34309,6 +34421,9 @@ func (t *GetDNSVerifications_DNSVerifications) GetTotalCount() int64 {
 }
 
 type UpdateDNSVerification_UpdateDNSVerification_DNSVerification struct {
+	AcmeChallengePath           *string                     `json:"acmeChallengePath,omitempty" graphql:"acmeChallengePath"`
+	AcmeChallengeStatus         enums.SSLVerificationStatus `json:"acmeChallengeStatus" graphql:"acmeChallengeStatus"`
+	AcmeChallengeStatusReason   *string                     `json:"acmeChallengeStatusReason,omitempty" graphql:"acmeChallengeStatusReason"`
 	CloudflareHostnameID        string                      `json:"cloudflareHostnameID" graphql:"cloudflareHostnameID"`
 	CreatedAt                   *time.Time                  `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy                   *string                     `json:"createdBy,omitempty" graphql:"createdBy"`
@@ -34316,6 +34431,7 @@ type UpdateDNSVerification_UpdateDNSVerification_DNSVerification struct {
 	DNSTxtValue                 string                      `json:"dnsTxtValue" graphql:"dnsTxtValue"`
 	DNSVerificationStatus       enums.DNSVerificationStatus `json:"dnsVerificationStatus" graphql:"dnsVerificationStatus"`
 	DNSVerificationStatusReason *string                     `json:"dnsVerificationStatusReason,omitempty" graphql:"dnsVerificationStatusReason"`
+	ExpectedAcmeChallengeValue  *string                     `json:"expectedAcmeChallengeValue,omitempty" graphql:"expectedAcmeChallengeValue"`
 	ID                          string                      `json:"id" graphql:"id"`
 	OwnerID                     *string                     `json:"ownerID,omitempty" graphql:"ownerID"`
 	Tags                        []string                    `json:"tags,omitempty" graphql:"tags"`
@@ -34323,6 +34439,24 @@ type UpdateDNSVerification_UpdateDNSVerification_DNSVerification struct {
 	UpdatedBy                   *string                     `json:"updatedBy,omitempty" graphql:"updatedBy"`
 }
 
+func (t *UpdateDNSVerification_UpdateDNSVerification_DNSVerification) GetAcmeChallengePath() *string {
+	if t == nil {
+		t = &UpdateDNSVerification_UpdateDNSVerification_DNSVerification{}
+	}
+	return t.AcmeChallengePath
+}
+func (t *UpdateDNSVerification_UpdateDNSVerification_DNSVerification) GetAcmeChallengeStatus() *enums.SSLVerificationStatus {
+	if t == nil {
+		t = &UpdateDNSVerification_UpdateDNSVerification_DNSVerification{}
+	}
+	return &t.AcmeChallengeStatus
+}
+func (t *UpdateDNSVerification_UpdateDNSVerification_DNSVerification) GetAcmeChallengeStatusReason() *string {
+	if t == nil {
+		t = &UpdateDNSVerification_UpdateDNSVerification_DNSVerification{}
+	}
+	return t.AcmeChallengeStatusReason
+}
 func (t *UpdateDNSVerification_UpdateDNSVerification_DNSVerification) GetCloudflareHostnameID() string {
 	if t == nil {
 		t = &UpdateDNSVerification_UpdateDNSVerification_DNSVerification{}
@@ -34364,6 +34498,12 @@ func (t *UpdateDNSVerification_UpdateDNSVerification_DNSVerification) GetDNSVeri
 		t = &UpdateDNSVerification_UpdateDNSVerification_DNSVerification{}
 	}
 	return t.DNSVerificationStatusReason
+}
+func (t *UpdateDNSVerification_UpdateDNSVerification_DNSVerification) GetExpectedAcmeChallengeValue() *string {
+	if t == nil {
+		t = &UpdateDNSVerification_UpdateDNSVerification_DNSVerification{}
+	}
+	return t.ExpectedAcmeChallengeValue
 }
 func (t *UpdateDNSVerification_UpdateDNSVerification_DNSVerification) GetID() string {
 	if t == nil {
@@ -154047,6 +154187,9 @@ func (c *Client) UpdateDiscussion(ctx context.Context, updateDiscussionID string
 const CreateDNSVerificationDocument = `mutation CreateDNSVerification ($input: CreateDNSVerificationInput!) {
 	createDNSVerification(input: $input) {
 		dnsVerification {
+			acmeChallengePath
+			acmeChallengeStatus
+			acmeChallengeStatusReason
 			cloudflareHostnameID
 			createdAt
 			createdBy
@@ -154054,6 +154197,7 @@ const CreateDNSVerificationDocument = `mutation CreateDNSVerification ($input: C
 			dnsTxtValue
 			dnsVerificationStatus
 			dnsVerificationStatusReason
+			expectedAcmeChallengeValue
 			id
 			ownerID
 			tags
@@ -154116,6 +154260,9 @@ const GetAllDNSVerificationsDocument = `query GetAllDNSVerifications ($first: In
 		}
 		edges {
 			node {
+				acmeChallengePath
+				acmeChallengeStatus
+				acmeChallengeStatusReason
 				cloudflareHostnameID
 				createdAt
 				createdBy
@@ -154123,6 +154270,7 @@ const GetAllDNSVerificationsDocument = `query GetAllDNSVerifications ($first: In
 				dnsTxtValue
 				dnsVerificationStatus
 				dnsVerificationStatusReason
+				expectedAcmeChallengeValue
 				id
 				ownerID
 				tags
@@ -154157,6 +154305,9 @@ func (c *Client) GetAllDNSVerifications(ctx context.Context, first *int64, last 
 
 const GetDNSVerificationByIDDocument = `query GetDNSVerificationByID ($dnsVerificationId: ID!) {
 	dnsVerification(id: $dnsVerificationId) {
+		acmeChallengePath
+		acmeChallengeStatus
+		acmeChallengeStatusReason
 		cloudflareHostnameID
 		createdAt
 		createdBy
@@ -154164,6 +154315,7 @@ const GetDNSVerificationByIDDocument = `query GetDNSVerificationByID ($dnsVerifi
 		dnsTxtValue
 		dnsVerificationStatus
 		dnsVerificationStatusReason
+		expectedAcmeChallengeValue
 		id
 		ownerID
 		tags
@@ -154201,6 +154353,9 @@ const GetDNSVerificationsDocument = `query GetDNSVerifications ($first: Int, $la
 		}
 		edges {
 			node {
+				acmeChallengePath
+				acmeChallengeStatus
+				acmeChallengeStatusReason
 				cloudflareHostnameID
 				createdAt
 				createdBy
@@ -154208,6 +154363,7 @@ const GetDNSVerificationsDocument = `query GetDNSVerifications ($first: Int, $la
 				dnsTxtValue
 				dnsVerificationStatus
 				dnsVerificationStatusReason
+				expectedAcmeChallengeValue
 				id
 				ownerID
 				tags
@@ -154241,6 +154397,9 @@ func (c *Client) GetDNSVerifications(ctx context.Context, first *int64, last *in
 const UpdateDNSVerificationDocument = `mutation UpdateDNSVerification ($updateDNSVerificationId: ID!, $input: UpdateDNSVerificationInput!) {
 	updateDNSVerification(id: $updateDNSVerificationId, input: $input) {
 		dnsVerification {
+			acmeChallengePath
+			acmeChallengeStatus
+			acmeChallengeStatusReason
 			cloudflareHostnameID
 			createdAt
 			createdBy
@@ -154248,6 +154407,7 @@ const UpdateDNSVerificationDocument = `mutation UpdateDNSVerification ($updateDN
 			dnsTxtValue
 			dnsVerificationStatus
 			dnsVerificationStatusReason
+			expectedAcmeChallengeValue
 			id
 			ownerID
 			tags
