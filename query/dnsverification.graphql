@@ -1,131 +1,122 @@
-mutation CreateDNSVerification ($input: CreateDNSVerificationInput!) {
-	createDNSVerification(input: $input) {
-		dnsVerification {
-			acmeChallengePath
-			acmeChallengeStatus
-			acmeChallengeStatusReason
-			cloudflareHostnameID
-			createdAt
-			createdBy
-			dnsTxtRecord
-			dnsTxtValue
-			dnsVerificationStatus
-			dnsVerificationStatusReason
-			expectedAcmeChallengeValue
-			id
-			ownerID
-			tags
-			updatedAt
-			updatedBy
-		}
-	}
+mutation CreateDNSVerification($input: CreateDNSVerificationInput!) {
+  createDNSVerification(input: $input) {
+    dnsVerification {
+      cloudflareHostnameID
+      createdAt
+      createdBy
+      dnsTxtRecord
+      dnsTxtValue
+      dnsVerificationStatus
+      dnsVerificationStatusReason
+      id
+      ownerID
+      tags
+      updatedAt
+      updatedBy
+    }
+  }
 }
-mutation DeleteDNSVerification ($deleteDNSVerificationId: ID!) {
-	deleteDNSVerification(id: $deleteDNSVerificationId) {
-		deletedID
-	}
+
+mutation DeleteDNSVerification($deleteDNSVerificationId: ID!) {
+  deleteDNSVerification(id: $deleteDNSVerificationId) {
+    deletedID
+  }
 }
-query GetAllDNSVerifications ($first: Int, $last: Int, $after: Cursor, $before: Cursor, $orderBy: [DNSVerificationOrder!]) {
-	dnsVerifications(first: $first, last: $last, after: $after, before: $before, orderBy: $orderBy) {
-		totalCount
-		pageInfo {
-			startCursor
-			endCursor
-			hasPreviousPage
-			hasNextPage
-		}
-		edges {
-			node {
-				acmeChallengePath
-				acmeChallengeStatus
-				acmeChallengeStatusReason
-				cloudflareHostnameID
-				createdAt
-				createdBy
-				dnsTxtRecord
-				dnsTxtValue
-				dnsVerificationStatus
-				dnsVerificationStatusReason
-				expectedAcmeChallengeValue
-				id
-				ownerID
-				tags
-				updatedAt
-				updatedBy
-			}
-		}
-	}
+
+query GetAllDNSVerifications($first: Int, $last: Int, $after: Cursor, $before: Cursor, $orderBy: [DNSVerificationOrder!]) {
+  dnsVerifications(
+    first: $first
+    last: $last
+    after: $after
+    before: $before
+    orderBy: $orderBy
+  ) {
+    totalCount
+    pageInfo {
+      startCursor
+      endCursor
+      hasPreviousPage
+      hasNextPage
+    }
+    edges {
+      node {
+        cloudflareHostnameID
+        createdAt
+        createdBy
+        dnsTxtRecord
+        dnsTxtValue
+        dnsVerificationStatus
+        dnsVerificationStatusReason
+        id
+        ownerID
+        tags
+        updatedAt
+        updatedBy
+      }
+    }
+  }
 }
-query GetDNSVerificationByID ($dnsVerificationId: ID!) {
-	dnsVerification(id: $dnsVerificationId) {
-		acmeChallengePath
-		acmeChallengeStatus
-		acmeChallengeStatusReason
-		cloudflareHostnameID
-		createdAt
-		createdBy
-		dnsTxtRecord
-		dnsTxtValue
-		dnsVerificationStatus
-		dnsVerificationStatusReason
-		expectedAcmeChallengeValue
-		id
-		ownerID
-		tags
-		updatedAt
-		updatedBy
-	}
+
+query GetDNSVerificationByID($dnsVerificationId: ID!) {
+  dnsVerification(id: $dnsVerificationId) {
+    cloudflareHostnameID
+    createdAt
+    createdBy
+    dnsTxtRecord
+    dnsTxtValue
+    dnsVerificationStatus
+    dnsVerificationStatusReason
+    id
+    ownerID
+    tags
+    updatedAt
+    updatedBy
+  }
 }
-query GetDNSVerifications ($first: Int, $last: Int, $where: DNSVerificationWhereInput) {
-	dnsVerifications(first: $first, last: $last, where: $where) {
-		totalCount
-		pageInfo {
-			startCursor
-			endCursor
-			hasPreviousPage
-			hasNextPage
-		}
-		edges {
-			node {
-				acmeChallengePath
-				acmeChallengeStatus
-				acmeChallengeStatusReason
-				cloudflareHostnameID
-				createdAt
-				createdBy
-				dnsTxtRecord
-				dnsTxtValue
-				dnsVerificationStatus
-				dnsVerificationStatusReason
-				expectedAcmeChallengeValue
-				id
-				ownerID
-				tags
-				updatedAt
-				updatedBy
-			}
-		}
-	}
+
+query GetDNSVerifications($first: Int, $last: Int, $where: DNSVerificationWhereInput) {
+  dnsVerifications(first: $first, last: $last, where: $where) {
+    totalCount
+    pageInfo {
+      startCursor
+      endCursor
+      hasPreviousPage
+      hasNextPage
+    }
+    edges {
+      node {
+        cloudflareHostnameID
+        createdAt
+        createdBy
+        dnsTxtRecord
+        dnsTxtValue
+        dnsVerificationStatus
+        dnsVerificationStatusReason
+        id
+        ownerID
+        tags
+        updatedAt
+        updatedBy
+      }
+    }
+  }
 }
-mutation UpdateDNSVerification ($updateDNSVerificationId: ID!, $input: UpdateDNSVerificationInput!) {
-	updateDNSVerification(id: $updateDNSVerificationId, input: $input) {
-		dnsVerification {
-			acmeChallengePath
-			acmeChallengeStatus
-			acmeChallengeStatusReason
-			cloudflareHostnameID
-			createdAt
-			createdBy
-			dnsTxtRecord
-			dnsTxtValue
-			dnsVerificationStatus
-			dnsVerificationStatusReason
-			expectedAcmeChallengeValue
-			id
-			ownerID
-			tags
-			updatedAt
-			updatedBy
-		}
-	}
+
+mutation UpdateDNSVerification($updateDNSVerificationId: ID!, $input: UpdateDNSVerificationInput!) {
+  updateDNSVerification(id: $updateDNSVerificationId, input: $input) {
+    dnsVerification {
+      cloudflareHostnameID
+      createdAt
+      createdBy
+      dnsTxtRecord
+      dnsTxtValue
+      dnsVerificationStatus
+      dnsVerificationStatusReason
+      id
+      ownerID
+      tags
+      updatedAt
+      updatedBy
+    }
+  }
 }
