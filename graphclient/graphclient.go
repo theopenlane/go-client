@@ -60151,10 +60151,13 @@ func (t *GetInternalPolicyDetails_InternalPolicy) GetTasks() *GetInternalPolicyD
 }
 
 type CreateBulkCSVInvite_CreateBulkCSVInvite_Invites struct {
+	ApprovedAt        *models.DateTime   `json:"approvedAt,omitempty" graphql:"approvedAt"`
+	ApprovedBy        *string            `json:"approvedBy,omitempty" graphql:"approvedBy"`
 	CreatedAt         *time.Time         `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy         *string            `json:"createdBy,omitempty" graphql:"createdBy"`
 	Expires           *time.Time         `json:"expires,omitempty" graphql:"expires"`
 	ID                string             `json:"id" graphql:"id"`
+	JoinRequest       *bool              `json:"joinRequest,omitempty" graphql:"joinRequest"`
 	OwnerID           *string            `json:"ownerID,omitempty" graphql:"ownerID"`
 	OwnershipTransfer *bool              `json:"ownershipTransfer,omitempty" graphql:"ownershipTransfer"`
 	Recipient         string             `json:"recipient" graphql:"recipient"`
@@ -60167,6 +60170,18 @@ type CreateBulkCSVInvite_CreateBulkCSVInvite_Invites struct {
 	UpdatedBy         *string            `json:"updatedBy,omitempty" graphql:"updatedBy"`
 }
 
+func (t *CreateBulkCSVInvite_CreateBulkCSVInvite_Invites) GetApprovedAt() *models.DateTime {
+	if t == nil {
+		t = &CreateBulkCSVInvite_CreateBulkCSVInvite_Invites{}
+	}
+	return t.ApprovedAt
+}
+func (t *CreateBulkCSVInvite_CreateBulkCSVInvite_Invites) GetApprovedBy() *string {
+	if t == nil {
+		t = &CreateBulkCSVInvite_CreateBulkCSVInvite_Invites{}
+	}
+	return t.ApprovedBy
+}
 func (t *CreateBulkCSVInvite_CreateBulkCSVInvite_Invites) GetCreatedAt() *time.Time {
 	if t == nil {
 		t = &CreateBulkCSVInvite_CreateBulkCSVInvite_Invites{}
@@ -60190,6 +60205,12 @@ func (t *CreateBulkCSVInvite_CreateBulkCSVInvite_Invites) GetID() string {
 		t = &CreateBulkCSVInvite_CreateBulkCSVInvite_Invites{}
 	}
 	return t.ID
+}
+func (t *CreateBulkCSVInvite_CreateBulkCSVInvite_Invites) GetJoinRequest() *bool {
+	if t == nil {
+		t = &CreateBulkCSVInvite_CreateBulkCSVInvite_Invites{}
+	}
+	return t.JoinRequest
 }
 func (t *CreateBulkCSVInvite_CreateBulkCSVInvite_Invites) GetOwnerID() *string {
 	if t == nil {
@@ -60264,10 +60285,13 @@ func (t *CreateBulkCSVInvite_CreateBulkCSVInvite) GetInvites() []*CreateBulkCSVI
 }
 
 type CreateBulkInvite_CreateBulkInvite_Invites struct {
+	ApprovedAt        *models.DateTime   `json:"approvedAt,omitempty" graphql:"approvedAt"`
+	ApprovedBy        *string            `json:"approvedBy,omitempty" graphql:"approvedBy"`
 	CreatedAt         *time.Time         `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy         *string            `json:"createdBy,omitempty" graphql:"createdBy"`
 	Expires           *time.Time         `json:"expires,omitempty" graphql:"expires"`
 	ID                string             `json:"id" graphql:"id"`
+	JoinRequest       *bool              `json:"joinRequest,omitempty" graphql:"joinRequest"`
 	OwnerID           *string            `json:"ownerID,omitempty" graphql:"ownerID"`
 	OwnershipTransfer *bool              `json:"ownershipTransfer,omitempty" graphql:"ownershipTransfer"`
 	Recipient         string             `json:"recipient" graphql:"recipient"`
@@ -60280,6 +60304,18 @@ type CreateBulkInvite_CreateBulkInvite_Invites struct {
 	UpdatedBy         *string            `json:"updatedBy,omitempty" graphql:"updatedBy"`
 }
 
+func (t *CreateBulkInvite_CreateBulkInvite_Invites) GetApprovedAt() *models.DateTime {
+	if t == nil {
+		t = &CreateBulkInvite_CreateBulkInvite_Invites{}
+	}
+	return t.ApprovedAt
+}
+func (t *CreateBulkInvite_CreateBulkInvite_Invites) GetApprovedBy() *string {
+	if t == nil {
+		t = &CreateBulkInvite_CreateBulkInvite_Invites{}
+	}
+	return t.ApprovedBy
+}
 func (t *CreateBulkInvite_CreateBulkInvite_Invites) GetCreatedAt() *time.Time {
 	if t == nil {
 		t = &CreateBulkInvite_CreateBulkInvite_Invites{}
@@ -60303,6 +60339,12 @@ func (t *CreateBulkInvite_CreateBulkInvite_Invites) GetID() string {
 		t = &CreateBulkInvite_CreateBulkInvite_Invites{}
 	}
 	return t.ID
+}
+func (t *CreateBulkInvite_CreateBulkInvite_Invites) GetJoinRequest() *bool {
+	if t == nil {
+		t = &CreateBulkInvite_CreateBulkInvite_Invites{}
+	}
+	return t.JoinRequest
 }
 func (t *CreateBulkInvite_CreateBulkInvite_Invites) GetOwnerID() *string {
 	if t == nil {
@@ -60377,10 +60419,13 @@ func (t *CreateBulkInvite_CreateBulkInvite) GetInvites() []*CreateBulkInvite_Cre
 }
 
 type CreateInvite_CreateInvite_Invite struct {
+	ApprovedAt        *models.DateTime   `json:"approvedAt,omitempty" graphql:"approvedAt"`
+	ApprovedBy        *string            `json:"approvedBy,omitempty" graphql:"approvedBy"`
 	CreatedAt         *time.Time         `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy         *string            `json:"createdBy,omitempty" graphql:"createdBy"`
 	Expires           *time.Time         `json:"expires,omitempty" graphql:"expires"`
 	ID                string             `json:"id" graphql:"id"`
+	JoinRequest       *bool              `json:"joinRequest,omitempty" graphql:"joinRequest"`
 	OwnerID           *string            `json:"ownerID,omitempty" graphql:"ownerID"`
 	OwnershipTransfer *bool              `json:"ownershipTransfer,omitempty" graphql:"ownershipTransfer"`
 	Recipient         string             `json:"recipient" graphql:"recipient"`
@@ -60393,6 +60438,18 @@ type CreateInvite_CreateInvite_Invite struct {
 	UpdatedBy         *string            `json:"updatedBy,omitempty" graphql:"updatedBy"`
 }
 
+func (t *CreateInvite_CreateInvite_Invite) GetApprovedAt() *models.DateTime {
+	if t == nil {
+		t = &CreateInvite_CreateInvite_Invite{}
+	}
+	return t.ApprovedAt
+}
+func (t *CreateInvite_CreateInvite_Invite) GetApprovedBy() *string {
+	if t == nil {
+		t = &CreateInvite_CreateInvite_Invite{}
+	}
+	return t.ApprovedBy
+}
 func (t *CreateInvite_CreateInvite_Invite) GetCreatedAt() *time.Time {
 	if t == nil {
 		t = &CreateInvite_CreateInvite_Invite{}
@@ -60416,6 +60473,12 @@ func (t *CreateInvite_CreateInvite_Invite) GetID() string {
 		t = &CreateInvite_CreateInvite_Invite{}
 	}
 	return t.ID
+}
+func (t *CreateInvite_CreateInvite_Invite) GetJoinRequest() *bool {
+	if t == nil {
+		t = &CreateInvite_CreateInvite_Invite{}
+	}
+	return t.JoinRequest
 }
 func (t *CreateInvite_CreateInvite_Invite) GetOwnerID() *string {
 	if t == nil {
@@ -60657,10 +60720,13 @@ func (t *GetAllInvites_Invites) GetTotalCount() int64 {
 }
 
 type GetInviteByID_Invite struct {
+	ApprovedAt        *models.DateTime   `json:"approvedAt,omitempty" graphql:"approvedAt"`
+	ApprovedBy        *string            `json:"approvedBy,omitempty" graphql:"approvedBy"`
 	CreatedAt         *time.Time         `json:"createdAt,omitempty" graphql:"createdAt"`
 	CreatedBy         *string            `json:"createdBy,omitempty" graphql:"createdBy"`
 	Expires           *time.Time         `json:"expires,omitempty" graphql:"expires"`
 	ID                string             `json:"id" graphql:"id"`
+	JoinRequest       *bool              `json:"joinRequest,omitempty" graphql:"joinRequest"`
 	OwnerID           *string            `json:"ownerID,omitempty" graphql:"ownerID"`
 	OwnershipTransfer *bool              `json:"ownershipTransfer,omitempty" graphql:"ownershipTransfer"`
 	Recipient         string             `json:"recipient" graphql:"recipient"`
@@ -60673,6 +60739,18 @@ type GetInviteByID_Invite struct {
 	UpdatedBy         *string            `json:"updatedBy,omitempty" graphql:"updatedBy"`
 }
 
+func (t *GetInviteByID_Invite) GetApprovedAt() *models.DateTime {
+	if t == nil {
+		t = &GetInviteByID_Invite{}
+	}
+	return t.ApprovedAt
+}
+func (t *GetInviteByID_Invite) GetApprovedBy() *string {
+	if t == nil {
+		t = &GetInviteByID_Invite{}
+	}
+	return t.ApprovedBy
+}
 func (t *GetInviteByID_Invite) GetCreatedAt() *time.Time {
 	if t == nil {
 		t = &GetInviteByID_Invite{}
@@ -60696,6 +60774,12 @@ func (t *GetInviteByID_Invite) GetID() string {
 		t = &GetInviteByID_Invite{}
 	}
 	return t.ID
+}
+func (t *GetInviteByID_Invite) GetJoinRequest() *bool {
+	if t == nil {
+		t = &GetInviteByID_Invite{}
+	}
+	return t.JoinRequest
 }
 func (t *GetInviteByID_Invite) GetOwnerID() *string {
 	if t == nil {
@@ -161282,10 +161366,13 @@ func (c *Client) GetInternalPolicyDetails(ctx context.Context, internalPolicyID 
 const CreateBulkCSVInviteDocument = `mutation CreateBulkCSVInvite ($input: Upload!) {
 	createBulkCSVInvite(input: $input) {
 		invites {
+			approvedAt
+			approvedBy
 			createdAt
 			createdBy
 			expires
 			id
+			joinRequest
 			ownerID
 			ownershipTransfer
 			recipient
@@ -161321,10 +161408,13 @@ func (c *Client) CreateBulkCSVInvite(ctx context.Context, input graphql.Upload, 
 const CreateBulkInviteDocument = `mutation CreateBulkInvite ($input: [CreateInviteInput!]) {
 	createBulkInvite(input: $input) {
 		invites {
+			approvedAt
+			approvedBy
 			createdAt
 			createdBy
 			expires
 			id
+			joinRequest
 			ownerID
 			ownershipTransfer
 			recipient
@@ -161360,10 +161450,13 @@ func (c *Client) CreateBulkInvite(ctx context.Context, input []*CreateInviteInpu
 const CreateInviteDocument = `mutation CreateInvite ($input: CreateInviteInput!) {
 	createInvite(input: $input) {
 		invite {
+			approvedAt
+			approvedBy
 			createdAt
 			createdBy
 			expires
 			id
+			joinRequest
 			ownerID
 			ownershipTransfer
 			recipient
@@ -161472,10 +161565,13 @@ func (c *Client) GetAllInvites(ctx context.Context, first *int64, last *int64, a
 
 const GetInviteByIDDocument = `query GetInviteByID ($inviteId: ID!) {
 	invite(id: $inviteId) {
+		approvedAt
+		approvedBy
 		createdAt
 		createdBy
 		expires
 		id
+		joinRequest
 		ownerID
 		ownershipTransfer
 		recipient
