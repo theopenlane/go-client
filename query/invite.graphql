@@ -1,175 +1,167 @@
-mutation CreateBulkCSVInvite($input: Upload!) {
-  createBulkCSVInvite(input: $input) {
-    invites {
-      createdAt
-      createdBy
-      expires
-      id
-      ownerID
-      ownershipTransfer
-      recipient
-      requestorID
-      role
-      sendAttempts
-      ssoExempt
-      status
-      updatedAt
-      updatedBy
-    }
-  }
+mutation CreateBulkCSVInvite ($input: Upload!) {
+	createBulkCSVInvite(input: $input) {
+		invites {
+			approvedAt
+			approvedBy
+			createdAt
+			createdBy
+			expires
+			id
+			joinRequest
+			ownerID
+			ownershipTransfer
+			recipient
+			requestorID
+			role
+			sendAttempts
+			ssoExempt
+			status
+			updatedAt
+			updatedBy
+		}
+	}
 }
-
-mutation CreateBulkInvite($input: [CreateInviteInput!]) {
-  createBulkInvite(input: $input) {
-    invites {
-      createdAt
-      createdBy
-      expires
-      id
-      ownerID
-      ownershipTransfer
-      recipient
-      requestorID
-      role
-      sendAttempts
-      ssoExempt
-      status
-      updatedAt
-      updatedBy
-    }
-  }
+mutation CreateBulkInvite ($input: [CreateInviteInput!]) {
+	createBulkInvite(input: $input) {
+		invites {
+			approvedAt
+			approvedBy
+			createdAt
+			createdBy
+			expires
+			id
+			joinRequest
+			ownerID
+			ownershipTransfer
+			recipient
+			requestorID
+			role
+			sendAttempts
+			ssoExempt
+			status
+			updatedAt
+			updatedBy
+		}
+	}
 }
-
-mutation CreateInvite($input: CreateInviteInput!) {
-  createInvite(input: $input) {
-    invite {
-      createdAt
-      createdBy
-      expires
-      id
-      ownerID
-      ownershipTransfer
-      recipient
-      requestorID
-      role
-      sendAttempts
-      ssoExempt
-      status
-      updatedAt
-      updatedBy
-    }
-  }
+mutation CreateInvite ($input: CreateInviteInput!) {
+	createInvite(input: $input) {
+		invite {
+			approvedAt
+			approvedBy
+			createdAt
+			createdBy
+			expires
+			id
+			joinRequest
+			ownerID
+			ownershipTransfer
+			recipient
+			requestorID
+			role
+			sendAttempts
+			ssoExempt
+			status
+			updatedAt
+			updatedBy
+		}
+	}
 }
-
-mutation DeleteInvite($deleteInviteId: ID!) {
-  deleteInvite(id: $deleteInviteId) {
-    deletedID
-  }
+mutation DeleteInvite ($deleteInviteId: ID!) {
+	deleteInvite(id: $deleteInviteId) {
+		deletedID
+	}
 }
-
-query GetAllInvites($first: Int, $last: Int, $after: Cursor, $before: Cursor, $orderBy: [InviteOrder!]) {
-  invites(
-    first: $first
-    last: $last
-    after: $after
-    before: $before
-    orderBy: $orderBy
-  ) {
-    totalCount
-    pageInfo {
-      startCursor
-      endCursor
-      hasPreviousPage
-      hasNextPage
-    }
-    edges {
-      node {
-        createdAt
-        createdBy
-        expires
-        id
-        ownerID
-        recipient
-        requestorID
-        role
-        sendAttempts
-        status
-        updatedAt
-        updatedBy
-      }
-    }
-  }
+query GetAllInvites ($first: Int, $last: Int, $after: Cursor, $before: Cursor, $orderBy: [InviteOrder!]) {
+	invites(first: $first, last: $last, after: $after, before: $before, orderBy: $orderBy) {
+		totalCount
+		pageInfo {
+			startCursor
+			endCursor
+			hasPreviousPage
+			hasNextPage
+		}
+		edges {
+			node {
+				createdAt
+				createdBy
+				expires
+				id
+				ownerID
+				recipient
+				requestorID
+				role
+				sendAttempts
+				status
+				updatedAt
+				updatedBy
+			}
+		}
+	}
 }
-
-query GetInviteByID($inviteId: ID!) {
-  invite(id: $inviteId) {
-    createdAt
-    createdBy
-    expires
-    id
-    ownerID
-    ownershipTransfer
-    recipient
-    requestorID
-    role
-    sendAttempts
-    ssoExempt
-    status
-    updatedAt
-    updatedBy
-  }
+query GetInviteByID ($inviteId: ID!) {
+	invite(id: $inviteId) {
+		approvedAt
+		approvedBy
+		createdAt
+		createdBy
+		expires
+		id
+		joinRequest
+		ownerID
+		ownershipTransfer
+		recipient
+		requestorID
+		role
+		sendAttempts
+		ssoExempt
+		status
+		updatedAt
+		updatedBy
+	}
 }
-
-query GetInvites($first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: InviteWhereInput, $orderBy: [InviteOrder!]) {
-  invites(
-    first: $first
-    last: $last
-    after: $after
-    before: $before
-    where: $where
-    orderBy: $orderBy
-  ) {
-    totalCount
-    pageInfo {
-      startCursor
-      endCursor
-      hasPreviousPage
-      hasNextPage
-    }
-    edges {
-      node {
-        createdAt
-        createdBy
-        expires
-        id
-        ownerID
-        recipient
-        requestorID
-        role
-        sendAttempts
-        status
-        updatedAt
-        updatedBy
-      }
-    }
-  }
+query GetInvites ($first: Int, $last: Int, $after: Cursor, $before: Cursor, $where: InviteWhereInput, $orderBy: [InviteOrder!]) {
+	invites(first: $first, last: $last, after: $after, before: $before, where: $where, orderBy: $orderBy) {
+		totalCount
+		pageInfo {
+			startCursor
+			endCursor
+			hasPreviousPage
+			hasNextPage
+		}
+		edges {
+			node {
+				createdAt
+				createdBy
+				expires
+				id
+				ownerID
+				recipient
+				requestorID
+				role
+				sendAttempts
+				status
+				updatedAt
+				updatedBy
+			}
+		}
+	}
 }
-
-mutation UpdateInvite($updateInviteId: ID!, $input: UpdateInviteInput!) {
-  updateInvite(id: $updateInviteId, input: $input) {
-    invite {
-      createdAt
-      createdBy
-      expires
-      id
-      ownerID
-      recipient
-      requestorID
-      role
-      sendAttempts
-      status
-      updatedAt
-      updatedBy
-    }
-  }
+mutation UpdateInvite ($updateInviteId: ID!, $input: UpdateInviteInput!) {
+	updateInvite(id: $updateInviteId, input: $input) {
+		invite {
+			createdAt
+			createdBy
+			expires
+			id
+			ownerID
+			recipient
+			requestorID
+			role
+			sendAttempts
+			status
+			updatedAt
+			updatedBy
+		}
+	}
 }
