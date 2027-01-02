@@ -40,6 +40,12 @@ tasks:
     cmds:
       - go fmt ./...
 
+  go:fix:
+    desc: applies go fix modernizations
+    aliases: [fix]
+    cmds:
+      - go fix ./...
+
   go:lint:
     desc: runs golangci-lint, the most annoying opinionated linter ever
     cmds:
@@ -66,6 +72,7 @@ tasks:
     desc: runs all go test and lint related tasks
     cmds:
       - task: go:tidy
+      - task: go:fix
       - task: go:fmt
       - task: go:lint
       - task: go:test

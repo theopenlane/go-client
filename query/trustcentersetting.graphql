@@ -79,18 +79,26 @@ query GetTrustCenterSettingByID ($trustCenterSettingId: ID!) {
 		accessApprovalRules
 		accessApproverGroupID
 		allowSubscribers
+		apiAccessEnabled
 		autoApprovalRules
 		backgroundColor
+		businessCategory
+		certificationClass
+		certificationPath
+		certificationType
 		companyDescription
 		companyDomain
 		companyName
+		contacts
 		createdAt
 		createdBy
+		deploymentModel
 		disableDefaultDomain
 		enableAutoApproval
 		environment
 		faviconLocalFileID
 		faviconRemoteURL
+		fedrampChecksEnabled
 		font
 		foregroundColor
 		heroImageLocalFileID
@@ -102,12 +110,19 @@ query GetTrustCenterSettingByID ($trustCenterSettingId: ID!) {
 		notifySubscribersOnSubprocessorChange
 		ndaApprovalRequired
 		overview
+		overviewRichTextEnabled
 		primaryColor
+		productURL
+		programmaticAccessURL
 		subprocessorsNotifiedAt
 		removeBranding
 		secondaryBackgroundColor
 		secondaryForegroundColor
+		secureConfigurationURL
 		securityContact
+		serviceModel
+		serviceOverview
+		services
 		statusPageURL
 		themeMode
 		title

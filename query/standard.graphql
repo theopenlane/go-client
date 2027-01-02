@@ -87,6 +87,7 @@ query GetStandardByID($standardId: ID!) {
   standard(id: $standardId) {
     createdAt
     createdBy
+    definitions
     description
     domains
     framework

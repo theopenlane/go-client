@@ -3,6 +3,7 @@ mutation CreateBulkCSVTrustCenterCompliance($input: Upload!) {
     trustCenterCompliances {
       createdAt
       createdBy
+      dateAttained
       id
       standardID
       tags
@@ -29,6 +30,7 @@ mutation CreateBulkTrustCenterCompliance($input: [CreateTrustCenterComplianceInp
     trustCenterCompliances {
       createdAt
       createdBy
+      dateAttained
       id
       standardID
       tags
@@ -55,6 +57,7 @@ mutation CreateTrustCenterCompliance($input: CreateTrustCenterComplianceInput!) 
     trustCenterCompliance {
       createdAt
       createdBy
+      dateAttained
       id
       standardID
       tags
@@ -125,6 +128,7 @@ query GetTrustCenterComplianceByID($trustCenterComplianceId: ID!) {
   trustCenterCompliance(id: $trustCenterComplianceId) {
     createdAt
     createdBy
+    dateAttained
     id
     standardID
     tags
@@ -190,6 +194,7 @@ mutation UpdateTrustCenterCompliance($updateTrustCenterComplianceId: ID!, $input
     trustCenterCompliance {
       createdAt
       createdBy
+      dateAttained
       id
       standardID
       tags

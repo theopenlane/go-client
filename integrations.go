@@ -19,70 +19,26 @@ type IntegrationProvidersResponse struct {
 
 // ListIntegrationProviders returns declarative metadata about available third-party integration definitions
 func (s *APIv1) ListIntegrationProviders(ctx context.Context) (out *IntegrationProvidersResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[IntegrationProvidersResponse](ctx, s, newRequestError,
 		httpsling.Get(v1Path("integrations/providers")))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newRequestError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 // ConfigureIntegration stores non-OAuth credentials for a provider definition
 func (s *APIv1) ConfigureIntegration(ctx context.Context, in *api.ConfigureIntegrationRequest) (out *api.ConfigureIntegrationResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.ConfigureIntegrationResponse](ctx, s, newRequestError,
 		httpsling.Post(v1Path("integrations/"+in.DefinitionID+"/config")),
 		httpsling.Body(in))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newRequestError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 // DisconnectIntegration executes the definition-driven teardown flow for an installed integration
 func (s *APIv1) DisconnectIntegration(ctx context.Context, in *api.DisconnectIntegrationRequest) (out *api.DeleteIntegrationResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.DeleteIntegrationResponse](ctx, s, newRequestError,
 		httpsling.Post(v1Path("integrations/"+in.IntegrationID+"/disconnect")))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newRequestError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 // RunIntegrationOperation executes or queues a provider operation against an installed integration
 func (s *APIv1) RunIntegrationOperation(ctx context.Context, in *api.RunIntegrationOperationRequest) (out *api.RunIntegrationOperationResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.RunIntegrationOperationResponse](ctx, s, newRequestError,
 		httpsling.Post(v1Path("integrations/"+in.IntegrationID+"/operations/run")),
 		httpsling.Body(in.Body))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newRequestError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
