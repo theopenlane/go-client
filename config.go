@@ -2,7 +2,6 @@ package openlane
 
 import (
 	"net/url"
-	"slices"
 
 	"github.com/gqlgo/gqlgenc/clientv2"
 )
@@ -19,17 +18,6 @@ type Config struct {
 	Credentials Credentials
 	// Clientv2Options are the options for the graph client
 	Clientv2Options clientv2.Options
-	// RawErrors returns graph client errors and REST decode errors as is, and their text can hold the whole response body
-	RawErrors bool
-}
-
-// graphInterceptors returns the graph client interceptors, with safe errors last so errors from the others keep their text
-func (c *Config) graphInterceptors() []clientv2.RequestInterceptor {
-	if c.RawErrors {
-		return c.Interceptors
-	}
-
-	return append(slices.Clone(c.Interceptors), WithSafeErrorsInterceptor())
 }
 
 // GraphRequestPath returns the full URL path for the GraphQL endpoint

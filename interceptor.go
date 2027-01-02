@@ -66,7 +66,7 @@ func WithEmptyInterceptor() clientv2.RequestInterceptor {
 }
 
 // WithSafeErrorsInterceptor keeps response bodies out of error text, so errors can be shown to users
-// New adds it by default, when adding it yourself put it after other interceptors so their own errors keep their text
+// it is off by default, add it last because it also hides the text of errors from interceptors that run inside it
 func WithSafeErrorsInterceptor() clientv2.RequestInterceptor {
 	return func(ctx context.Context, req *http.Request, gqlInfo *clientv2.GQLRequestInfo, res any, next clientv2.RequestInterceptorFunc) error {
 		return safeError(next(ctx, req, gqlInfo, res))
@@ -80,14 +80,21 @@ func safeError(err error) error {
 	}
 
 	if resp, ok := errors.AsType[*clientv2.ErrorResponse](err); ok {
-		return &ResponseError{Response: resp}
+		return &ResponseError{Response: resp, cause: err}
 	}
 
-	if _, ok := errors.AsType[net.Error](err); ok || errors.Is(err, context.Canceled) {
+	if isConnectionError(err) {
 		return err
 	}
 
 	return &invalidResponseError{cause: err}
+}
+
+// isConnectionError reports whether the request failed, timed out or was canceled, rather than being answered
+func isConnectionError(err error) bool {
+	_, ok := errors.AsType[net.Error](err)
+
+	return ok || errors.Is(err, context.Canceled)
 }
 
 // WithImpersonationInterceptor adds impersonation headers to the request

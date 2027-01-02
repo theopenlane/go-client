@@ -56,16 +56,6 @@ func WithInterceptors(interceptors clientv2.RequestInterceptor) ClientOption {
 	}
 }
 
-// WithRawErrors turns off the default safe errors, returning each GraphQL error and REST decode error as is
-// its text can hold the whole response body, so do not show it to users
-func WithRawErrors() ClientOption {
-	return func(c *APIv1) error {
-		c.Config.RawErrors = true
-
-		return nil
-	}
-}
-
 // WithClientV2Option sets the clientv2 options for the APIv1 client
 func WithClientV2Option(option clientv2.Options) ClientOption {
 	return func(c *APIv1) error {

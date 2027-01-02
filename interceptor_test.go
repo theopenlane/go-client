@@ -3,6 +3,7 @@ package openlane
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -14,7 +15,17 @@ import (
 
 const testQuery = "query Test { __typename }"
 
-func newTestClient(t *testing.T, status int, body string) *clientv2.Client {
+var errInterceptor = errors.New("token refresh failed")
+
+func failingInterceptor(context.Context, *http.Request, *clientv2.GQLRequestInfo, any, clientv2.RequestInterceptorFunc) error {
+	return errInterceptor
+}
+
+func wrappingInterceptor(ctx context.Context, req *http.Request, gqlInfo *clientv2.GQLRequestInfo, res any, next clientv2.RequestInterceptorFunc) error {
+	return fmt.Errorf("%w: %w", errInterceptor, next(ctx, req, gqlInfo, res))
+}
+
+func newTestClient(t *testing.T, status int, body string, interceptors ...clientv2.RequestInterceptor) *clientv2.Client {
 	t.Helper()
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
@@ -23,7 +34,7 @@ func newTestClient(t *testing.T, status int, body string) *clientv2.Client {
 	}))
 	t.Cleanup(srv.Close)
 
-	return clientv2.NewClient(srv.Client(), srv.URL, nil, WithSafeErrorsInterceptor())
+	return clientv2.NewClient(srv.Client(), srv.URL, nil, append(interceptors, WithSafeErrorsInterceptor())...)
 }
 
 func TestWithSafeErrorsInterceptorResponseErrors(t *testing.T) {
@@ -35,7 +46,12 @@ func TestWithSafeErrorsInterceptorResponseErrors(t *testing.T) {
 	}{
 		{name: "graphql errors", status: http.StatusOK, body: `{"errors":[{"message":"boom"},{"message":"bang"}],"data":null}`, want: "boom; bang"},
 		{name: "graphql errors with an error status", status: http.StatusInternalServerError, body: `{"errors":[{"message":"database unavailable"}]}`, want: "database unavailable"},
+		{name: "null and empty graphql errors are skipped", status: http.StatusOK, body: `{"errors":[null,{"extensions":{"code":"X"}},{"message":"boom"}]}`, want: "boom"},
+		{name: "graphql error without a message", status: http.StatusOK, body: `{"errors":[{"extensions":{"code":"X"}}]}`, want: "the server returned an error without a message"},
+		{name: "graphql error without a message and an error status", status: http.StatusInternalServerError, body: `{"errors":[null]}`, want: "unable to process request (status 500 Internal Server Error)"},
+		{name: "rest style reply", status: http.StatusUnauthorized, body: `{"success":false,"error":"token expired"}`, want: "token expired"},
 		{name: "error page", status: http.StatusBadGateway, body: `<html>internal-host</html>`, want: "unable to process request (status 502 Bad Gateway)"},
+		{name: "unknown status", status: 520, body: `<html>internal-host</html>`, want: "unable to process request (status 520)"},
 	}
 
 	for _, tc := range cases {
@@ -59,6 +75,17 @@ func TestWithSafeErrorsInterceptorInvalidResponse(t *testing.T) {
 	assert.Check(t, is.Error(err, ErrInvalidResponse.Error()))
 }
 
+func TestWithSafeErrorsInterceptorKeepsInterceptorErrors(t *testing.T) {
+	var data map[string]any
+
+	err := newTestClient(t, http.StatusOK, `{"data":{}}`, failingInterceptor).Post(context.Background(), "Test", testQuery, &data, nil)
+	assert.Check(t, is.Error(err, errInterceptor.Error()))
+
+	err = newTestClient(t, http.StatusBadGateway, `<html>internal-host</html>`).Post(context.Background(), "Test", testQuery, &data, nil, wrappingInterceptor)
+	assert.Check(t, is.ErrorIs(err, errInterceptor))
+	assert.Check(t, is.Error(err, "unable to process request (status 502 Bad Gateway)"))
+}
+
 func TestWithSafeErrorsInterceptorKeepsCanceled(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
@@ -67,6 +94,7 @@ func TestWithSafeErrorsInterceptorKeepsCanceled(t *testing.T) {
 
 	err := newTestClient(t, http.StatusOK, `{"data":{}}`).Post(ctx, "Test", testQuery, &data, nil)
 	assert.Check(t, is.ErrorIs(err, context.Canceled))
+	assert.Check(t, !errors.Is(err, ErrInvalidResponse))
 }
 
 func TestWithSafeErrorsInterceptorSuccess(t *testing.T) {

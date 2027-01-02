@@ -54,7 +54,7 @@ func New(opts ...ClientOption) (*Client, error) {
 		api.Requester.HTTPClient(),
 		GraphRequestPath(api.Config),
 		&api.Config.Clientv2Options,
-		api.Config.graphInterceptors()...,
+		api.Config.Interceptors...,
 	)
 
 	return &Client{

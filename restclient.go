@@ -2,7 +2,6 @@ package openlane
 
 import (
 	"context"
-	"errors"
 
 	"github.com/theopenlane/httpsling"
 	"github.com/theopenlane/httpsling/httpclient"
@@ -96,7 +95,10 @@ func receive[T any](ctx context.Context, s *APIv1, statusError func(int, string)
 		failure rout.Reply
 	)
 
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out, append(opts, httpsling.OnError(&failure))...)
+	// always decode as JSON, httpsling's decoder for text/plain panics on anything but a string
+	opts = append(opts, httpsling.WithUnmarshaler(&httpsling.JSONMarshaler{}), httpsling.OnError(&failure))
+
+	resp, err := s.Requester.ReceiveWithContext(ctx, &out, opts...)
 	// without a response the request was never answered, so the error holds no body
 	if resp == nil {
 		return nil, err
@@ -106,12 +108,12 @@ func receive[T any](ctx context.Context, s *APIv1, statusError func(int, string)
 	switch {
 	case err == nil:
 		return &out, nil
-	case errors.Is(err, httpsling.ErrUnsuccessfulResponse):
-		return nil, statusError(resp.StatusCode, failure.Error)
-	case s.Config.RawErrors:
+	case isConnectionError(err):
 		return nil, err
+	case !httpsling.IsSuccess(resp):
+		return nil, statusError(resp.StatusCode, failure.Error)
 	default:
-		return nil, safeError(err)
+		return nil, &invalidResponseError{cause: err}
 	}
 }
 

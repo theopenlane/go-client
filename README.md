@@ -216,9 +216,20 @@ All `Get` and `GetAll` functions support pagination and ordering, the `Get` func
 
 ### Errors
 
-GraphQL and REST errors read the same: the API's message, or only the status when it sent none. A response that can't be read returns `openlane.ErrInvalidResponse`. Response bodies never end up in error text.
+REST errors read as the API's message, or only the status when it sent none. A response that can't be read returns `openlane.ErrInvalidResponse`. Use `errors.As` with `*openlane.RequestError` or `*openlane.AuthenticationError` to get the status code.
 
-For a REST call, use `errors.As` with `*openlane.RequestError` or `*openlane.AuthenticationError` to get the status code. For GraphQL, use it to get the original error, for example to read an error code:
+GraphQL errors are returned as is by default, and their text can hold the whole response body. To make them read like REST errors, for example before showing them to users, add the safe errors interceptor:
+
+```go
+	client, err := openlane.New(
+		openlane.WithAPIToken(apiToken),
+		openlane.WithInterceptors(openlane.WithSafeErrorsInterceptor()),
+	)
+```
+
+Add it after any other interceptors. Those passed to a single call run inside it, so if one fails with its own error, the text becomes that of `openlane.ErrInvalidResponse`. `errors.Is` still finds the original.
+
+With or without the interceptor, use `errors.As` to get the original GraphQL error, for example to read an error code:
 
 ```go
 	var resp *clientv2.ErrorResponse
@@ -228,8 +239,6 @@ For a REST call, use `errors.As` with `*openlane.RequestError` or `*openlane.Aut
 		}
 	}
 ```
-
-To get the original errors instead, which can hold the whole response body, add `openlane.WithRawErrors()` to `openlane.New`.
 
 ## Contributing
 
