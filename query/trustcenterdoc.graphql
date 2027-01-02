@@ -81,6 +81,7 @@ query GetTrustCenterDocByID ($trustCenterDocId: ID!) {
 		agreementRequired
 		approvalMethod
 		id
+		lastUpdated
 		createdAt
 		updatedAt
 		createdBy
