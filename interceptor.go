@@ -2,6 +2,8 @@ package openlane
 
 import (
 	"context"
+	"errors"
+	"net"
 	"net/http"
 
 	"github.com/gqlgo/gqlgenc/clientv2"
@@ -61,6 +63,31 @@ func WithEmptyInterceptor() clientv2.RequestInterceptor {
 	return func(ctx context.Context, req *http.Request, gqlInfo *clientv2.GQLRequestInfo, res any, next clientv2.RequestInterceptorFunc) error {
 		return next(ctx, req, gqlInfo, res)
 	}
+}
+
+// WithSafeErrorsInterceptor keeps response bodies out of error text, so errors can be shown to users
+// New adds it by default, when adding it yourself put it after other interceptors so their own errors keep their text
+func WithSafeErrorsInterceptor() clientv2.RequestInterceptor {
+	return func(ctx context.Context, req *http.Request, gqlInfo *clientv2.GQLRequestInfo, res any, next clientv2.RequestInterceptorFunc) error {
+		return safeError(next(ctx, req, gqlInfo, res))
+	}
+}
+
+// safeError replaces errors whose text can hold the response body, and returns connection errors unchanged
+func safeError(err error) error {
+	if err == nil {
+		return nil
+	}
+
+	if resp, ok := errors.AsType[*clientv2.ErrorResponse](err); ok {
+		return &ResponseError{Response: resp}
+	}
+
+	if _, ok := errors.AsType[net.Error](err); ok || errors.Is(err, context.Canceled) {
+		return err
+	}
+
+	return &invalidResponseError{cause: err}
 }
 
 // WithImpersonationInterceptor adds impersonation headers to the request

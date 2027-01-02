@@ -214,6 +214,23 @@ All `Get` and `GetAll` functions support pagination and ordering, the `Get` func
 	fmt.Printf("Deleted Control: %s\n", resp.DeleteControl.DeletedID)
 ```
 
+### Errors
+
+GraphQL and REST errors read the same: the API's message, or only the status when it sent none. A response that can't be read returns `openlane.ErrInvalidResponse`. Response bodies never end up in error text.
+
+For a REST call, use `errors.As` with `*openlane.RequestError` or `*openlane.AuthenticationError` to get the status code. For GraphQL, use it to get the original error, for example to read an error code:
+
+```go
+	var resp *clientv2.ErrorResponse
+	if errors.As(err, &resp) && resp.GqlErrors != nil {
+		for _, e := range *resp.GqlErrors {
+			fmt.Println(e.Extensions["code"], e.Message)
+		}
+	}
+```
+
+To get the original errors instead, which can hold the whole response body, add `openlane.WithRawErrors()` to `openlane.New`.
+
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.

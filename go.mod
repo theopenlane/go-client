@@ -7,13 +7,15 @@ require (
 	github.com/gqlgo/gqlgenc v0.50.0
 	github.com/pkg/errors v0.9.1
 	github.com/rs/zerolog v1.35.1
+	github.com/samber/lo v1.53.0
 	github.com/theopenlane/core/common v1.2.8
 	github.com/theopenlane/entx v0.39.3
-	github.com/theopenlane/httpsling v0.3.0
+	github.com/theopenlane/httpsling v0.4.0
 	github.com/theopenlane/iam v0.43.7
 	github.com/theopenlane/utils v0.7.6
 	github.com/vektah/gqlparser/v2 v2.5.67
 	golang.org/x/oauth2 v0.38.0
+	gotest.tools/v3 v3.5.2
 )
 
 require (
@@ -54,7 +56,6 @@ require (
 	github.com/philhofer/fwd v1.2.1 // indirect
 	github.com/redis/go-redis/v9 v9.24.1 // indirect
 	github.com/robfig/cron/v3 v3.0.1 // indirect
-	github.com/samber/lo v1.53.0 // indirect
 	github.com/sosodev/duration v1.4.0 // indirect
 	github.com/stoewer/go-strcase v1.4.0 // indirect
 	github.com/theopenlane/echox v0.4.1 // indirect

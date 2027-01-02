@@ -2,9 +2,11 @@ package openlane
 
 import (
 	"context"
+	"errors"
 
 	"github.com/theopenlane/httpsling"
 	"github.com/theopenlane/httpsling/httpclient"
+	"github.com/theopenlane/utils/rout"
 
 	api "github.com/theopenlane/core/common/openapi"
 )
@@ -86,292 +88,143 @@ func NewRestClient(config Config, opts ...ClientOption) (_ RestClient, err error
 // Ensure the APIv1 implements the OpenlaneClient interface
 var _ RestClient = &APIv1{}
 
-// Register a new user with the API
-func (s *APIv1) Register(ctx context.Context, in *api.RegisterRequest) (out *api.RegisterResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
-		httpsling.Post(v1Path("register")),
-		httpsling.Body(in))
-	if err != nil {
+// receive sends a REST request and decodes the reply
+// an error status becomes statusError with the API's error message, which is empty when the body can't be decoded
+func receive[T any](ctx context.Context, s *APIv1, statusError func(int, string) error, opts ...httpsling.Option) (*T, error) {
+	var (
+		out     T
+		failure rout.Reply
+	)
+
+	resp, err := s.Requester.ReceiveWithContext(ctx, &out, append(opts, httpsling.OnError(&failure))...)
+	// without a response the request was never answered, so the error holds no body
+	if resp == nil {
 		return nil, err
 	}
-
 	defer resp.Body.Close()
 
-	if !httpsling.IsSuccess(resp) {
-		return nil, newRequestError(resp.StatusCode, out.Error)
+	switch {
+	case err == nil:
+		return &out, nil
+	case errors.Is(err, httpsling.ErrUnsuccessfulResponse):
+		return nil, statusError(resp.StatusCode, failure.Error)
+	case s.Config.RawErrors:
+		return nil, err
+	default:
+		return nil, safeError(err)
 	}
+}
 
-	return out, nil
+// Register a new user with the API
+func (s *APIv1) Register(ctx context.Context, in *api.RegisterRequest) (out *api.RegisterResponse, err error) {
+	return receive[api.RegisterResponse](ctx, s, newRequestError,
+		httpsling.Post(v1Path("register")),
+		httpsling.Body(in))
 }
 
 // Login to the API
 func (s *APIv1) Login(ctx context.Context, in *api.LoginRequest) (out *api.LoginResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.LoginResponse](ctx, s, newAuthenticationError,
 		httpsling.Post(v1Path("login")),
 		httpsling.Body(in))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newAuthenticationError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 // Refresh a user's access token
 func (s *APIv1) Refresh(ctx context.Context, in *api.RefreshRequest) (out *api.RefreshResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.RefreshResponse](ctx, s, newAuthenticationError,
 		httpsling.Post(v1Path("refresh")),
 		httpsling.Body(in))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newAuthenticationError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 // Switch the current organization context
 func (s *APIv1) Switch(ctx context.Context, in *api.SwitchOrganizationRequest) (out *api.SwitchOrganizationResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.SwitchOrganizationResponse](ctx, s, newAuthenticationError,
 		httpsling.Post(v1Path("switch")),
 		httpsling.Body(in))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newAuthenticationError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 // VerifyEmail verifies the email address of a user
 func (s *APIv1) VerifyEmail(ctx context.Context, in *api.VerifyRequest) (out *api.VerifyResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.VerifyResponse](ctx, s, newRequestError,
 		httpsling.Get(v1Path("verify")),
 		httpsling.QueryParam("token", in.Token))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newRequestError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 // ResendEmail resends the verification email to the user
 func (s *APIv1) ResendEmail(ctx context.Context, in *api.ResendRequest) (out *api.ResendResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.ResendResponse](ctx, s, newRequestError,
 		httpsling.Post(v1Path("resend")),
 		httpsling.Body(in))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newRequestError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 // ForgotPassword sends a password reset email to the user
 func (s *APIv1) ForgotPassword(ctx context.Context, in *api.ForgotPasswordRequest) (out *api.ForgotPasswordResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.ForgotPasswordResponse](ctx, s, newRequestError,
 		httpsling.Post(v1Path("forgot-password")),
 		httpsling.Body(in))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newRequestError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 // ResetPassword resets the user's password
 func (s *APIv1) ResetPassword(ctx context.Context, in *api.ResetPasswordRequest) (out *api.ResetPasswordResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.ResetPasswordResponse](ctx, s, newRequestError,
 		httpsling.Post(v1Path("password-reset")),
 		httpsling.Body(in))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newRequestError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 // AcceptInvite accepts an invite to join an organization
 func (s *APIv1) AcceptInvite(ctx context.Context, in *api.InviteRequest) (out *api.InviteResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.InviteResponse](ctx, s, newRequestError,
 		httpsling.Get(v1Path("invite")),
 		httpsling.QueryParam("token", in.Token))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newRequestError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 // VerifySubscriberEmail verifies the email address of a subscriber
 func (s *APIv1) VerifySubscriberEmail(ctx context.Context, in *api.VerifySubscribeRequest) (out *api.VerifySubscribeResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.VerifySubscribeResponse](ctx, s, newRequestError,
 		httpsling.Get(v1Path("subscribe/verify")),
 		httpsling.QueryParam("token", in.Token))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newRequestError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 // Webfinger retrieves SSO status information via the webfinger endpoint.
 func (s *APIv1) Webfinger(ctx context.Context, resource string) (out *api.SSOStatusResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.SSOStatusResponse](ctx, s, newRequestError,
 		httpsling.Get("/.well-known/webfinger"),
 		httpsling.QueryParam("resource", resource))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newRequestError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 // OAuthRegister registers or logs in a user using an OAuth provider.
 func (s *APIv1) OAuthRegister(ctx context.Context, in *api.OauthTokenRequest) (out *api.LoginResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.LoginResponse](ctx, s, newRequestError,
 		httpsling.Post("/oauth/register"),
 		httpsling.Body(in))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newRequestError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 // ValidateTOTP validates a user's TOTP or recovery code.
 func (s *APIv1) ValidateTOTP(ctx context.Context, in *api.TFARequest) (out *api.TFAResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.TFAResponse](ctx, s, newRequestError,
 		httpsling.Post(v1Path("2fa/validate")),
 		httpsling.Body(in))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newRequestError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 // ValidateLoginTOTP completes a pending login by validating a TOTP or recovery code and returns the issued session.
 func (s *APIv1) ValidateLoginTOTP(ctx context.Context, in *api.TFARequest) (out *api.LoginResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.LoginResponse](ctx, s, newRequestError,
 		httpsling.Post(v1Path("login/2fa/validate")),
 		httpsling.Body(in))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newRequestError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 // AccountAccess checks if a subject has access to an object.
 func (s *APIv1) AccountAccess(ctx context.Context, in *api.AccountAccessRequest) (out *api.AccountAccessResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.AccountAccessResponse](ctx, s, newRequestError,
 		httpsling.Post(v1Path("account/access")),
 		httpsling.Body(in))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newRequestError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 // AccountRoles lists the relations a subject has in relation to an object.
 func (s *APIv1) AccountRoles(ctx context.Context, in *api.AccountRolesRequest) (out *api.AccountRolesResponse, err error) {
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.AccountRolesResponse](ctx, s, newRequestError,
 		httpsling.Post(v1Path("account/roles")),
 		httpsling.Body(in))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newRequestError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 // AccountRolesOrganization lists roles a user has for an organization.
@@ -381,19 +234,8 @@ func (s *APIv1) AccountRolesOrganization(ctx context.Context, in *api.AccountRol
 		path += "/" + in.ID
 	}
 
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.AccountRolesOrganizationResponse](ctx, s, newRequestError,
 		httpsling.Get(path))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newRequestError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 // AccountFeatures lists features a user has for an organization.
@@ -403,19 +245,8 @@ func (s *APIv1) AccountFeatures(ctx context.Context, in *api.AccountFeaturesRequ
 		path += "/" + in.ID
 	}
 
-	resp, err := s.Requester.ReceiveWithContext(ctx, &out,
+	return receive[api.AccountFeaturesResponse](ctx, s, newRequestError,
 		httpsling.Get(path))
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	if !httpsling.IsSuccess(resp) {
-		return nil, newRequestError(resp.StatusCode, out.Error)
-	}
-
-	return out, nil
 }
 
 func v1Path(path string) string {
